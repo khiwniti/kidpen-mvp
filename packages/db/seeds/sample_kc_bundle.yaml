@@ -1,0 +1,161 @@
+# Sample KC Bundle: Grade 8 Mathematics - Sets (M2.5)
+# This is a template/example for pedagogy authors
+
+kc:
+  ipst_standard_code: "M2.5"
+  name_th: "เซต (Sets)"
+  name_en: "Sets"
+  description_th: |
+    ศึกษาเกี่ยวกับเซต ความหมายของเซต การเขียนเซต สมาชิกของเซต
+    ชนิดของเซต (เซตว่าง เซตจำกัด เซตอนันต์) ความสัมพันธ์ของเซต
+    (สับเซต ยูเนียน อินเตอร์เซกชัน คอมพลีเมนต์)
+  description_en: |
+    Learn about sets, set notation, elements, types of sets (empty, finite, infinite),
+    and set relationships (subset, union, intersection, complement)
+  grade_level: 8
+  prerequisites:
+    - "M1.1"  # จำนวนเต็ม - Integer operations
+  bkt_params:
+    prior: 0.15     # Initial mastery probability
+    learn: 0.20     # Learning rate
+    slip: 0.10      # Error rate despite mastery
+    guess: 0.15     # Lucky guess rate
+  difficulty: 0.45
+
+lessons:
+  - body_md: |
+      # เซต (Sets) - ม.2
+
+      ## ความหมายของเซต
+      **เซต** คือ กลุ่มของสิ่งของที่มีคุณสมบัติเดียวกัน หรือมีลักษณะที่กำหนดได้ชัดเจน
+
+      สิ่งของในเซตเรียกว่า **สมาชิก** (element)
+
+      ## การเขียนเซต
+      เขียนเซตได้ 2 วิธี:
+      1. **แบบแจกแจงสมาชิก**: A = {1, 2, 3, 4, 5}
+      2. **แบบบอกเงื่อนไข**: A = {x | x เป็นจำนวนเต็มบวกที่น้อยกว่า 6}
+
+      ## ชนิดของเซต
+
+      | ชนิด | ความหมาย | ตัวอย่าง |
+      |------|----------|----------|
+      | เซตว่าง | ไม่มีสมาชิก | ∅ หรือ {} |
+      | เซตจำกัด | มีจำนวนสมาชิกเป็นจำนวนเต็ม | {1, 2, 3} |
+      | เซตอนันต์ | มีสมาชิกไม่สิ้นสุด | {1, 2, 3, ...} |
+
+      ## สัญลักษณ์ที่ใช้บ่อย
+      - ∈  : เป็นสมาชิก
+      - ∉  : ไม่เป็นสมาชิก
+      - ⊂  : เป็นสับเซตของ
+      - ∪  : ยูเนียน (รวม)
+      - ∩  : อินเตอร์เซกชัน (ตัด)
+      - '  : คอมพลีเมนต์
+    widget_refs:
+      - "venn_diagram"
+      - "set_builder_notation"
+
+  - body_md: |
+      # ความสัมพันธ์ของเซต
+
+      ## สับเซต (Subset)
+      A ⊂ B หมายความว่า ทุกสมาชิกของ A เป็นสมาชิกของ B
+
+      ตัวอย่าง: A = {1, 2}, B = {1, 2, 3, 4}
+      A ⊂ B เพราะ 1 และ 2 อยู่ใน B
+
+      ## ยูเนียน (Union)
+      A ∪ B = {x | x ∈ A หรือ x ∈ B}
+
+      ตัวอย่าง: A = {1, 2}, B = {2, 3, 4}
+      A ∪ B = {1, 2, 3, 4}
+
+      ## อินเตอร์เซกชัน (Intersection)
+      A ∩ B = {x | x ∈ A และ x ∈ B}
+
+      ตัวอย่าง: A = {1, 2, 3}, B = {2, 3, 4}
+      A ∩ B = {2, 3}
+
+      ## คอมพลีเมนต์ (Complement)
+      A' = {x | x ∉ A}
+
+      ถ้า U = {1, 2, 3, 4, 5} และ A = {1, 2}
+      A' = {3, 4, 5}
+    widget_refs:
+      - "set_operations"
+      - "venn_diagram_adv"
+
+quizzes:
+  - template:
+      question_template: "ถ้า A = {1, 2, 3} และ B = {2, 3, 4} ค่าของ A ∪ B คือเซตใด"
+      param_ranges: {}
+    answer_kind: "multiple_choice"
+    answer_validator:
+      type: "set_equality"
+      correct_set: [1, 2, 3, 4]
+    difficulty: 0.40
+
+  - template:
+      question_template: "ถ้า A = {1, 2, 3} และ B = {2, 3, 4} ค่าของ A ∩ B คือเซตใด"
+      param_ranges: {}
+    answer_kind: "multiple_choice"
+    answer_validator:
+      type: "set_equality"
+      correct_set: [2, 3]
+    difficulty: 0.40
+
+  - template:
+      question_template: "จงเขียนเซตของจำนวนเต็มบวกที่น้อยกว่า {n} แบบแจกแจงสมาชิก"
+      param_ranges:
+        n: [6, 10]
+    answer_kind: "set_construction"
+    answer_validator:
+      type: "sympy_set"
+      expression: "IntegerSet(1, n-1)"
+      param_names: ["n"]
+    difficulty: 0.45
+
+  - template:
+      question_template: "ถ้า U = {{1, 2, 3, 4, 5}} และ A = {{1, 2}} จงหา A'"
+      param_ranges: {}
+    answer_kind: "multiple_choice"
+    answer_validator:
+      type: "set_equality"
+      correct_set: [3, 4, 5]
+    difficulty: 0.50
+
+  - template:
+      question_template: "เซตใดเป็นเซตว่าง"
+      param_ranges: {}
+    answer_kind: "multiple_choice"
+    answer_validator:
+      type: "multiple_choice"
+      options:
+        - "{1, 2, 3}"
+        - "{}"
+        - "{0}"
+        - "{x | x เป็นจำนวนเต็มบวก}"
+      correct_index: 1
+    difficulty: 0.35
+
+  - template:
+      question_template: "ถ้า A = {{{a}, {b}}} จงหาจำนวนสมาชิกของ A"
+      param_ranges:
+        a: [1, 3]
+        b: [4, 6]
+    answer_kind: "numeric"
+    answer_validator:
+      type: "sympy_numeric"
+      expression: "2"
+      param_names: ["a", "b"]
+    difficulty: 0.55
+
+metadata:
+  author: "Pedagogy Team"
+  sign_off_required: true
+  reviewer: "Dr. Somchai Jaidee"
+  reviewer_signoff_at: "2026-05-01T10:00:00Z"
+  notes: |
+    Sample bundle for ม.2 Math teacher training.
+    Covers IPST standard M2.5 on Sets.
+    Quiz items validated by math department.

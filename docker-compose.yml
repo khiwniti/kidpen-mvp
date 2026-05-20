@@ -1,0 +1,251 @@
+# kidpen.space MVP - Docker Compose for Local Development
+# This file orchestrates all services needed for local development
+
+version: "3.9"
+
+services:
+  # ============================================
+  # Database & Cache
+  # ============================================
+  postgres:
+    image: supabase/postgres:15.1.0.117
+    container_name: kidpen-postgres
+    ports:
+      - "54322:5432"
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: kidpen
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - kidpen-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: kidpen-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - kidpen-net
+
+  # ============================================
+  # MCP Services (Python)
+  # ============================================
+  math-validator:
+    build:
+      context: ./services/math-validator
+      dockerfile: Dockerfile
+    container_name: kidpen-math-validator
+    ports:
+      - "7001:7001"
+    environment:
+      - PORT=7001
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kidpen-net
+    depends_on:
+      - redis
+
+  pybkt-mastery:
+    build:
+      context: ./services/pybkt-mastery
+      dockerfile: Dockerfile
+    container_name: kidpen-pybkt-mastery
+    ports:
+      - "7002:7002"
+    environment:
+      - PORT=7002
+      - PYBKT_PARAMS_DEFAULT_JSON=${PYBKT_PARAMS_DEFAULT_JSON}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kidpen-net
+    depends_on:
+      - redis
+
+  ipst-curriculum:
+    build:
+      context: ./services/ipst-curriculum
+      dockerfile: Dockerfile
+    container_name: kidpen-ipst-curriculum
+    ports:
+      - "7003:7003"
+    environment:
+      - PORT=7003
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/kidpen
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kidpen-net
+    depends_on:
+      - postgres
+      - redis
+
+  thai-nlp:
+    build:
+      context: ./services/thai-nlp
+      dockerfile: Dockerfile
+    container_name: kidpen-thai-nlp
+    ports:
+      - "7004:7004"
+    environment:
+      - PORT=7004
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7004/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kidpen-net
+
+  lesson-gen:
+    build:
+      context: ./services/lesson-gen
+      dockerfile: Dockerfile
+    container_name: kidpen-lesson-gen
+    ports:
+      - "7005:7005"
+    environment:
+      - PORT=7005
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kidpen-net
+    depends_on:
+      - redis
+
+  safety-mod:
+    build:
+      context: ./services/safety-mod
+      dockerfile: Dockerfile
+    container_name: kidpen-safety-mod
+    ports:
+      - "7006:7006"
+    environment:
+      - PORT=7006
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7006/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kidpen-net
+    depends_on:
+      - redis
+
+  rag-curriculum:
+    build:
+      context: ./services/rag-curriculum
+      dockerfile: Dockerfile
+    container_name: kidpen-rag-curriculum
+    ports:
+      - "7007:7007"
+    environment:
+      - PORT=7007
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/kidpen
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7007/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kidpen-net
+    depends_on:
+      - postgres
+      - redis
+
+  analytics:
+    build:
+      context: ./services/analytics
+      dockerfile: Dockerfile
+    container_name: kidpen-analytics
+    ports:
+      - "7008:7008"
+    environment:
+      - PORT=7008
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/kidpen
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7008/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kidpen-net
+    depends_on:
+      - postgres
+      - redis
+
+  code-runner:
+    build:
+      context: ./services/code-runner
+      dockerfile: Dockerfile
+    container_name: kidpen-code-runner
+    ports:
+      - "7009:7009"
+    environment:
+      - PORT=7009
+      - DAYTONA_URL=${DAYTONA_URL:-http://host.docker.internal:12345}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7009/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kidpen-net
+    depends_on:
+      - redis
+
+  # ============================================
+  # Daytona (for code execution sandbox)
+  # ============================================
+  daytona:
+    image: ghcr.io/daytonaio/daytona:latest
+    container_name: kidpen-daytona
+    ports:
+      - "12345:12345"
+    volumes:
+      - daytona_data:/var/lib/daytona
+    environment:
+      - DAYTONA_SERVER_PORT=12345
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:12345/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kidpen-net
+
+networks:
+  kidpen-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  daytona_data:

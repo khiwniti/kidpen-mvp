@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>ยืนยันการให้ความยินยอม / Verify Parental Consent</title>
+    <style>
+        /* Reset styles */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background-color: #f5f5f5;
+        }
+
+        /* Container */
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Card */
+        .email-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Header */
+        .email-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 32px 24px;
+            text-align: center;
+            color: white;
+        }
+
+        .email-header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .email-header .subtitle {
+            opacity: 0.9;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* Logo */
+        .logo {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        /* Body */
+        .email-body {
+            padding: 32px 24px;
+        }
+
+        .greeting {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 16px;
+        }
+
+        .message {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 24px;
+        }
+
+        .child-name {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        /* CTA Button */
+        .cta-container {
+            text-align: center;
+            margin: 32px 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white !important;
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Info Box */
+        .info-box {
+            background-color: #f8f9ff;
+            border-left: 4px solid #667eea;
+            padding: 16px;
+            margin: 24px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .info-box p {
+            margin: 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .info-box .info-title {
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+
+        /* Consent Details */
+        .consent-details {
+            background-color: #fafafa;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 24px 0;
+        }
+
+        .consent-details h3 {
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .consent-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .consent-item:last-child {
+            border-bottom: none;
+        }
+
+        .consent-check {
+            color: #22c55e;
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .consent-label {
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* Footer */
+        .email-footer {
+            background-color: #f5f5f5;
+            padding: 24px;
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .email-footer p {
+            margin: 8px 0;
+        }
+
+        .footer-link {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        /* Expiry notice */
+        .expiry-notice {
+            text-align: center;
+            font-size: 13px;
+            color: #888;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #eee;
+        }
+
+        /* PDPA notice */
+        .pdpa-notice {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 24px 0;
+            font-size: 13px;
+        }
+
+        .pdpa-notice h4 {
+            margin: 0 0 8px 0;
+            color: #856404;
+            font-size: 14px;
+        }
+
+        .pdpa-notice p {
+            margin: 0;
+            color: #856404;
+        }
+
+        /* Ignore notice */
+        .ignore-notice {
+            font-size: 13px;
+            color: #999;
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        /* Language toggle */
+        .lang-toggle {
+            text-align: center;
+            padding: 16px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .lang-toggle a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        /* Spacer */
+        .spacer {
+            height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="email-card">
+            <!-- Header -->
+            <div class="email-header">
+                <div class="logo">📚</div>
+                <h1>Kidpen.space</h1>
+                <div class="subtitle">การศึกษาออนไลน์สำหรับเด็กไทย<br>Online Education for Thai Children</div>
+            </div>
+
+            <!-- Body -->
+            <div class="email-body">
+                <!-- Thai Section -->
+                <div class="greeting">
+                    เรียน ผู้ปกครอง
+                </div>
+
+                <div class="message">
+                    คุณได้รับอีเมลฉบับนี้เนื่องจากมีการลงทะเบียนบัญชีสำหรับบุตร/หลานของท่าน
+                    (<span class="child-name">{{CHILD_NAME}}</span>)
+                    บนแพลตฟอร์ม Kidpen.space ซึ่งเป็นบริการการเรียนรู้ออนไลน์แบบ Socratic Tutoring
+                    สำหรับนักเรียนไทย
+                </div>
+
+                <!-- What we're asking for -->
+                <div class="info-box">
+                    <div class="info-title">เราขอความยินยอมสำหรับ:</div>
+                    <p>• การสนทนากับ AI Tutor เพื่อการเรียนรู้คณิตศาสตร์</p>
+                    <p>• การจดจำความก้าวหน้าในการเรียน (BKT Model)</p>
+                    <p>• การบันทึกข้อมูลการเรียนรู้เพื่อปรับปรุงบริการ</p>
+                </div>
+
+                <!-- Consent scope details -->
+                <div class="consent-details">
+                    <h3>รายละเอียดการให้ความยินยอม</h3>
+                    <div class="consent-item">
+                        <span class="consent-check">✓</span>
+                        <span class="consent-label">การสนทนากับ AI Tutor (Chat)</span>
+                    </div>
+                    <div class="consent-item">
+                        <span class="consent-check">✓</span>
+                        <span class="consent-label">การประมวลผลข้อมูลการเรียนรู้</span>
+                    </div>
+                    <div class="consent-item">
+                        <span class="consent-check">✓</span>
+                        <span class="consent-label">การวิเคราะห์เชิงลึก (Analytics)</span>
+                    </div>
+                    <div class="consent-item">
+                        <span class="consent-check">✓</span>
+                        <span class="consent-label">การจดจำระดับความเชี่ยวชาญ (Mastery Tracking)</span>
+                    </div>
+                </div>
+
+                <!-- PDPA Notice -->
+                <div class="pdpa-notice">
+                    <h4>📋 ข้อมูลตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)</h4>
+                    <p>
+                        ข้อมูลส่วนบุคคลของบุตร/หลานของท่านจะถูกจัดเก็บและประมวลผลตามหลัก
+                        พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 โดยมีวัตถุประสงค์เพื่อการศึกษาเท่านั้น
+                        ท่านมีสิทธิ์ที่จะเพิกถอนความยินยอมได้ตลอดเวลา
+                    </p>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="cta-container">
+                    <a href="{{VERIFICATION_URL}}" class="cta-button">
+                        ยืนยันความยินยอม / Verify Consent
+                    </a>
+                </div>
+
+                <!-- Expiry Notice -->
+                <div class="expiry-notice">
+                    ⏱️ ลิงก์นี้จะหมดอายุภายใน 24 ชั่วโมง<br>
+                    <span style="color: #666;">This link expires in 24 hours</span>
+                </div>
+
+                <div class="ignore-notice">
+                    หากคุณไม่ได้ร้องขอการยืนยันนี้ กรุณาเพิกเฉยต่ออีเมลฉบับนี้<br>
+                    If you did not request this verification, please ignore this email.
+                </div>
+
+                <div class="lang-toggle">
+                    <a href="{{VERIFICATION_URL}}?lang=en">English version</a>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="email-footer">
+                <p><strong>Kidpen.space</strong></p>
+                <p>แพลตฟอร์มการศึกษาออนไลน์สำหรับนักเรียนไทย</p>
+                <p>Online Education Platform for Thai Students</p>
+                <div class="spacer"></div>
+                <p>
+                    <a href="#" class="footer-link">นโยบายความเป็นส่วนตัว (Privacy Policy)</a>
+                    |
+                    <a href="#" class="footer-link">เงื่อนไขการใช้บริการ (Terms of Service)</a>
+                </p>
+                <p>© 2024 Kidpen.space. สงวนลิขสิทธิ์ / All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

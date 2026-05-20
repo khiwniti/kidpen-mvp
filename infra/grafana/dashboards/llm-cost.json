@@ -1,0 +1,200 @@
+{
+  "title": "LLM Cost | ค่าใช้จ่าย LLM",
+  "description": "LLM usage costs rolling 24h and per-student breakdown",
+  "tags": ["cost", "llm", "billing"],
+  "timezone": "Asia/Bangkok",
+  "refresh": "5m",
+  "panels": [
+    {
+      "title": "Total LLM Cost Rolling 24h (บาท) | 24 ชม.",
+      "type": "stat",
+      "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+      "targets": [
+        {
+          "expr": "sum(cost_usage_total_24h)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyTHB",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 50000, "color": "yellow"},
+              {"value": 100000, "color": "red"}
+            ]
+          }
+        }
+      },
+      "options": {
+        "colorMode": "value",
+        "showPercentChange": true
+      }
+    },
+    {
+      "title": "Org Budget Usage (เปอร์เซ็นต์) | การใช้งบต่อองค์กร",
+      "type": "gauge",
+      "gridPos": {"x": 6, "y": 0, "w": 6, "h": 6},
+      "targets": [
+        {
+          "expr": "sum(cost_usage_total_24h) / sum(org_monthly_budget_limit) * 100"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 60, "color": "yellow"},
+              {"value": 80, "color": "orange"},
+              {"value": 100, "color": "red"}
+            ]
+          }
+        }
+      },
+      "options": {
+        "showThresholdLabels": true,
+        "min": 0,
+        "max": 100
+      }
+    },
+    {
+      "title": "Cost by Organization (บาท) | ตามองค์กร",
+      "type": "piechart",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "sum(cost_usage_total_24h) by (org_id)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyTHB"
+        }
+      },
+      "options": {
+        "legend": {"displayMode": "table", "placement": "right"}
+      }
+    },
+    {
+      "title": "Cost by Student (บาท) | ตามนักเรียน",
+      "type": "bargauge",
+      "gridPos": {"x": 0, "y": 6, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "topk(20, sum(cost_usage_total_24h) by (student_id))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyTHB",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 100, "color": "yellow"},
+              {"value": 500, "color": "red"}
+            ]
+          }
+        }
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true
+      }
+    },
+    {
+      "title": "Cost Trend (7 วัน) | แนวโน้มค่าใช้จ่าย",
+      "type": "timeseries",
+      "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "sum(rate(cost_usage_total[1h])) by (org_id)",
+          "legendFormat": "Org: {{org_id}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyTHB"
+        }
+      },
+      "options": {
+        "legend": {"displayMode": "table", "placement": "bottom"}
+      }
+    },
+    {
+      "title": "Cost per 1000 Tokens (บาท) | ต่อ 1000 tokens",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 14, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "sum(cost_by_model_total) by (model) / sum(tokens_by_model_total) by (model) * 1000",
+          "legendFormat": "{{model}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyTHB"
+        }
+      }
+    },
+    {
+      "title": "Budget Alert Status | สถานะแจ้งเตือนงบ",
+      "type": "stat",
+      "gridPos": {"x": 12, "y": 16, "w": 6, "h": 4},
+      "targets": [
+        {
+          "expr": "sum(cost_alert_triggered)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "mappings": [
+            {"type": "value", "options": {"0": {"text": "OK", "color": "green"}}},
+            {"type": "value", "options": {"1": {"text": "80% Alert", "color": "yellow"}}},
+            {"type": "value", "options": {"2": {"text": "100% Blocked", "color": "red"}}}
+          ]
+        }
+      }
+    },
+    {
+      "title": "Orgs at Risk (งบเกิน 80%)",
+      "type": "table",
+      "gridPos": {"x": 18, "y": 16, "w": 6, "h": 8},
+      "targets": [
+        {
+          "expr": "cost_org_budget_percent > 80",
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        }
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "org_id",
+        "type": "query",
+        "datasource": "prometheus",
+        "query": "label_values(cost_usage_total, org_id)",
+        "multi": true
+      },
+      {
+        "name": "student_id",
+        "type": "query",
+        "datasource": "prometheus",
+        "query": "label_values(cost_usage_total, student_id)",
+        "multi": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+/**
+ * ================================================================
+ * KIDPEN.SPACE — Web App Global Styles
+ * ================================================================
+ *
+ * Global CSS import for the Next.js 15 app.
+ * Loads design tokens from @kidpen/ui and Tailwind base styles.
+ */
+
+@import '@kidpen/ui/tokens.css';
+@import '@kidpen/ui/tailwind-preset.css';
+
+/* ================================================================
+   ADDITIONAL GLOBAL STYLES
+   ================================================================ */
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Selection colors matching brand */
+::selection {
+  background-color: var(--brand-gold-light);
+  color: var(--text-inverse);
+}
+
+/* Custom scrollbar (webkit) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

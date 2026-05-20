@@ -1,0 +1,85 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.pnpm-debug.log
+
+# Build outputs
+dist/
+.next/
+out/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.uv/
+
+# Testing
+coverage/
+.nyc_output/
+*.lcov
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Turbo
+.turbo/
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
+
+# Docker
+.docker/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Misc
+*.pid
+*.seed
+*.pid.lock
+
+# Embedded git repos (submodules)
+kidpen.space---prototype/
+suna/
+
+# Claude IDE cache
+.claude/
+
+# Devin skills cache
+.devin/
+
+# Specify plugin
+.specify/
+
+# Coverage (runtime artifact)
+.coverage

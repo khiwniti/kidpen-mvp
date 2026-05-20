@@ -1,0 +1,46 @@
+{
+  "name": "kidpen-mvp",
+  "version": "0.1.0-mvp",
+  "private": true,
+  "description": "kidpen.space (คิดเป็น) — Socratic AI Tutor for Thai Secondary Students",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "test": "turbo run test",
+    "test:unit": "turbo run test:unit",
+    "test:e2e": "turbo run test:e2e --concurrency=1",
+    "test:contract": "turbo run test:contract",
+    "test:rls": "turbo run test:rls",
+    "db:migrate": "turbo run db:migrate",
+    "db:seed": "turbo run db:seed",
+    "db:reset": "turbo run db:reset",
+    "db:test:rls": "turbo run db:test:rls",
+    "clean": "turbo run clean && rm -rf node_modules .turbo",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yaml,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,yaml,yml}\"",
+    "i18n:check": "node scripts/i18n-check.js",
+    "bundle:check": "turbo run bundle:check",
+    "audit": "pnpm audit --audit-level moderate && pip-audit"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.6.0",
+    "@commitlint/config-conventional": "^19.6.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.11",
+    "prettier": "^3.4.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": ["eslint --fix", "prettier --write"],
+    "*.{json,md,yaml,yml}": ["prettier --write"],
+    "*.py": ["ruff check --fix", "ruff format"]
+  }
+}

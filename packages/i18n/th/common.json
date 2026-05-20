@@ -1,0 +1,61 @@
+{
+  "_namespace": "common",
+  "_description": "Shared UI strings used across the application",
+  "app": {
+    "name": "KidPen",
+    "tagline": "เพื่อนทำการบ้านที่ฉลาด"
+  },
+  "buttons": {
+    "submit": "ส่ง",
+    "cancel": "ยกเลิก",
+    "confirm": "ยืนยัน",
+    "back": "กลับ",
+    "next": "ต่อไป",
+    "save": "บันทึก",
+    "edit": "แก้ไข",
+    "delete": "ลบ",
+    "close": "ปิด",
+    "retry": "ลองอีกครั้ง",
+    "continue": "ดำเนินต่อ",
+    "sign_in": "เข้าสู่ระบบ",
+    "sign_up": "สมัครสมาชิก",
+    "sign_out": "ออกจากระบบ"
+  },
+  "labels": {
+    "loading": "กำลังโหลด...",
+    "search": "ค้นหา",
+    "settings": "ตั้งค่า",
+    "profile": "โปรไฟล์",
+    "home": "หน้าแรก",
+    "help": "ช่วยเหลือ",
+    "language": "ภาษา",
+    "notifications": "การแจ้งเตือน",
+    "version": "เวอร์ชัน"
+  },
+  "status": {
+    "success": "สำเร็จ",
+    "error": "เกิดข้อผิดพลาด",
+    "warning": "คำเตือน",
+    "info": "ข้อมูล"
+  },
+  "time": {
+    "just_now": "เพิ่งจะ",
+    "minutes_ago": "{count} นาทีที่แล้ว",
+    "hours_ago": "{count} ชั่วโมงที่แล้ว",
+    "days_ago": "{count} วันที่แล้ว"
+  },
+  "pagination": {
+    "page": "หน้า {current} จาก {total}",
+    "previous": "หน้าก่อนหน้า",
+    "next": "หน้าถัดไป"
+  },
+  "empty": {
+    "no_data": "ยังไม่มีข้อมูล",
+    "no_results": "ไม่พบผลลัพธ์"
+  },
+  "toast": {
+    "saved": "บันทึกแล้ว",
+    "deleted": "ลบแล้ว",
+    "copied": "คัดลอกแล้ว"
+  }
+}

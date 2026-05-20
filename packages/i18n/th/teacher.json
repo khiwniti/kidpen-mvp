@@ -1,0 +1,149 @@
+{
+  "_namespace": "teacher",
+  "_description": "Teacher dashboard and class management strings",
+  "nav": {
+    "dashboard": "แดชบอร์ด",
+    "classes": "ชั้นเรียน",
+    "safety": "ความปลอดภัย",
+    "settings": "ตั้งค่า"
+  },
+  "dashboard": {
+    "title": "แดชบอร์ดครู",
+    "subtitle": "ติดตามความก้าวหน้าของนักเรียนในชั้นเรียน",
+    "welcome": "สวัสดี {name}",
+    "my_classes": "ชั้นเรียนของฉัน",
+    "recent_activity": "กิจกรรมล่าสุด",
+    "students_count": "นักเรียน {count} คน",
+    "add_class": "เพิ่มชั้นเรียน",
+    "classes": "ชั้นเรียน",
+    "students": "นักเรียน",
+    "avg_mastery": "ความเชี่ยวชาญเฉลี่ย",
+    "safety_queue": "เหตุการณ์ความปลอดภัย",
+    "select_class": "เลือกชั้นเรียน",
+    "heatmap": "แผนที่ความเชี่ยวชาญ",
+    "view_details": "ดูรายละเอียด",
+    "no_classes": "ยังไม่มีชั้นเรียนที่ได้รับมอบหมาย"
+  },
+  "class": {
+    "title": "ชั้นเรียน",
+    "subtitle": "จัดการชั้นเรียนและติดตามความก้าวหน้าของนักเรียน",
+    "name": "ชื่อชั้นเรียน",
+    "name_placeholder": "เช่น ม.1/1",
+    "description": "รายละเอียด",
+    "description_placeholder": "รายละเอียดเพิ่มเติม (ไม่บังคับ)",
+    "grade": "ระดับชั้น",
+    "grade_level": "ระดับชั้น",
+    "subject": "วิชาที่สอน",
+    "invite_code": "รหัสเชิญ",
+    "copy_code": "คัดลอกรหัส",
+    "share": "แชร์",
+    "students": "นักเรียน",
+    "assignments": "การบ้าน",
+    "settings": "ตั้งค่า",
+    "add": "เพิ่มชั้นเรียน",
+    "add_first": "เพิ่มชั้นเรียนแรก",
+    "view_heatmap": "ดูแผนที่",
+    "empty_title": "ยังไม่มีชั้นเรียน",
+    "empty_description": "เริ่มต้นโดยการเพิ่มชั้นเรียนเพื่อติดตามความก้าวหน้าของนักเรียน",
+    "total_classes": "ทั้งหมด",
+    "total_students": "นักเรียนทั้งหมด"
+  },
+  "student_management": {
+    "title": "จัดการนักเรียน",
+    "add_student": "เพิ่มนักเรียน",
+    "remove_student": "ลบนักเรียนออก",
+    "search_student": "ค้นหานักเรียน",
+    "no_students": "ยังไม่มีนักเรียนในชั้นนี้",
+    "invite_students": "เชิญนักเรียนด้วยรหัส: {code}"
+  },
+  "assignments": {
+    "title": "การบ้าน",
+    "create": "สร้างการบ้าน",
+    "name": "ชื่อการบ้าน",
+    "name_placeholder": "เช่น แบบฝึกหัดทบทวนบทที่ 1",
+    "due_date": "กำหนดส่ง",
+    "subject": "วิชา",
+    "description": "รายละเอียด",
+    "questions": "จำนวนข้อ",
+    "status": {
+      "active": "กำลังเปิด",
+      "closed": "ปิดแล้ว",
+      "draft": "แบบร่าง"
+    }
+  },
+  "analytics": {
+    "title": "สถิติ",
+    "overview": "ภาพรวม",
+    "class_progress": "ความก้าวหน้าของชั้น",
+    "student_progress": "ความก้าวหน้าของนักเรียน",
+    "topics_covered": "หัวข้อที่สอนแล้ว",
+    "common_struggles": "จุดที่นักเรียนทำได้ยาก",
+    "top_performers": "นักเรียนที่ทำได้ดี"
+  },
+  "settings": {
+    "title": "ตั้งค่า",
+    "notifications": "การแจ้งเตือน",
+    "notification_preferences": {
+      "new_student": "นักเรียนใหม่เข้าร่วม",
+      "assignment_submission": "มีนักเรียนส่งการบ้าน",
+      "student_struggle": "นักเรียนต้องการความช่วยเหลือ"
+    }
+  },
+  "safety": {
+    "title": "คิวความปลอดภัย",
+    "subtitle": "ตรวจสอบเหตุการณ์ที่ได้รับการรายงานจากนักเรียนในชั้นเรียนของคุณ",
+    "filter": "กรอง:",
+    "filter_severity": "กรองตามระดับความรุนแรง",
+    "filter_category": "กรองตามประเภท",
+    "filter_status": "กรองตามสถานะ",
+    "all_severity": "ทุกระดับ",
+    "all_categories": "ทุกประเภท",
+    "all_status": "ทุกสถานะ",
+    "severity_3plus": "ระดับ 3+",
+    "severity_4plus": "ระดับ 4+",
+    "severity_5": "ระดับ 5 เท่านั้น",
+    "severity": "ระดับ",
+    "status_open": "รอดำเนินการ",
+    "status_reviewed": "ตรวจสอบแล้ว",
+    "status_escalated": "ส่งต่อแล้ว",
+    "events": "เหตุการณ์",
+    "event_list": "รายการเหตุการณ์",
+    "no_events": "ไม่มีเหตุการณ์ความปลอดภัยที่ต้องตรวจสอบ",
+    "no_matching_events": "ไม่มีเหตุการณ์ที่ตรงกับการกรอง",
+    "mark_reviewed": "ตรวจสอบแล้ว",
+    "escalate": "ส่งต่อ",
+    "review_notes": "หมายเหตุการตรวจสอบ",
+    "notes_placeholder": "เพิ่มหมายเหตุ (ไม่บังคับ)...",
+    "reviewed_at": "ตรวจสอบเมื่อ",
+    "notes": "หมายเหตุ",
+    "modal_review_title": "ทำเครื่องหมายว่าตรวจสอบแล้ว",
+    "modal_escalate_title": "ส่งต่อไปยังผู้ดูแลระบบ",
+    "confirm_reviewed": "ยืนยันตรวจสอบ",
+    "confirm_escalate": "ยืนยันส่งต่อ",
+    "help_title": "ต้องการความช่วยเหลือ?",
+    "help_description": "หากเหตุการณ์มีความรุนแรงสูง (ระดับ 4-5) หรือต้องการความช่วยเหลือเร่งด่วน กรุณาติดต่อผู้ดูแลระบบทันที"
+  },
+  "mastery": {
+    "low": "ต่ำ",
+    "medium": "ปานกลาง",
+    "high": "สูง"
+  },
+  "knowledge_components": "หัวข้อ",
+  "student": {
+    "name": "นักเรียน"
+  },
+  "students": "นักเรียน",
+  "errors": {
+    "create_class_error": "สร้างชั้นเรียนไม่ได้ ลองใหม่",
+    "invite_expired": "รหัสเชิญหมดอายุแล้ว",
+    "invalid_invite_code": "รหัสเชิญไม่ถูกต้อง",
+    "remove_student_error": "ลบนักเรียนไม่ได้ ลองใหม่",
+    "load_failed": "โหลดข้อมูลไม่ได้ ลองใหม่",
+    "heatmap_load_failed": "โหลดแผนที่ความเชี่ยวชาญไม่ได้ ลองใหม่"
+  },
+  "common": {
+    "retry": "ลองใหม่",
+    "cancel": "ยกเลิก",
+    "loading": "กำลังโหลด..."
+  }
+}

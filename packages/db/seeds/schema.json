@@ -1,0 +1,239 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kidpen.space/schema/kc-bundle.json",
+  "title": "Knowledge Component Bundle",
+  "description": "Schema for pedagogy author KC bundles submitted via PR",
+  "type": "object",
+  "required": ["kc", "lessons", "quizzes", "metadata"],
+  "additionalProperties": false,
+  "properties": {
+    "kc": {
+      "$ref": "#/definitions/kc"
+    },
+    "lessons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/lesson"
+      }
+    },
+    "quizzes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/quiz_item"
+      }
+    },
+    "metadata": {
+      "$ref": "#/definitions/bundle_metadata"
+    }
+  },
+  "definitions": {
+    "kc": {
+      "type": "object",
+      "required": ["ipst_standard_code", "name_th", "bkt_params", "prerequisites"],
+      "additionalProperties": false,
+      "properties": {
+        "ipst_standard_code": {
+          "type": "string",
+          "pattern": "^[A-Z]{1,2}[0-9]+\\.[0-9]+$",
+          "description": "IPST standard code (e.g., M2.3 for Grade 8, Math topic 3)"
+        },
+        "name_th": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "name_en": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description_th": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "description_en": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "grade_level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{1,2}[0-9]+\\.[0-9]+$"
+          },
+          "description": "IPST codes of prerequisite KCs"
+        },
+        "bkt_params": {
+          "$ref": "#/definitions/bkt_params"
+        },
+        "difficulty": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "bkt_params": {
+      "type": "object",
+      "required": ["prior", "learn", "slip", "guess"],
+      "additionalProperties": false,
+      "properties": {
+        "prior": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Initial probability of mastery (p_init)"
+        },
+        "learn": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Probability of learning from correct response (p_learn)"
+        },
+        "slip": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Probability of incorrect response despite mastery (p_slip)"
+        },
+        "guess": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Probability of correct response despite non-mastery (p_guess)"
+        }
+      }
+    },
+    "lesson": {
+      "type": "object",
+      "required": ["body_md", "widget_refs"],
+      "additionalProperties": false,
+      "properties": {
+        "body_md": {
+          "type": "string",
+          "minLength": 10
+        },
+        "widget_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "quiz_item": {
+      "type": "object",
+      "required": ["template", "answer_kind", "answer_validator"],
+      "additionalProperties": false,
+      "properties": {
+        "template": {
+          "$ref": "#/definitions/quiz_template"
+        },
+        "answer_kind": {
+          "type": "string",
+          "enum": ["numeric", "expression", "multiple_choice", "set_construction"]
+        },
+        "answer_validator": {
+          "$ref": "#/definitions/answer_validator"
+        },
+        "difficulty": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "quiz_template": {
+      "type": "object",
+      "required": ["question_template", "param_ranges"],
+      "additionalProperties": false,
+      "properties": {
+        "question_template": {
+          "type": "string",
+          "minLength": 5
+        },
+        "param_ranges": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "answer_validator": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["sympy_expression", "sympy_numeric", "sympy_system", "sympy_inequality", "fraction"]
+        },
+        "expression": {
+          "type": "string"
+        },
+        "param_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "solve_for": {
+          "type": "string"
+        },
+        "factor": {
+          "type": "string"
+        },
+        "numerator": {
+          "type": "integer"
+        },
+        "denominator": {
+          "type": "integer"
+        }
+      }
+    },
+    "bundle_metadata": {
+      "type": "object",
+      "required": ["author", "sign_off_required"],
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sign_off_required": {
+          "type": "boolean",
+          "description": "If true, content cannot be deployed without reviewer sign-off"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewer_signoff_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

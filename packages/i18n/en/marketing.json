@@ -1,0 +1,73 @@
+{
+  "_namespace": "marketing",
+  "_description": "Landing page and marketing related strings",
+  "hero": {
+    "title": "Your Smart Homework Companion",
+    "subtitle": "KidPen makes learning easy and fun with AI that helps through Socratic questioning",
+    "cta": "Start Free",
+    "cta_sub": "No credit card required",
+    "demo_video": "Watch Demo"
+  },
+  "features": {
+    "title": "Why KidPen?",
+    "socratic": {
+      "title": "Socratic Teaching",
+      "description": "We don't give answers - we ask questions to help you think"
+    },
+    "thai_first": {
+      "title": "Thai-First Design",
+      "description": "Built specifically for Thai students"
+    },
+    "safe": {
+      "title": "Kid-Safe",
+      "description": "Content filtering for inappropriate material"
+    },
+    "parents": {
+      "title": "Parent Dashboard",
+      "description": "Monitor learning progress and control usage"
+    }
+  },
+  "how_it_works": {
+    "title": "How It Works",
+    "step1": {
+      "title": "Snap Your Question",
+      "description": "Take a photo or type your homework question"
+    },
+    "step2": {
+      "title": "Get Guiding Questions",
+      "description": "AI asks questions to guide you to the answer yourself"
+    },
+    "step3": {
+      "title": "真正 Understand",
+      "description": "You'll genuinely understand the concept"
+    }
+  },
+  "pricing": {
+    "title": "Pricing",
+    "free": {
+      "name": "Free",
+      "price": "฿0",
+      "period": "per month",
+      "features": ["20 questions per day", "Basic Socratic questions", "Thai language support"]
+    },
+    "pro": {
+      "name": "Pro",
+      "price": "฿149",
+      "period": "per month",
+      "features": ["Unlimited questions", "Advanced Socratic questions", "Detailed explanations", "No ads"],
+      "cta": "Get Pro"
+    }
+  },
+  "testimonials": {
+    "title": "What students and parents say",
+    "student1": "I can solve hard problems faster without waiting for the teacher",
+    "parent1": "My child actually learns instead of just copying answers"
+  },
+  "footer": {
+    "about": "About Us",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "copyright": "© 2026 KidPen"
+  }
+}

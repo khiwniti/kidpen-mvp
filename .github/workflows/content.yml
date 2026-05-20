@@ -1,0 +1,326 @@
+# GitHub Actions Content CI for KC Bundles
+# Validates schema, BKT params, and IPST codes for pedagogy content bundles
+
+name: Content CI
+
+on:
+  push:
+    paths:
+      - 'packages/db/seeds/**/*.yaml'
+      - 'packages/db/seeds/**/*.json'
+      - 'packages/db/seeds/**/*.ts'
+  pull_request:
+    paths:
+      - 'packages/db/seeds/**/*.yaml'
+      - 'packages/db/seeds/**/*.json'
+      - 'packages/db/seeds/**/*.ts'
+
+# Prevent concurrent runs on the same PR
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "20"
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  # ============================================
+  # Schema Validation
+  # ============================================
+  validate-schema:
+    name: Schema Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: npm install -g tsx yaml ajv ajv-formats
+
+      - name: Validate bundle schemas
+        run: |
+          cd packages/db/seeds
+          for bundle in *.yaml; do
+            case "$bundle" in
+              schema.json|sample_kc_bundle.yaml) continue ;;
+            esac
+            echo "Validating $bundle..."
+            npx tsx build.ts "$bundle" || exit 1
+          done
+
+  # ============================================
+  # BKT Parameter Range Check
+  # ============================================
+  validate-bkt:
+    name: BKT Parameter Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: npm install -g tsx yaml
+
+      - name: Check BKT params are in range [0, 1]
+        run: |
+          node -e "
+            const fs = require('fs');
+            const yaml = require('yaml');
+            const path = require('path');
+
+            const seedsDir = 'packages/db/seeds';
+            const files = fs.readdirSync(seedsDir)
+              .filter(f => f.endsWith('.yaml'));
+
+            let hasErrors = false;
+
+            for (const file of files) {
+              if (file === 'schema.json' || file === 'sample_kc_bundle.yaml') continue;
+
+              const content = fs.readFileSync(path.join(seedsDir, file), 'utf-8');
+              const bundle = yaml.parse(content);
+              const bkt = bundle.kc.bkt_params;
+
+              ['prior', 'learn', 'slip', 'guess'].forEach(param => {
+                const val = bkt[param];
+                if (val < 0 || val > 1) {
+                  console.error('ERROR: ' + file + ' - BKT ' + param + ' (' + val + ') out of range [0, 1]');
+                  hasErrors = true;
+                }
+              });
+            }
+
+            if (hasErrors) process.exit(1);
+            console.log('All BKT params valid.');
+          "
+
+  # ============================================
+  # IPST Code Validation
+  # ============================================
+  validate-ipst:
+    name: IPST Code Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: npm install -g tsx yaml
+
+      - name: Check IPST codes are present and valid
+        run: |
+          node -e "
+            const fs = require('fs');
+            const yaml = require('yaml');
+            const path = require('path');
+
+            const seedsDir = 'packages/db/seeds';
+            const files = fs.readdirSync(seedsDir)
+              .filter(f => f.endsWith('.yaml'));
+
+            const pattern = /^[A-Z]{1,2}[0-9]+\.[0-9]+$/;
+            let hasErrors = false;
+
+            for (const file of files) {
+              if (file === 'schema.json' || file === 'sample_kc_bundle.yaml') continue;
+
+              const content = fs.readFileSync(path.join(seedsDir, file), 'utf-8');
+              const bundle = yaml.parse(content);
+              const code = bundle.kc.ipst_standard_code;
+
+              if (!code || code.trim() === '') {
+                console.error('ERROR: ' + file + ' - Missing IPST standard code');
+                hasErrors = true;
+              } else if (!pattern.test(code)) {
+                console.error('ERROR: ' + file + ' - Invalid IPST code format: ' + code);
+                hasErrors = true;
+              }
+            }
+
+            if (hasErrors) process.exit(1);
+            console.log('All IPST codes valid.');
+          "
+
+  # ============================================
+  # SQL Generation Check
+  # ============================================
+  generate-sql:
+    name: SQL Generation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: npm install -g tsx yaml ajv ajv-formats
+
+      - name: Generate SQL migrations
+        run: |
+          cd packages/db/seeds
+          npx tsx build.ts --all
+
+      - name: Check for generated SQL files
+        run: |
+          cd packages/db/seeds
+          sql_files=$(ls *.sql 2>/dev/null | wc -l)
+          if [ "$sql_files" -eq 0 ]; then
+            echo "ERROR: No SQL files generated"
+            exit 1
+          fi
+          echo "Generated $sql_files SQL migration(s)"
+
+      - name: Upload SQL artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sql-migrations
+          path: packages/db/seeds/*.sql
+          retention-days: 5
+
+  # ============================================
+  # Reviewer Sign-off Check
+  # ============================================
+  check-signoff:
+    name: Reviewer Sign-off Check
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: npm install -g tsx yaml
+
+      - name: Check sign-off requirements
+        run: |
+          node -e "
+            const fs = require('fs');
+            const yaml = require('yaml');
+            const path = require('path');
+
+            const seedsDir = 'packages/db/seeds';
+            const files = fs.readdirSync(seedsDir)
+              .filter(f => f.endsWith('.yaml'));
+
+            const needsSignoff = [];
+
+            for (const file of files) {
+              if (file === 'schema.json' || file === 'sample_kc_bundle.yaml') continue;
+
+              const content = fs.readFileSync(path.join(seedsDir, file), 'utf-8');
+              const bundle = yaml.parse(content);
+
+              if (bundle.metadata.sign_off_required) {
+                if (!bundle.metadata.reviewer || !bundle.metadata.reviewer_signoff_at) {
+                  needsSignoff.push(file);
+                }
+              }
+            }
+
+            if (needsSignoff.length > 0) {
+              console.error('ERROR: The following bundles require reviewer sign-off:');
+              needsSignoff.forEach(f => console.error('  - ' + f));
+              console.error('');
+              console.error('Please ensure:');
+              console.error('  1. A reviewer has been assigned');
+              console.error('  2. reviewer_signoff_at timestamp is set');
+              process.exit(1);
+            }
+
+            console.log('All sign-off requirements met.');
+          "
+
+  # ============================================
+  # IPST Invariant Test (Database)
+  # ============================================
+  test-ipst-invariant:
+    name: IPST Invariant Test
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: supabase/postgres:15.1.0.117
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: kidpen_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Supabase CLI
+        run: npm install -g supabase
+
+      - name: Run migrations
+        run: |
+          cd packages/db
+          npx supabase db reset --no-seed --workdir ./supabase
+        env:
+          SUPABASE_URL: http://localhost:5432
+          SUPABASE_ANON_KEY: test-key
+          SUPABASE_SERVICE_ROLE_KEY: test-service-key
+
+      - name: Run IPST invariant test
+        run: |
+          cd packages/db
+          psql -h localhost -U postgres -d kidpen_test -f tests/data/ipst_invariant.spec.sql
+
+  # ============================================
+  # Staging Promotion Guard
+  # ============================================
+  staging-promotion-guard:
+    name: Staging Promotion Guard
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: npm install -g tsx yaml
+
+      - name: Check for pedagogy-review label
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          echo "Checking pedagogy-review label for PR #${PR_NUMBER}..."
+          echo ""
+          echo "NOTE: Staging->Prod promotion requires:"
+          echo "  1. All Content CI checks pass"
+          echo "  2. pedagogy-review label on the merged PR"
+          echo "  3. All sign_off_required bundles have reviewer sign-off"

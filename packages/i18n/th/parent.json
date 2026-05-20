@@ -1,0 +1,191 @@
+{
+  "_namespace": "parent",
+  "_description": "Parent portal and consent verification strings",
+  "common": {
+    "loading": "กำลังโหลด...",
+    "retry": "ลองอีกครั้ง",
+    "cancel": "ยกเลิก",
+    "back": "กลับ",
+    "sign_out": "ออกจากระบบ",
+    "optional": "(ไม่บังคับ)"
+  },
+  "dashboard": {
+    "title": "พอร์ตผู้ปกครอง",
+    "welcome": "สวัสดี {name}",
+    "children": "บุตร/หลานของคุณ",
+    "add_child": "เพิ่มบุตร/หลาน",
+    "view_reports": "ดูรายงาน",
+    "settings": "ตั้งค่าผู้ปกครอง",
+    "notifications": "การแจ้งเตือน",
+    "no_children": "ยังไม่มีบุตร/หลานที่เชื่อมโยง"
+  },
+  "child": {
+    "title": "ข้อมูลบุตร/หลาน",
+    "name": "ชื่อ",
+    "name_placeholder": "ชื่อของบุตร/หลาน",
+    "grade": "ระดับชั้น",
+    "school": "โรงเรียน",
+    "school_placeholder": "ชื่อโรงเรียน",
+    "linked_accounts": "บัญชีที่เชื่อมโยง",
+    "remove_child": "ลบออก"
+  },
+  "consent": {
+    "title": "การยินยอมของผู้ปกครอง",
+    "description": "กรุณายืนยันการเป็นผู้ปกครองและให้ความยินยอม",
+    "verification_method": "วิธียืนยัน",
+    "methods": {
+      "email": "ยืนยันทางอีเมล",
+      "phone": "ยืนยันทางโทรศัพท์",
+      "document": "อัปโหลดเอกสาร"
+    },
+    "form": {
+      "parent_name": "ชื่อผู้ปกครอง",
+      "relationship": "ความสัมพันธ์กับเด็ก",
+      "relationships": {
+        "father": "บิดา",
+        "mother": "มารดา",
+        "guardian": "ผู้ปกครอง",
+        "other": "อื่นๆ"
+      },
+      "phone": "เบอร์โทรศัพท์",
+      "phone_placeholder": "08x-xxx-xxxx",
+      "submit": "ยืนยันการเป็นผู้ปกครอง"
+    },
+    "status": {
+      "pending": "รอการยืนยัน",
+      "verified": "ยืนยันแล้ว",
+      "expired": "หมดอายุ"
+    },
+    "reminder": "การยืนยัมจะหมดอายุใน 30 วัน"
+  },
+  "monitoring": {
+    "title": "การติดตาม",
+    "daily_limit": "จำกัดเวลาใช้งานต่อวัน",
+    "daily_limit_options": {
+      "unlimited": "ไม่จำกัด",
+      "30min": "30 นาที",
+      "1hour": "1 ชั่วโมง",
+      "2hours": "2 ชั่วโมง"
+    },
+    "allowed_hours": "เวลาที่อนุญาตให้ใช้งาน",
+    "content_filter": "กรองเนื้อหา",
+    "content_filter_levels": {
+      "strict": "เข้มงวด",
+      "moderate": "ปานกลาง",
+      "minimal": "ขั้นต่ำ"
+    },
+    "view_chat_history": "ดูประวัติการสนทนา",
+    "view_activity": "ดูกิจกรรม"
+  },
+  "reports": {
+    "title": "รายงานการเรียนรู้",
+    "weekly": "รายสัปดาห์",
+    "monthly": "รายเดือน",
+    "subjects": "รายวิชา",
+    "time_spent": "เวลาที่ใช้",
+    "topics_covered": "หัวข้อที่เรียน",
+    "strengths": "จุดแข็ง",
+    "areas_for_improvement": "สิ่งที่ควรปรับปรุง",
+    "download_pdf": "ดาวน์โหลด PDF"
+  },
+  "settings": {
+    "title": "ตั้งค่าผู้ปกครอง",
+    "notifications": "การแจ้งเตือน",
+    "notify_on": {
+      "daily_summary": "สรุปประจำวัน",
+      "weekly_report": "รายงานประจำสัปดาห์",
+      "child_struggles": "เมื่อบุตร/หลานต้องการความช่วยเหลือ",
+      "new_achievement": "เมื่อมีความสำเร็จใหม่"
+    },
+    "cost_control": {
+      "title": "ควบคุมค่าใช้จ่าย",
+      "monthly_limit": "เพดานค่าใช้จ่ายรายเดือน",
+      "set_limit": "ตั้งค่าเพดาน",
+      "current_spend": "ค่าใช้จ่ายปัจจุบัน",
+      "alert_when": "แจ้งเตือนเมื่อใช้เกิน"
+    }
+  },
+  "errors": {
+    "verification_failed": "การยืนยันไม่สำเร็จ ลองใหม่อีกครั้ง",
+    "invalid_document": "เอกสารไม่ถูกต้อง",
+    "consent_required": "กรุณายืนยันความยินยอมก่อนใช้งาน",
+    "load_failed": "ไม่สามารถโหลดข้อมูล",
+    "dsr_submission_failed": "ไม่สามารถส่งคำขอ DSR",
+    "revocation_failed": "ไม่สามารถเพิกถอนความยินยอม"
+  },
+  "dsr": {
+    "title": "คำขอข้อมูลส่วนบุคคล (DSR)",
+    "description": "ดำเนินการตามสิทธิ์ของคุณภายใต้ PDPA",
+    "select_type": "เลือกประเภทคำขอ",
+    "export": "ส่งออกข้อมูล",
+    "export_description": "รับสำเนาข้อมูลของบุตร/หลานในรูปแบบที่อ่านได้",
+    "delete": "ลบข้อมูล",
+    "delete_description": "ขอให้ลบข้อมูลส่วนบุคคลของบุตร/หลาน",
+    "correct": "แก้ไขข้อมูล",
+    "correct_description": "ขอให้แก้ไขข้อมูลที่ไม่ถูกต้อง",
+    "notes": "หมายเหตุ",
+    "notes_placeholder": "ระบุรายละเอียดเพิ่มเติม (ถ้ามี)",
+    "submit": "ส่งคำขอ",
+    "submitting": "กำลังส่ง...",
+    "submitted": "ส่งคำขอสำเร็จ",
+    "submitted_description": "เราได้รับคำขอของคุณแล้ว จะดำเนินการภายใน 30 วัน",
+    "request_id": "รหัสคำขอ",
+    "submit_another": "ส่งคำขออื่น",
+    "pdpa_rights": "สิทธิ์ตาม PDPA",
+    "pdpa_notice": "คุ้มครองข้อมูลส่วนบุคคล",
+    "pdpa_description": "คุณมีสิทธิ์ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) ในการขอเข้าถึง แก้ไข หรือลบข้อมูลของบุตร/หลาน"
+  },
+  "revoke": {
+    "title": "เพิกถอนความยินยอม",
+    "description": "การเพิกถอนจะระงับบัญชีของบุตร/หลาน",
+    "button": "เพิกถอนความยินยอม",
+    "warning_message": "คุณกำลังจะเพิกถอนความยินยอมสำหรับ {childName}",
+    "consequences": "ผลกระทบที่จะเกิดขึ้น:",
+    "effect_1": "บัญชีของบุตร/หลานจะถูกระงับทันที",
+    "effect_2": "ข้อมูลจะถูกลบหลังผ่านไป 5 นาที",
+    "effect_3": "บุตร/หลานจะไม่สามารถเข้าใช้งานได้",
+    "reason_label": "เหตุผลในการเพิกถอน",
+    "reason_placeholder": "ระบุเหตุผล (ไม่บังคับ)",
+    "proceed": "ดำเนินการต่อ",
+    "final_confirm_title": "ยืนยันการเพิกถอน",
+    "final_warning": "ยืนยันการเพิกถอนสำหรับ {childName}?",
+    "final_warning_description": "การดำเนินการนี้ไม่สามารถย้อนกลับได้",
+    "grace_period": "ระยะเวลาให้ตรวจสอบ",
+    "grace_period_description": "ข้อมูลจะถูกลบหลังผ่านไป 5 นาที หากไม่มีการยกเลิก",
+    "confirm": "ยืนยันการเพิกถอน",
+    "revoking": "กำลังเพิกถอน..."
+  },
+  "pdpa": {
+    "title": "การคุ้มครองข้อมูลส่วนบุคคล",
+    "description": "เราเคารพสิทธิ์ของคุณและบุตร/หลานตาม PDPA",
+    "learn_more": "เรียนรู้เพิ่มเติม",
+    "verification_notice": "การยืนยันนี้จะเปิดให้บุตร/หลานเข้าใช้งานแพลตฟอร์มได้"
+  },
+  "verify": {
+    "verifying": "กำลังยืนยัม...",
+    "verifying_description": "กรุณารอสักครู่ ระบบกำลังตรวจสอบ",
+    "verified": "ยืนยันแล้ว",
+    "success": {
+      "title": "ยืนยันสำเร็จ!",
+      "description": "การยืนยัมเสร็จสิ้น บัญชีของบุตร/หลานพร้อมใช้งานแล้ว"
+    },
+    "invalid": {
+      "title": "ลิงก์ไม่ถูกต้อง",
+      "description": "ลิงก์ยืนยัมไม่ถูกต้อง กรุณาติดต่อฝ่ายสนับสนุน"
+    },
+    "expired": {
+      "title": "ลิงก์หมดอายุ",
+      "description": "ลิงก์ยืนยัมหมดอายุแล้ว กรุณาขอลิงก์ใหม่"
+    },
+    "error_description": "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง",
+    "no_token": "ไม่พบลิงก์ยืนยัม",
+    "child_linked": "บัญชีที่เชื่อมโยง",
+    "redirecting": "จะเปลี่ยนเส้นทางใน {seconds} วินาที",
+    "go_to_portal": "ไปที่พอร์ตผู้ปกครอง",
+    "back_to_home": "กลับหน้าแรก",
+    "what_to_do": "คุณสามารถทำอะไรได้บ้าง",
+    "solution_1": "ติดต่อฝ่ายสนับสนุนเพื่อขอลิงก์ใหม่",
+    "solution_2": "ลองใช้ลิงก์อื่นที่ได้รับในอีเมล",
+    "footer": "© 2567 kidpen.space - สงวนลิขสิทธิ์"
+  }
+}

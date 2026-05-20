@@ -1,0 +1,149 @@
+{
+  "_namespace": "teacher",
+  "_description": "Teacher dashboard and class management strings",
+  "nav": {
+    "dashboard": "Dashboard",
+    "classes": "Classes",
+    "safety": "Safety",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "title": "Teacher Dashboard",
+    "subtitle": "Track student progress in your classes",
+    "welcome": "Hello {name}",
+    "my_classes": "My Classes",
+    "recent_activity": "Recent Activity",
+    "students_count": "{count} students",
+    "add_class": "Add Class",
+    "classes": "Classes",
+    "students": "Students",
+    "avg_mastery": "Average Mastery",
+    "safety_queue": "Safety Events",
+    "select_class": "Select Class",
+    "heatmap": "Mastery Heatmap",
+    "view_details": "View Details",
+    "no_classes": "No classes assigned yet"
+  },
+  "class": {
+    "title": "Classes",
+    "subtitle": "Manage classes and track student progress",
+    "name": "Class Name",
+    "name_placeholder": "e.g., Math 1/1",
+    "description": "Description",
+    "description_placeholder": "Additional details (optional)",
+    "grade": "Grade Level",
+    "grade_level": "Grade Level",
+    "subject": "Subject Taught",
+    "invite_code": "Invite Code",
+    "copy_code": "Copy Code",
+    "share": "Share",
+    "students": "Students",
+    "assignments": "Assignments",
+    "settings": "Settings",
+    "add": "Add Class",
+    "add_first": "Add First Class",
+    "view_heatmap": "View Heatmap",
+    "empty_title": "No Classes Yet",
+    "empty_description": "Get started by adding a class to track student progress",
+    "total_classes": "Total",
+    "total_students": "Total Students"
+  },
+  "student_management": {
+    "title": "Manage Students",
+    "add_student": "Add Student",
+    "remove_student": "Remove Student",
+    "search_student": "Search student",
+    "no_students": "No students in this class yet",
+    "invite_students": "Invite students with code: {code}"
+  },
+  "assignments": {
+    "title": "Assignments",
+    "create": "Create Assignment",
+    "name": "Assignment Name",
+    "name_placeholder": "e.g., Chapter 1 Review Exercises",
+    "due_date": "Due Date",
+    "subject": "Subject",
+    "description": "Description",
+    "questions": "Number of Questions",
+    "status": {
+      "active": "Active",
+      "closed": "Closed",
+      "draft": "Draft"
+    }
+  },
+  "analytics": {
+    "title": "Analytics",
+    "overview": "Overview",
+    "class_progress": "Class Progress",
+    "student_progress": "Student Progress",
+    "topics_covered": "Topics Covered",
+    "common_struggles": "Common Difficulties",
+    "top_performers": "Top Performers"
+  },
+  "settings": {
+    "title": "Settings",
+    "notifications": "Notifications",
+    "notification_preferences": {
+      "new_student": "New student joins",
+      "assignment_submission": "Student submits assignment",
+      "student_struggle": "Student needs help"
+    }
+  },
+  "safety": {
+    "title": "Safety Queue",
+    "subtitle": "Review reported events from students in your classes",
+    "filter": "Filter:",
+    "filter_severity": "Filter by severity",
+    "filter_category": "Filter by category",
+    "filter_status": "Filter by status",
+    "all_severity": "All Levels",
+    "all_categories": "All Categories",
+    "all_status": "All Status",
+    "severity_3plus": "Level 3+",
+    "severity_4plus": "Level 4+",
+    "severity_5": "Level 5 Only",
+    "severity": "Level",
+    "status_open": "Pending",
+    "status_reviewed": "Reviewed",
+    "status_escalated": "Escalated",
+    "events": "events",
+    "event_list": "Event List",
+    "no_events": "No safety events to review",
+    "no_matching_events": "No events matching filters",
+    "mark_reviewed": "Mark Reviewed",
+    "escalate": "Escalate",
+    "review_notes": "Review Notes",
+    "notes_placeholder": "Add notes (optional)...",
+    "reviewed_at": "Reviewed at",
+    "notes": "Notes",
+    "modal_review_title": "Mark as Reviewed",
+    "modal_escalate_title": "Escalate to Admin",
+    "confirm_reviewed": "Confirm Review",
+    "confirm_escalate": "Confirm Escalation",
+    "help_title": "Need Help?",
+    "help_description": "For high severity events (level 4-5) or urgent assistance, please contact an administrator immediately"
+  },
+  "mastery": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "knowledge_components": "Topics",
+  "student": {
+    "name": "Student"
+  },
+  "students": "Students",
+  "errors": {
+    "create_class_error": "Could not create class. Please try again.",
+    "invite_expired": "Invite code has expired",
+    "invalid_invite_code": "Invalid invite code",
+    "remove_student_error": "Could not remove student. Please try again.",
+    "load_failed": "Failed to load data. Please try again.",
+    "heatmap_load_failed": "Failed to load mastery heatmap. Please try again."
+  },
+  "common": {
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "loading": "Loading..."
+  }
+}

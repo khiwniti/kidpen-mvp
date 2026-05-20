@@ -1,0 +1,166 @@
+{
+  "title": "MCP Latency | ความหน่วงบริการ MCP",
+  "description": "Per-service latency for MCP backend services",
+  "tags": ["mcp", "latency", "services"],
+  "timezone": "Asia/Bangkok",
+  "refresh": "30s",
+  "panels": [
+    {
+      "title": "Math Validator Latency p95 (มิลลิวินาที)",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(math_validator_request_duration_seconds_bucket[5m])) by (le)) * 1000",
+          "legendFormat": "Math Validator p95"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 500, "color": "yellow"},
+              {"value": 1000, "color": "red"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "BKT Mastery Latency p95 (มิลลิวินาที)",
+      "type": "timeseries",
+      "gridPos": {"x": 8, "y": 0, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(pybkt_mastery_request_duration_seconds_bucket[5m])) by (le)) * 1000",
+          "legendFormat": "BKT Mastery p95"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 200, "color": "yellow"},
+              {"value": 500, "color": "red"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Safety Moderation Latency p95 (มิลลิวินาที)",
+      "type": "timeseries",
+      "gridPos": {"x": 16, "y": 0, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(safety_mod_request_duration_seconds_bucket[5m])) by (le)) * 1000",
+          "legendFormat": "Safety Mod p95"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 300, "color": "yellow"},
+              {"value": 600, "color": "red"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Thai NLP Latency p95 (มิลลิวินาที)",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 8, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(thai_nlp_request_duration_seconds_bucket[5m])) by (le)) * 1000",
+          "legendFormat": "Thai NLP p95"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        }
+      }
+    },
+    {
+      "title": "Code Runner Latency p95 (มิลลิวินาที)",
+      "type": "timeseries",
+      "gridPos": {"x": 8, "y": 8, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(code_runner_request_duration_seconds_bucket[5m])) by (le)) * 1000",
+          "legendFormat": "Code Runner p95"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        }
+      }
+    },
+    {
+      "title": "Service Health Status | สถานะสุขภาพ",
+      "type": "stat",
+      "gridPos": {"x": 16, "y": 8, "w": 8, "h": 4},
+      "targets": [
+        {
+          "expr": "sum(mcp_service_up) / count(mcp_service_up) * 100"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "red"},
+              {"value": 80, "color": "yellow"},
+              {"value": 100, "color": "green"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Service Request Rate (คำขอ/วินาที) | By Service",
+      "type": "timeseries",
+      "gridPos": {"x": 16, "y": 12, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "sum(rate(mcp_request_total[5m])) by (service)",
+          "legendFormat": "{{service}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        }
+      },
+      "options": {
+        "legend": {"displayMode": "table", "placement": "right"}
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "service",
+        "type": "query",
+        "datasource": "prometheus",
+        "query": "label_values(mcp_service_up, service)",
+        "multi": true
+      }
+    ]
+  }
+}

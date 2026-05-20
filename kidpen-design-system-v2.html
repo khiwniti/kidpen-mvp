@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kidpen.space — Design System v2.0 "Spark of Joy"</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   KIDPEN.SPACE DESIGN SYSTEM v2.0 — "Spark of Joy"
+   
+   Design Philosophy:
+   "Learning should feel like a tiny party" — Khan Academy
+   "Balance of art, UI, and motion for playful feel" — Brilliant × ustwo  
+   "Pointy shapes are off-brand" — Duolingo
+   "Soft brutalism with empathy" — 2026 Design Trends
+   
+   Core Principles:
+   1. LIGHT & WARM — cream backgrounds, not cold whites
+   2. ROUNDED EVERYTHING — no sharp corners, ever
+   3. SUBJECT COLORS — each subject has its own world
+   4. CELEBRATE PROGRESS — delight in every correct answer
+   5. THAI-NATIVE — designed in Thai from day one
+   ================================================================ */
+
+:root {
+  /* ─── BRAND ─── */
+  --brand-gold: #F5A623;
+  --brand-gold-light: #FFF0D4;
+  --brand-gold-dark: #C47A06;
+
+  /* ─── BACKGROUNDS (warm, never cold white) ─── */
+  --bg-primary: #FFFCF7;
+  --bg-secondary: #FFF8EF;
+  --bg-tertiary: #F5F0E8;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-dark: #1A1B2E;
+  --bg-dark-card: #252740;
+
+  /* ─── TEXT ─── */
+  --text-primary: #1A1B2E;
+  --text-secondary: #5C5E7A;
+  --text-muted: #9496AD;
+  --text-hint: #B8BAC9;
+  --text-inverse: #FFFFFF;
+
+  /* ─── SUBJECT COLORS (each subject gets its own world) ─── */
+  /* Math — Confident Blue */
+  --math-50: #EEF4FF; --math-100: #D4E4FF; --math-200: #A8C8FF;
+  --math-400: #4D8AFF; --math-500: #2563EB; --math-600: #1D4ED8;
+  --math-700: #1E40AF; --math-800: #1E3A8A;
+
+  /* Science — Living Green */
+  --science-50: #ECFDF5; --science-100: #D1FAE5; --science-200: #A7F3D0;
+  --science-400: #34D399; --science-500: #10B981; --science-600: #059669;
+  --science-700: #047857; --science-800: #065F46;
+
+  /* Coding — Creative Purple */
+  --coding-50: #F5F3FF; --coding-100: #EDE9FE; --coding-200: #DDD6FE;
+  --coding-400: #A78BFA; --coding-500: #8B5CF6; --coding-600: #7C3AED;
+  --coding-700: #6D28D9; --coding-800: #5B21B6;
+
+  /* Physics — Energetic Orange */
+  --physics-50: #FFF7ED; --physics-100: #FFEDD5; --physics-200: #FED7AA;
+  --physics-400: #FB923C; --physics-500: #F97316; --physics-600: #EA580C;
+  --physics-700: #C2410C; --physics-800: #9A3412;
+
+  /* Data — Curious Teal */
+  --data-50: #F0FDFA; --data-100: #CCFBF1; --data-200: #99F6E4;
+  --data-400: #2DD4BF; --data-500: #14B8A6; --data-600: #0D9488;
+  --data-700: #0F766E; --data-800: #115E59;
+
+  /* ─── FEEDBACK ─── */
+  --success: #22C55E; --success-bg: #F0FDF4; --success-border: #BBF7D0;
+  --error: #EF4444; --error-bg: #FEF2F2; --error-border: #FECACA;
+  --warning: #F59E0B; --warning-bg: #FFFBEB; --warning-border: #FDE68A;
+  --info: #6366F1; --info-bg: #EEF2FF; --info-border: #C7D2FE;
+  --hint: #8B5CF6; --hint-bg: #F5F3FF; --hint-border: #DDD6FE;
+
+  /* ─── GAMIFICATION ─── */
+  --xp-gold: #FFB800;
+  --streak-flame: #FF6B35;
+  --level-emerald: #10B981;
+  --league-blue: #3B82F6;
+
+  /* ─── BORDERS ─── */
+  --border-light: rgba(0,0,0,0.06);
+  --border-default: rgba(0,0,0,0.1);
+  --border-strong: rgba(0,0,0,0.15);
+  --border-focus: var(--brand-gold);
+
+  /* ─── TYPOGRAPHY ─── */
+  --font-display: 'Outfit', 'Nunito', sans-serif;
+  --font-body: 'IBM Plex Sans Thai', 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* ─── SPACING (4px grid) ─── */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+  --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+
+  /* ─── RADII (generous, always rounded) ─── */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+  --r-xl: 20px; --r-2xl: 24px; --r-3xl: 32px; --r-pill: 999px;
+
+  /* ─── SHADOWS (soft, warm — "gummy" feel) ─── */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.1);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.12);
+  --shadow-button: 0 4px 0px rgba(0,0,0,0.1);
+  --shadow-button-active: 0 2px 0px rgba(0,0,0,0.1);
+  --shadow-glow: 0 0 24px rgba(245,166,35,0.2);
+
+  /* ─── TRANSITIONS ─── */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 150ms; --dur-normal: 250ms; --dur-slow: 400ms;
+}
+
+/* ─── DARK MODE ─── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #0F1019; --bg-secondary: #181924;
+    --bg-tertiary: #1F2133; --bg-card: #252740; --bg-elevated: #2D2F48;
+    --text-primary: #F0F1F5; --text-secondary: #A8AABE;
+    --text-muted: #6B6D82; --text-hint: #4A4C5E;
+    --border-light: rgba(255,255,255,0.06);
+    --border-default: rgba(255,255,255,0.1);
+    --border-strong: rgba(255,255,255,0.16);
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.35);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+    --shadow-button: 0 4px 0px rgba(0,0,0,0.4);
+  }
+}
+
+/* ─── RESET ─── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px}
+::selection{background:rgba(245,166,35,0.2)}
+
+/* ─── LAYOUT ─── */
+.ds{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--bg-card);border-right:1px solid var(--border-light);padding:var(--sp-8) var(--sp-5);position:fixed;top:0;left:0;bottom:0;width:240px;overflow-y:auto;z-index:100}
+.side::-webkit-scrollbar{width:3px}
+.side::-webkit-scrollbar-thumb{background:var(--border-default);border-radius:2px}
+.main{grid-column:2;padding:var(--sp-12) var(--sp-16);max-width:960px}
+.logo-row{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-1);text-decoration:none}
+.logo-row .mark{width:36px;height:36px}
+.logo-row .word{font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--text-primary);letter-spacing:-0.5px}
+.logo-row .word em{font-style:normal;color:var(--brand-gold)}
+.ver{font-size:11px;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:var(--sp-10)}
+.nav-g{margin-bottom:var(--sp-6)}
+.nav-l{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);padding:var(--sp-2) var(--sp-3)}
+.nav-a{display:block;padding:6px var(--sp-3);font-size:13px;color:var(--text-secondary);text-decoration:none;border-radius:var(--r-sm);transition:all var(--dur-fast)}
+.nav-a:hover{color:var(--text-primary);background:var(--bg-secondary)}
+.nav-a.on{color:var(--brand-gold-dark);background:var(--brand-gold-light);font-weight:600}
+
+/* ─── SECTIONS ─── */
+.sec{margin-bottom:var(--sp-24);scroll-margin-top:var(--sp-8)}
+.sec-t{font-family:var(--font-display);font-size:36px;font-weight:800;letter-spacing:-0.5px;margin-bottom:var(--sp-2);line-height:1.2}
+.sec-d{font-size:17px;color:var(--text-secondary);margin-bottom:var(--sp-10);max-width:600px;font-weight:400;line-height:1.7}
+.sub{margin-bottom:var(--sp-12)}
+.sub-t{font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:var(--sp-5);display:flex;align-items:center;gap:var(--sp-2)}
+.note{font-size:13px;color:var(--text-muted);margin-bottom:var(--sp-4);line-height:1.6}
+
+/* ─── SWATCHES ─── */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:var(--sp-3);margin-bottom:var(--sp-6)}
+.sw{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform var(--dur-normal) var(--ease-bounce)}
+.sw:hover{transform:translateY(-3px) scale(1.02)}
+.sw-top{height:56px}
+.sw-bot{padding:var(--sp-2) var(--sp-3);background:var(--bg-card);border-top:1px solid var(--border-light)}
+.sw-name{font-size:11px;font-weight:700;color:var(--text-primary)}
+.sw-hex{font-size:10px;font-family:var(--font-mono);color:var(--text-muted)}
+
+/* ─── COMPONENT SHOWCASE ─── */
+.showcase{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--r-2xl);padding:var(--sp-8);margin-bottom:var(--sp-6);box-shadow:var(--shadow-sm)}
+.showcase-label{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--sp-4)}
+.row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center;margin-bottom:var(--sp-4)}
+
+/* ─── BUTTONS (Duolingo-style: rounded, raised, bouncy) ─── */
+.btn{font-family:var(--font-display);font-weight:700;border:none;cursor:pointer;border-radius:var(--r-pill);transition:all var(--dur-fast);text-decoration:none;display:inline-flex;align-items:center;gap:var(--sp-2);position:relative;transform:translateY(0)}
+.btn:active{transform:translateY(2px)}
+/* sizes */
+.btn-sm{padding:6px 16px;font-size:13px}
+.btn-md{padding:10px 24px;font-size:14px}
+.btn-lg{padding:14px 32px;font-size:16px}
+.btn-xl{padding:18px 40px;font-size:18px}
+/* primary (gold, raised bottom border) */
+.btn-pri{background:var(--brand-gold);color:#fff;box-shadow:0 4px 0 var(--brand-gold-dark)}
+.btn-pri:hover{background:#FFB940;transform:translateY(-1px);box-shadow:0 5px 0 var(--brand-gold-dark)}
+.btn-pri:active{box-shadow:0 2px 0 var(--brand-gold-dark);transform:translateY(2px)}
+/* subject buttons */
+.btn-math{background:var(--math-500);color:#fff;box-shadow:0 4px 0 var(--math-700)}
+.btn-math:hover{background:var(--math-400);transform:translateY(-1px)}
+.btn-math:active{box-shadow:0 2px 0 var(--math-700);transform:translateY(2px)}
+.btn-science{background:var(--science-500);color:#fff;box-shadow:0 4px 0 var(--science-700)}
+.btn-science:hover{background:var(--science-400);transform:translateY(-1px)}
+.btn-science:active{box-shadow:0 2px 0 var(--science-700);transform:translateY(2px)}
+.btn-coding{background:var(--coding-500);color:#fff;box-shadow:0 4px 0 var(--coding-700)}
+.btn-coding:hover{background:var(--coding-400);transform:translateY(-1px)}
+.btn-coding:active{box-shadow:0 2px 0 var(--coding-700);transform:translateY(2px)}
+.btn-physics{background:var(--physics-500);color:#fff;box-shadow:0 4px 0 var(--physics-700)}
+.btn-physics:hover{background:var(--physics-400);transform:translateY(-1px)}
+.btn-physics:active{box-shadow:0 2px 0 var(--physics-700);transform:translateY(2px)}
+/* secondary (outlined) */
+.btn-sec{background:var(--bg-card);color:var(--text-primary);border:2px solid var(--border-default);box-shadow:0 4px 0 var(--border-default)}
+.btn-sec:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.btn-sec:active{box-shadow:0 2px 0 var(--border-default);transform:translateY(2px)}
+/* ghost */
+.btn-ghost{background:transparent;color:var(--text-secondary)}
+.btn-ghost:hover{background:var(--bg-tertiary);color:var(--text-primary)}
+/* disabled */
+.btn-dis{background:var(--bg-tertiary);color:var(--text-hint);cursor:not-allowed;box-shadow:none}
+.btn-dis:hover,.btn-dis:active{transform:none}
+
+/* ─── BADGES ─── */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:var(--r-pill);font-size:12px;font-weight:700;font-family:var(--font-display)}
+.badge-gold{background:var(--brand-gold-light);color:var(--brand-gold-dark)}
+.badge-math{background:var(--math-100);color:var(--math-700)}
+.badge-science{background:var(--science-100);color:var(--science-700)}
+.badge-coding{background:var(--coding-100);color:var(--coding-700)}
+.badge-physics{background:var(--physics-100);color:var(--physics-700)}
+.badge-data{background:var(--data-100);color:var(--data-700)}
+.badge-success{background:var(--success-bg);color:#15803D}
+.badge-error{background:var(--error-bg);color:#B91C1C}
+
+/* ─── XP & STREAK ─── */
+.xp{display:inline-flex;align-items:center;gap:5px;padding:5px 14px;border-radius:var(--r-pill);font-size:13px;font-weight:800;font-family:var(--font-display);background:linear-gradient(135deg,#FFE066,#FFB800);color:#7A5200;box-shadow:0 2px 8px rgba(255,184,0,0.3)}
+.streak{display:inline-flex;align-items:center;gap:5px;padding:5px 14px;border-radius:var(--r-pill);font-size:13px;font-weight:800;font-family:var(--font-display);background:linear-gradient(135deg,#FFAA7A,#FF6B35);color:#fff;box-shadow:0 2px 8px rgba(255,107,53,0.3)}
+
+/* ─── INPUTS ─── */
+.inp-g{margin-bottom:var(--sp-4);max-width:320px}
+.inp-l{display:block;font-size:13px;font-weight:600;margin-bottom:var(--sp-2);color:var(--text-secondary)}
+.inp{width:100%;padding:12px 16px;background:var(--bg-card);border:2px solid var(--border-default);border-radius:var(--r-lg);color:var(--text-primary);font-family:var(--font-body);font-size:15px;transition:all var(--dur-fast);outline:none}
+.inp::placeholder{color:var(--text-hint)}
+.inp:hover{border-color:var(--border-strong)}
+.inp:focus{border-color:var(--brand-gold);box-shadow:0 0 0 4px rgba(245,166,35,0.15)}
+.inp-err{border-color:var(--error)!important}
+.inp-err:focus{box-shadow:0 0 0 4px rgba(239,68,68,0.15)!important}
+.inp-hint{font-size:12px;color:var(--text-muted);margin-top:var(--sp-1)}
+.inp-error{font-size:12px;color:var(--error);margin-top:var(--sp-1)}
+
+/* ─── CARDS (soft elevated, "gummy") ─── */
+.card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--r-2xl);padding:var(--sp-6);box-shadow:var(--shadow-sm);transition:all var(--dur-normal) var(--ease-smooth)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.card-top{height:6px;border-radius:var(--r-2xl) var(--r-2xl) 0 0;margin:-24px -24px 16px;position:relative}
+.card-top.math{background:linear-gradient(90deg,var(--math-400),var(--math-200))}
+.card-top.science{background:linear-gradient(90deg,var(--science-400),var(--science-200))}
+.card-top.coding{background:linear-gradient(90deg,var(--coding-400),var(--coding-200))}
+.card-top.physics{background:linear-gradient(90deg,var(--physics-400),var(--physics-200))}
+
+/* ─── PROGRESS ─── */
+.prog-track{width:100%;height:10px;background:var(--bg-tertiary);border-radius:var(--r-pill);overflow:hidden}
+.prog-fill{height:100%;border-radius:var(--r-pill);transition:width var(--dur-slow) var(--ease-smooth)}
+.prog-fill.gold{background:linear-gradient(90deg,var(--brand-gold),#FFD166)}
+.prog-fill.math{background:linear-gradient(90deg,var(--math-600),var(--math-400))}
+.prog-fill.science{background:linear-gradient(90deg,var(--science-600),var(--science-400))}
+
+/* ─── STEP DOTS ─── */
+.steps{display:flex;align-items:center;gap:var(--sp-2)}
+.step-d{width:12px;height:12px;border-radius:50%;border:2px solid var(--border-default);background:transparent;transition:all var(--dur-normal)}
+.step-d.done{background:var(--success);border-color:var(--success)}
+.step-d.now{border-color:var(--brand-gold);box-shadow:0 0 0 4px rgba(245,166,35,0.15)}
+.step-ln{width:20px;height:2px;background:var(--border-default);border-radius:1px}
+.step-ln.done{background:var(--success)}
+
+/* ─── FEEDBACK STATES ─── */
+.fb{border-radius:var(--r-xl);padding:var(--sp-4) var(--sp-5);display:flex;align-items:flex-start;gap:var(--sp-3)}
+.fb-ok{background:var(--success-bg);border:2px solid var(--success-border)}
+.fb-no{background:var(--error-bg);border:2px solid var(--error-border)}
+.fb-hint{background:var(--hint-bg);border:2px solid var(--hint-border)}
+.fb-ico{font-size:22px;line-height:1}
+.fb-title{font-size:14px;font-weight:700}
+.fb-text{font-size:13px;color:var(--text-secondary);margin-top:2px}
+
+/* ─── CODE BLOCK ─── */
+.code{background:var(--bg-dark);border-radius:var(--r-lg);padding:var(--sp-5);font-family:var(--font-mono);font-size:13px;color:#E0E0F0;line-height:1.7;overflow-x:auto}
+.code .k{color:#7DD3FC} .code .v{color:#FCD34D} .code .c{color:#6B7280}
+
+/* ─── TYPOGRAPHY SPECIMEN ─── */
+.type-row{display:grid;grid-template-columns:90px 1fr;align-items:baseline;padding:var(--sp-3) 0;border-bottom:1px solid var(--border-light);gap:var(--sp-3)}
+.type-meta{font-size:11px;font-family:var(--font-mono);color:var(--text-muted)}
+
+/* ─── SPACING VIS ─── */
+.sp-grid{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:flex-end}
+.sp-item{text-align:center}
+.sp-block{background:rgba(245,166,35,0.15);border:1px solid rgba(245,166,35,0.25);border-radius:var(--r-sm);margin-bottom:var(--sp-1)}
+.sp-label{font-size:10px;font-family:var(--font-mono);color:var(--text-muted)}
+
+/* ─── RADII VIS ─── */
+.r-grid{display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:flex-end}
+.r-item{text-align:center}
+.r-block{width:56px;height:56px;background:var(--bg-tertiary);border:2px solid var(--brand-gold);margin-bottom:var(--sp-1)}
+
+/* ─── LESSON PATTERN ─── */
+.lesson-mock{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--r-3xl);overflow:hidden;box-shadow:var(--shadow-md)}
+.lesson-bar{padding:12px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-light);background:var(--bg-secondary)}
+.lesson-body{display:grid;grid-template-columns:1fr 1fr;min-height:320px}
+.lesson-left{padding:var(--sp-8);display:flex;flex-direction:column}
+.lesson-right{padding:var(--sp-8);background:var(--math-50);display:flex;align-items:center;justify-content:center;border-left:1px solid var(--border-light)}
+
+/* ─── PRINCIPLE CARDS ─── */
+.princ{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}
+.princ-card{background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--r-xl);padding:var(--sp-6);box-shadow:var(--shadow-xs)}
+.princ-ico{font-size:28px;margin-bottom:var(--sp-3)}
+.princ-card h4{font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:var(--sp-2)}
+.princ-card p{font-size:13px;color:var(--text-secondary);line-height:1.6}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .ds{grid-template-columns:1fr}
+  .side{display:none}
+  .main{grid-column:1;padding:var(--sp-6)}
+  .princ,.lesson-body{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="ds">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="side">
+  <a class="logo-row" href="#">
+    <svg class="mark" viewBox="0 0 48 48" fill="none">
+      <circle cx="24" cy="24" r="22" fill="#FFF0D4" stroke="#F5A623" stroke-width="2"/>
+      <circle cx="24" cy="24" r="14" fill="#FFE4A8" stroke="#F5A623" stroke-width="1.5"/>
+      <path d="M18 28C18 28 19 22 24 19C29 22 30 28 30 28" stroke="#C47A06" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="24" cy="15" r="3" fill="#F5A623"/>
+      <line x1="24" y1="8" x2="24" y2="11" stroke="#F5A623" stroke-width="2" stroke-linecap="round"/>
+      <line x1="29" y1="10" x2="27.5" y2="12.5" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="19" y1="10" x2="20.5" y2="12.5" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span class="word">kid<em>pen</em></span>
+  </a>
+  <div class="ver">Design System v2.0 "Spark of Joy"</div>
+  <nav>
+    <div class="nav-g">
+      <div class="nav-l">Philosophy</div>
+      <a class="nav-a on" href="#principles">Design principles</a>
+      <a class="nav-a" href="#research">Research insights</a>
+    </div>
+    <div class="nav-g">
+      <div class="nav-l">Foundation</div>
+      <a class="nav-a" href="#colors">Colors</a>
+      <a class="nav-a" href="#typography">Typography</a>
+      <a class="nav-a" href="#spacing">Spacing</a>
+      <a class="nav-a" href="#radii">Radii</a>
+      <a class="nav-a" href="#shadows">Shadows</a>
+      <a class="nav-a" href="#motion">Motion</a>
+    </div>
+    <div class="nav-g">
+      <div class="nav-l">Components</div>
+      <a class="nav-a" href="#buttons">Buttons</a>
+      <a class="nav-a" href="#badges">Badges & XP</a>
+      <a class="nav-a" href="#inputs">Inputs</a>
+      <a class="nav-a" href="#cards">Cards</a>
+      <a class="nav-a" href="#feedback">Feedback</a>
+      <a class="nav-a" href="#progress">Progress</a>
+    </div>
+    <div class="nav-g">
+      <div class="nav-l">Patterns</div>
+      <a class="nav-a" href="#lesson">Lesson UI</a>
+      <a class="nav-a" href="#tailwind">Tailwind config</a>
+    </div>
+  </nav>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+
+<!-- PRINCIPLES -->
+<section class="sec" id="principles">
+  <div class="sec-t">Design principles</div>
+  <p class="sec-d">
+    Five principles that guide every pixel of kidpen.space. Derived from deep research into
+    Brilliant.org, Duolingo, and Khan Academy's Wonder Blocks — adapted for Thai STEM students.
+  </p>
+  <div class="princ">
+    <div class="princ-card">
+      <div class="princ-ico">☀️</div>
+      <h4>Light & warm</h4>
+      <p>Cream backgrounds, not cold whites. Warm gold accents, not sterile grays. The platform should feel like sunlight, not a laboratory. Inspired by Duolingo's white-with-warmth approach.</p>
+    </div>
+    <div class="princ-card">
+      <div class="princ-ico">🫧</div>
+      <h4>Rounded everything</h4>
+      <p>"Pointy shapes are off-brand" — Duolingo. Every corner is rounded, every button is a pill, every card has soft edges. This signals safety, friendliness, and approachability for students.</p>
+    </div>
+    <div class="princ-card">
+      <div class="princ-ico">🎨</div>
+      <h4>Subject worlds</h4>
+      <p>Each subject gets its own color world. Math is blue (trust, logic). Science is green (nature, growth). Coding is purple (creativity). Students know where they are at a glance.</p>
+    </div>
+    <div class="princ-card">
+      <div class="princ-ico">🎉</div>
+      <h4>Celebrate progress</h4>
+      <p>"Make learning feel like a tiny party" — Khan Academy. Every correct answer gets a micro-celebration. Streaks, XP, and badges create positive feedback loops without over-gamifying.</p>
+    </div>
+    <div class="princ-card">
+      <div class="princ-ico">🇹🇭</div>
+      <h4>Thai-native</h4>
+      <p>Not translated — designed in Thai from day one. IBM Plex Sans Thai for body text, IPST vocabulary, Thai cultural contexts in problems. ม.1 students in ร้อยเอ็ด feel as welcomed as those in กรุงเทพ.</p>
+    </div>
+    <div class="princ-card">
+      <div class="princ-ico">✨</div>
+      <h4>Soft "gummy" depth</h4>
+      <p>2026's "Gimme Gummy" trend: elements feel slightly raised, touchable, alive. Buttons have bottom shadows (like Duolingo), cards lift on hover, transitions bounce with spring easing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="sec" id="research">
+  <div class="sec-t">Research insights</div>
+  <p class="sec-d">Key learnings from the three best education design systems in the world, plus 2026 design trends.</p>
+  <div class="showcase">
+    <div class="showcase-label">From Brilliant.org × ustwo</div>
+    <p class="note">
+      <strong style="color:var(--text-primary)">Game Feel:</strong> Balance art, UI, and motion for both playful feel AND necessary guidance. Whimsical celebrations for success, gentle encouragement for struggle. Mascot character (Koji) guides learners. Rive for cross-platform interactive animations. CoFo Robert + CoFo Sans typography. "Every 30ms we shave off loading makes a difference."
+    </p>
+  </div>
+  <div class="showcase">
+    <div class="showcase-label">From Duolingo Design System</div>
+    <p class="note">
+      <strong style="color:var(--text-primary)">Shape Language:</strong> All illustrations from 3 basic shapes — rounded rectangle, circle, rounded triangle. Never gray (appears lifeless). Pill-shaped buttons with bottom shadow (raised feel). DIN Rounded font. White backgrounds with pastel accents. Floating objects for playfulness. Rive state machines for lip-sync and celebrations.
+    </p>
+  </div>
+  <div class="showcase">
+    <div class="showcase-label">From Khan Academy Wonder Blocks</div>
+    <p class="note">
+      <strong style="color:var(--text-primary)">Intensity Scale:</strong> Color tokens organized by intensity (Primary → Subtle → Strong). Three domains: Core, Learning, Component. Design goal: "approachable + credible." Fuse minimalism with friendly classroom feel. Reduced 50 button types to a unified system. Subject-specific colors for content domains.
+    </p>
+  </div>
+  <div class="showcase">
+    <div class="showcase-label">From 2026 Design Trends</div>
+    <p class="note">
+      <strong style="color:var(--text-primary)">Gimme Gummy + Soft Brutalism:</strong> Soft, squishy, almost touchable designs. Rounded forms, subtle 3D shadows. Bubbly typography. Emotional interfaces that adapt. Playful doodles as micro-interactions. Bold type paired with muted tones = "confident but human." Kinetic typography for engagement.
+    </p>
+  </div>
+</section>
+
+<!-- COLORS -->
+<section class="sec" id="colors">
+  <div class="sec-t">Colors</div>
+  <p class="sec-d">
+    Subject-based color worlds inspired by Khan Academy's domain system. Warm gold brand anchor.
+    Each subject color has 8 stops from lightest (backgrounds) to darkest (text-on-color).
+  </p>
+
+  <div class="sub">
+    <div class="sub-t">🌟 Brand Gold — Primary CTA & Identity</div>
+    <div class="swatches">
+      <div class="sw"><div class="sw-top" style="background:#FFF0D4"></div><div class="sw-bot"><div class="sw-name">Gold Light</div><div class="sw-hex">#FFF0D4</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:#FFD166"></div><div class="sw-bot"><div class="sw-name">Gold 200</div><div class="sw-hex">#FFD166</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:#F5A623"></div><div class="sw-bot"><div class="sw-name">Gold 400 ★</div><div class="sw-hex">#F5A623</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:#C47A06"></div><div class="sw-bot"><div class="sw-name">Gold 600</div><div class="sw-hex">#C47A06</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:#7A4B00"></div><div class="sw-bot"><div class="sw-name">Gold 800</div><div class="sw-hex">#7A4B00</div></div></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-t">📐 Math — Confident Blue</div>
+    <div class="swatches">
+      <div class="sw"><div class="sw-top" style="background:var(--math-50)"></div><div class="sw-bot"><div class="sw-name">Math 50</div><div class="sw-hex">#EEF4FF</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--math-200)"></div><div class="sw-bot"><div class="sw-name">Math 200</div><div class="sw-hex">#A8C8FF</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--math-400)"></div><div class="sw-bot"><div class="sw-name">Math 400</div><div class="sw-hex">#4D8AFF</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--math-600)"></div><div class="sw-bot"><div class="sw-name">Math 600</div><div class="sw-hex">#1D4ED8</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--math-800)"></div><div class="sw-bot"><div class="sw-name">Math 800</div><div class="sw-hex">#1E3A8A</div></div></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-t">🔬 Science — Living Green</div>
+    <div class="swatches">
+      <div class="sw"><div class="sw-top" style="background:var(--science-50)"></div><div class="sw-bot"><div class="sw-name">Sci 50</div><div class="sw-hex">#ECFDF5</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--science-200)"></div><div class="sw-bot"><div class="sw-name">Sci 200</div><div class="sw-hex">#A7F3D0</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--science-400)"></div><div class="sw-bot"><div class="sw-name">Sci 400</div><div class="sw-hex">#34D399</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--science-600)"></div><div class="sw-bot"><div class="sw-name">Sci 600</div><div class="sw-hex">#059669</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--science-800)"></div><div class="sw-bot"><div class="sw-name">Sci 800</div><div class="sw-hex">#065F46</div></div></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-t">💻 Coding — Creative Purple</div>
+    <div class="swatches">
+      <div class="sw"><div class="sw-top" style="background:var(--coding-50)"></div><div class="sw-bot"><div class="sw-name">Code 50</div><div class="sw-hex">#F5F3FF</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--coding-200)"></div><div class="sw-bot"><div class="sw-name">Code 200</div><div class="sw-hex">#DDD6FE</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--coding-400)"></div><div class="sw-bot"><div class="sw-name">Code 400</div><div class="sw-hex">#A78BFA</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--coding-600)"></div><div class="sw-bot"><div class="sw-name">Code 600</div><div class="sw-hex">#7C3AED</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--coding-800)"></div><div class="sw-bot"><div class="sw-name">Code 800</div><div class="sw-hex">#5B21B6</div></div></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-t">⚡ Physics — Energetic Orange</div>
+    <div class="swatches">
+      <div class="sw"><div class="sw-top" style="background:var(--physics-50)"></div><div class="sw-bot"><div class="sw-name">Phys 50</div><div class="sw-hex">#FFF7ED</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--physics-200)"></div><div class="sw-bot"><div class="sw-name">Phys 200</div><div class="sw-hex">#FED7AA</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--physics-400)"></div><div class="sw-bot"><div class="sw-name">Phys 400</div><div class="sw-hex">#FB923C</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--physics-600)"></div><div class="sw-bot"><div class="sw-name">Phys 600</div><div class="sw-hex">#EA580C</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:var(--physics-800)"></div><div class="sw-bot"><div class="sw-name">Phys 800</div><div class="sw-hex">#9A3412</div></div></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="sub-t">☀️ Backgrounds — Warm, never cold</div>
+    <p class="note">"Never use gray — it appears lifeless and cold" — Duolingo. All backgrounds have a warm cream undertone.</p>
+    <div class="swatches">
+      <div class="sw"><div class="sw-top" style="background:#FFFCF7;border:1px solid #eee"></div><div class="sw-bot"><div class="sw-name">Primary</div><div class="sw-hex">#FFFCF7</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:#FFF8EF;border:1px solid #eee"></div><div class="sw-bot"><div class="sw-name">Secondary</div><div class="sw-hex">#FFF8EF</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:#F5F0E8;border:1px solid #eee"></div><div class="sw-bot"><div class="sw-name">Tertiary</div><div class="sw-hex">#F5F0E8</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:#FFFFFF;border:1px solid #eee"></div><div class="sw-bot"><div class="sw-name">Card</div><div class="sw-hex">#FFFFFF</div></div></div>
+      <div class="sw"><div class="sw-top" style="background:#1A1B2E"></div><div class="sw-bot"><div class="sw-name">Dark mode</div><div class="sw-hex">#1A1B2E</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section class="sec" id="typography">
+  <div class="sec-t">Typography</div>
+  <p class="sec-d">
+    Outfit for display (rounded, modern, geometric — the Duolingo "DIN Rounded" equivalent for open source).
+    IBM Plex Sans Thai for body (professional Thai rendering). JetBrains Mono for math and code.
+  </p>
+
+  <div class="showcase">
+    <div class="showcase-label">Display — Outfit</div>
+    <p style="font-family:var(--font-display);font-size:36px;font-weight:800;letter-spacing:-0.5px">kid<span style="color:var(--brand-gold)">pen</span>.space — คิดเป็น</p>
+    <p style="font-size:13px;color:var(--text-muted);margin-top:var(--sp-2)">Used for: Headlines, section titles, numbers, buttons, badges. Rounded letterforms feel friendly and confident.</p>
+  </div>
+  <div class="showcase">
+    <div class="showcase-label">Body — IBM Plex Sans Thai</div>
+    <p style="font-family:var(--font-body);font-size:17px;color:var(--text-secondary);line-height:1.7">เรียนรู้คณิตศาสตร์ วิทยาศาสตร์ และการเขียนโปรแกรม ด้วยบทเรียนแบบ interactive ที่ออกแบบมาให้เข้าใจด้วยตัวเอง ฟรีตลอดชีพ สำหรับนักเรียนไทยทุกคน</p>
+    <p style="font-size:13px;color:var(--text-muted);margin-top:var(--sp-2)">Used for: Body text, descriptions, lesson content, UI labels. Clean Thai rendering with excellent readability.</p>
+  </div>
+  <div class="showcase">
+    <div class="showcase-label">Mono — JetBrains Mono</div>
+    <p style="font-family:var(--font-mono);font-size:16px;color:var(--math-600)">A = π × r² = 3.14159 × 7² = 153.94 cm²</p>
+    <p style="font-size:13px;color:var(--text-muted);margin-top:var(--sp-2)">Used for: Math formulas, code blocks, data values, variable names. Ligatures enabled for clean operators.</p>
+  </div>
+
+  <div class="sub">
+    <div class="sub-t">Type scale</div>
+    <div>
+      <div class="type-row"><div class="type-meta">Hero 48px</div><div style="font-family:var(--font-display);font-size:42px;font-weight:900;letter-spacing:-1px;line-height:1.1">คิดเป็น</div></div>
+      <div class="type-row"><div class="type-meta">H1 36px</div><div style="font-family:var(--font-display);font-size:32px;font-weight:800;letter-spacing:-0.5px">Section title</div></div>
+      <div class="type-row"><div class="type-meta">H2 24px</div><div style="font-family:var(--font-display);font-size:24px;font-weight:700">Subsection heading</div></div>
+      <div class="type-row"><div class="type-meta">H3 20px</div><div style="font-family:var(--font-display);font-size:20px;font-weight:700">Card title</div></div>
+      <div class="type-row"><div class="type-meta">Body 16px</div><div style="font-size:16px">Default body — เนื้อหาหลักของบทเรียน</div></div>
+      <div class="type-row"><div class="type-meta">Small 14px</div><div style="font-size:14px;color:var(--text-secondary)">Secondary text and captions</div></div>
+      <div class="type-row"><div class="type-meta">Micro 12px</div><div style="font-size:12px;color:var(--text-muted)">Hints, timestamps, metadata</div></div>
+      <div class="type-row"><div class="type-meta">Overline 10px</div><div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted)">Section label / overline</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPACING -->
+<section class="sec" id="spacing">
+  <div class="sec-t">Spacing</div>
+  <p class="sec-d">4px base grid. Generous whitespace signals quality and reduces cognitive load. "Clutter and sloppy craft are a no-go" — Khan Academy.</p>
+  <div class="sp-grid">
+    <div class="sp-item"><div class="sp-block" style="width:4px;height:4px"></div><div class="sp-label">1 · 4</div></div>
+    <div class="sp-item"><div class="sp-block" style="width:8px;height:8px"></div><div class="sp-label">2 · 8</div></div>
+    <div class="sp-item"><div class="sp-block" style="width:12px;height:12px"></div><div class="sp-label">3 · 12</div></div>
+    <div class="sp-item"><div class="sp-block" style="width:16px;height:16px"></div><div class="sp-label">4 · 16</div></div>
+    <div class="sp-item"><div class="sp-block" style="width:24px;height:24px"></div><div class="sp-label">6 · 24</div></div>
+    <div class="sp-item"><div class="sp-block" style="width:32px;height:32px"></div><div class="sp-label">8 · 32</div></div>
+    <div class="sp-item"><div class="sp-block" style="width:48px;height:48px"></div><div class="sp-label">12 · 48</div></div>
+    <div class="sp-item"><div class="sp-block" style="width:64px;height:64px"></div><div class="sp-label">16 · 64</div></div>
+    <div class="sp-item"><div class="sp-block" style="width:80px;height:80px"></div><div class="sp-label">20 · 80</div></div>
+    <div class="sp-item"><div class="sp-block" style="width:96px;height:96px"></div><div class="sp-label">24 · 96</div></div>
+  </div>
+</section>
+
+<!-- RADII -->
+<section class="sec" id="radii">
+  <div class="sec-t">Border radius</div>
+  <p class="sec-d">"Pointy shapes are off-brand" — every edge is rounded. Pill shapes for interactive elements.</p>
+  <div class="r-grid">
+    <div class="r-item"><div class="r-block" style="border-radius:8px"></div><div class="sp-label">sm · 8px</div></div>
+    <div class="r-item"><div class="r-block" style="border-radius:12px"></div><div class="sp-label">md · 12px</div></div>
+    <div class="r-item"><div class="r-block" style="border-radius:16px"></div><div class="sp-label">lg · 16px</div></div>
+    <div class="r-item"><div class="r-block" style="border-radius:20px"></div><div class="sp-label">xl · 20px</div></div>
+    <div class="r-item"><div class="r-block" style="border-radius:24px"></div><div class="sp-label">2xl · 24px</div></div>
+    <div class="r-item"><div class="r-block" style="border-radius:32px"></div><div class="sp-label">3xl · 32px</div></div>
+    <div class="r-item"><div class="r-block" style="border-radius:999px;width:96px"></div><div class="sp-label">pill</div></div>
+  </div>
+</section>
+
+<!-- SHADOWS -->
+<section class="sec" id="shadows">
+  <div class="sec-t">Shadows & depth</div>
+  <p class="sec-d">Soft, warm shadows for the "gummy" feel. Button shadows create a tactile, raised appearance (Duolingo-style).</p>
+  <div class="row" style="gap:var(--sp-6)">
+    <div style="width:120px;height:80px;background:var(--bg-card);border-radius:var(--r-xl);box-shadow:var(--shadow-xs);display:flex;align-items:center;justify-content:center"><span style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">xs</span></div>
+    <div style="width:120px;height:80px;background:var(--bg-card);border-radius:var(--r-xl);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center"><span style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">sm</span></div>
+    <div style="width:120px;height:80px;background:var(--bg-card);border-radius:var(--r-xl);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center"><span style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">md</span></div>
+    <div style="width:120px;height:80px;background:var(--bg-card);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center"><span style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">lg</span></div>
+    <div style="width:120px;height:80px;background:var(--bg-card);border-radius:var(--r-xl);box-shadow:var(--shadow-xl);display:flex;align-items:center;justify-content:center"><span style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">xl</span></div>
+  </div>
+  <p class="note" style="margin-top:var(--sp-4)">Button shadow: <code style="font-family:var(--font-mono);font-size:12px;background:var(--bg-tertiary);padding:2px 6px;border-radius:4px">0 4px 0 [darker shade]</code> — creates a raised, pressable feel. On :active, shifts to <code style="font-family:var(--font-mono);font-size:12px;background:var(--bg-tertiary);padding:2px 6px;border-radius:4px">0 2px 0</code> + translateY(2px).</p>
+</section>
+
+<!-- MOTION -->
+<section class="sec" id="motion">
+  <div class="sec-t">Motion & animation</div>
+  <p class="sec-d">Motion should feel bouncy and alive, never robotic. Spring easing for playful elements, smooth easing for transitions.</p>
+  <div class="code">
+<span class="c">/* Easing — bouncy for delight, smooth for transitions */</span>
+<span class="k">--ease-bounce</span>: <span class="v">cubic-bezier(0.34, 1.56, 0.64, 1)</span>  <span class="c">/* Buttons, celebrations, XP pops */</span>
+<span class="k">--ease-smooth</span>: <span class="v">cubic-bezier(0.16, 1, 0.3, 1)</span>     <span class="c">/* Card reveals, page transitions */</span>
+<span class="k">--ease-standard</span>: <span class="v">cubic-bezier(0.4, 0, 0.2, 1)</span>   <span class="c">/* Subtle UI state changes */</span>
+
+<span class="c">/* Durations — fast for interactive, slow for dramatic */</span>
+<span class="k">--dur-fast</span>: <span class="v">150ms</span>    <span class="c">/* Hover, focus, button press */</span>
+<span class="k">--dur-normal</span>: <span class="v">250ms</span>  <span class="c">/* Card hover, badge appear */</span>
+<span class="k">--dur-slow</span>: <span class="v">400ms</span>    <span class="c">/* Page reveals, progress bar fill */</span>
+
+<span class="c">/* Celebration moments (Rive preferred, CSS fallback) */</span>
+<span class="c">/* Correct answer: confetti burst + XP counter bounce */</span>
+<span class="c">/* Streak achieved: flame animation + number scale */</span>
+<span class="c">/* Level up: full-screen sparkle + badge reveal */</span>
+  </div>
+</section>
+
+<!-- BUTTONS -->
+<section class="sec" id="buttons">
+  <div class="sec-t">Buttons</div>
+  <p class="sec-d">Duolingo-style raised buttons with bottom shadow. Press them — they sink on :active with spring bounce back. Every button is a pill shape.</p>
+
+  <div class="sub">
+    <div class="sub-t">Primary & subject variants</div>
+    <div class="row">
+      <button class="btn btn-lg btn-pri">เริ่มเรียนเลย →</button>
+      <button class="btn btn-lg btn-math">📐 คณิตศาสตร์</button>
+      <button class="btn btn-lg btn-science">🔬 วิทยาศาสตร์</button>
+      <button class="btn btn-lg btn-coding">💻 เขียนโค้ด</button>
+      <button class="btn btn-lg btn-physics">⚡ ฟิสิกส์</button>
+    </div>
+  </div>
+  <div class="sub">
+    <div class="sub-t">Sizes</div>
+    <div class="row">
+      <button class="btn btn-sm btn-pri">Small</button>
+      <button class="btn btn-md btn-pri">Medium</button>
+      <button class="btn btn-lg btn-pri">Large</button>
+      <button class="btn btn-xl btn-pri">Extra Large</button>
+    </div>
+  </div>
+  <div class="sub">
+    <div class="sub-t">Secondary, ghost & disabled</div>
+    <div class="row">
+      <button class="btn btn-lg btn-sec">ดูตัวอย่าง</button>
+      <button class="btn btn-lg btn-ghost">ขอคำใบ้</button>
+      <button class="btn btn-lg btn-dis">ล็อค</button>
+    </div>
+  </div>
+  <div class="sub">
+    <div class="sub-t">Lesson action pair</div>
+    <div class="row">
+      <button class="btn btn-lg btn-sec" style="flex:1;max-width:200px;justify-content:center">← ย้อนกลับ</button>
+      <button class="btn btn-lg btn-pri" style="flex:1;max-width:200px;justify-content:center">ตรวจคำตอบ ✓</button>
+    </div>
+  </div>
+</section>
+
+<!-- BADGES & XP -->
+<section class="sec" id="badges">
+  <div class="sec-t">Badges, XP & streaks</div>
+  <p class="sec-d">Gamification that motivates without distracting. "Streaks, XP, and leagues exist but are designed to avoid over-gamification" — Brilliant.</p>
+  <div class="sub">
+    <div class="sub-t">Subject badges</div>
+    <div class="row">
+      <span class="badge badge-math">📐 คณิตศาสตร์</span>
+      <span class="badge badge-science">🔬 วิทยาศาสตร์</span>
+      <span class="badge badge-coding">💻 เขียนโค้ด</span>
+      <span class="badge badge-physics">⚡ ฟิสิกส์</span>
+      <span class="badge badge-data">📊 ข้อมูล</span>
+    </div>
+  </div>
+  <div class="sub">
+    <div class="sub-t">Status badges</div>
+    <div class="row">
+      <span class="badge badge-gold">✨ ฟรีตลอดชีพ</span>
+      <span class="badge badge-success">✓ เสร็จแล้ว</span>
+      <span class="badge badge-error">✗ ต้องทบทวน</span>
+      <span class="badge" style="background:var(--bg-tertiary);color:var(--text-muted)">🔒 ล็อค</span>
+      <span class="badge" style="background:var(--bg-tertiary);color:var(--text-secondary)">ม.1</span>
+      <span class="badge" style="background:var(--bg-tertiary);color:var(--text-secondary)">ม.3</span>
+    </div>
+  </div>
+  <div class="sub">
+    <div class="sub-t">XP & streak</div>
+    <div class="row">
+      <span class="xp">⚡ 1,240 XP</span>
+      <span class="streak">🔥 14 วัน</span>
+      <span style="display:inline-flex;align-items:center;gap:5px;padding:5px 14px;border-radius:var(--r-pill);font-size:13px;font-weight:800;font-family:var(--font-display);background:linear-gradient(135deg,#93C5FD,#3B82F6);color:#fff;box-shadow:0 2px 8px rgba(59,130,246,0.3)">🏆 Gold League</span>
+    </div>
+  </div>
+</section>
+
+<!-- INPUTS -->
+<section class="sec" id="inputs">
+  <div class="sec-t">Input fields</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);max-width:680px">
+    <div class="inp-g"><label class="inp-l">Default</label><input class="inp" placeholder="พิมพ์คำตอบ..."></div>
+    <div class="inp-g"><label class="inp-l">With hint</label><input class="inp" value="42"><div class="inp-hint">ลองคิดจากสูตร A = πr²</div></div>
+    <div class="inp-g"><label class="inp-l">Error</label><input class="inp inp-err" value="abc"><div class="inp-error">กรุณากรอกตัวเลขเท่านั้น</div></div>
+    <div class="inp-g"><label class="inp-l">Disabled</label><input class="inp" disabled placeholder="ไม่สามารถแก้ไข" style="opacity:0.5"></div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="sec" id="cards">
+  <div class="sec-t">Cards</div>
+  <p class="sec-d">Soft elevated surfaces with subject color top-bar. Hover to lift (gummy feel). Each card signals its subject world.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-5)">
+    <div class="card">
+      <div class="card-top math"></div>
+      <div style="font-size:28px;margin-bottom:var(--sp-3)">📐</div>
+      <h3 style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:var(--sp-2)">เรขาคณิต</h3>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.5;margin-bottom:var(--sp-4)">พื้นที่ ปริมาตร ทฤษฎีบทพีทาโกรัส</p>
+      <div class="prog-track"><div class="prog-fill math" style="width:72%"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:var(--sp-2)"><span style="font-size:12px;color:var(--text-muted)">72%</span><span style="font-size:12px;color:var(--math-600);font-weight:700">14/20</span></div>
+    </div>
+    <div class="card">
+      <div class="card-top science"></div>
+      <div style="font-size:28px;margin-bottom:var(--sp-3)">🔬</div>
+      <h3 style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:var(--sp-2)">ชีววิทยา</h3>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.5;margin-bottom:var(--sp-4)">เซลล์ พันธุกรรม ระบบร่างกาย</p>
+      <div class="prog-track"><div class="prog-fill science" style="width:35%"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:var(--sp-2)"><span style="font-size:12px;color:var(--text-muted)">35%</span><span style="font-size:12px;color:var(--science-600);font-weight:700">7/20</span></div>
+    </div>
+    <div class="card">
+      <div class="card-top coding"></div>
+      <div style="font-size:28px;margin-bottom:var(--sp-3)">💻</div>
+      <h3 style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:var(--sp-2)">Python เบื้องต้น</h3>
+      <p style="font-size:13px;color:var(--text-secondary);line-height:1.5;margin-bottom:var(--sp-4)">ตัวแปร ลูป ฟังก์ชัน</p>
+      <span class="badge" style="background:var(--bg-tertiary);color:var(--text-muted);font-size:11px">🔒 เร็วๆ นี้</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section class="sec" id="feedback">
+  <div class="sec-t">Feedback states</div>
+  <p class="sec-d">"Moments of delight that motivate — in-lesson celebrations for correct, encouragement when struggling" — Brilliant × ustwo.</p>
+  <div style="display:flex;flex-direction:column;gap:var(--sp-4);max-width:500px">
+    <div class="fb fb-ok">
+      <span class="fb-ico">🎉</span>
+      <div><div class="fb-title" style="color:#15803D">ถูกต้อง!</div><div class="fb-text">เยี่ยมมาก — คุณเข้าใจแล้วว่า πr² หมายถึงอะไร</div></div>
+    </div>
+    <div class="fb fb-no">
+      <span class="fb-ico">🤔</span>
+      <div><div class="fb-title" style="color:#B91C1C">ยังไม่ถูกนะ</div><div class="fb-text">ลองอีกที — อย่าลืมยกกำลังสองรัศมีก่อนคูณ π</div></div>
+    </div>
+    <div class="fb fb-hint">
+      <span class="fb-ico">💡</span>
+      <div><div class="fb-title" style="color:#6D28D9">คำใบ้</div><div class="fb-text">ถ้ารัศมีเพิ่มเป็น 2 เท่า พื้นที่จะเพิ่มเป็นกี่เท่า? ลองลากตัวเลื่อนดู</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<section class="sec" id="progress">
+  <div class="sec-t">Progress & step indicators</div>
+  <div class="sub">
+    <div class="sub-t">Lesson step indicator</div>
+    <div class="steps" style="margin-bottom:var(--sp-6)">
+      <div class="step-d done"></div><div class="step-ln done"></div>
+      <div class="step-d done"></div><div class="step-ln done"></div>
+      <div class="step-d now"></div><div class="step-ln"></div>
+      <div class="step-d"></div><div class="step-ln"></div>
+      <div class="step-d"></div>
+      <span style="font-size:13px;color:var(--text-muted);margin-left:var(--sp-3);font-family:var(--font-display);font-weight:600">ขั้นที่ 3 จาก 5</span>
+    </div>
+  </div>
+  <div class="sub">
+    <div class="sub-t">Subject progress bars</div>
+    <div style="max-width:400px;display:flex;flex-direction:column;gap:var(--sp-6)">
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span style="font-family:var(--font-display);font-weight:600">📐 คณิตศาสตร์ ม.2</span><span style="color:var(--math-600);font-weight:700">72%</span></div>
+        <div class="prog-track"><div class="prog-fill math" style="width:72%"></div></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span style="font-family:var(--font-display);font-weight:600">🔬 วิทยาศาสตร์ ม.1</span><span style="color:var(--science-600);font-weight:700">91%</span></div>
+        <div class="prog-track"><div class="prog-fill science" style="width:91%"></div></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span style="font-family:var(--font-display);font-weight:600">⚡ ฟิสิกส์ ม.4</span><span style="color:var(--physics-600);font-weight:700">28%</span></div>
+        <div class="prog-track"><div class="prog-fill" style="width:28%;background:linear-gradient(90deg,var(--physics-600),var(--physics-400))"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON UI -->
+<section class="sec" id="lesson">
+  <div class="sec-t">Lesson UI pattern</div>
+  <p class="sec-d">The core screen: left for lesson content (explanation + question), right for interactive widget. On mobile, stacks with widget first.</p>
+  <div class="lesson-mock">
+    <div class="lesson-bar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)">
+        <button class="btn btn-sm btn-ghost">← กลับ</button>
+        <span style="font-size:13px;font-weight:600;font-family:var(--font-display)">📐 พื้นที่วงกลม</span>
+        <span class="badge badge-math" style="font-size:10px;padding:3px 10px">ม.2</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--sp-3)">
+        <div class="steps">
+          <div class="step-d done" style="width:8px;height:8px"></div><div class="step-ln done" style="width:12px"></div>
+          <div class="step-d done" style="width:8px;height:8px"></div><div class="step-ln done" style="width:12px"></div>
+          <div class="step-d now" style="width:8px;height:8px"></div><div class="step-ln" style="width:12px"></div>
+          <div class="step-d" style="width:8px;height:8px"></div><div class="step-ln" style="width:12px"></div>
+          <div class="step-d" style="width:8px;height:8px"></div>
+        </div>
+        <span class="xp" style="font-size:11px;padding:3px 10px">⚡ 40</span>
+      </div>
+    </div>
+    <div class="lesson-body">
+      <div class="lesson-left">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--math-500);margin-bottom:var(--sp-3)">ขั้นที่ 3 · ทดสอบความเข้าใจ</div>
+        <h3 style="font-family:var(--font-display);font-size:22px;font-weight:800;margin-bottom:var(--sp-4)">พื้นที่ของวงกลมรัศมี 7 เป็นเท่าไร?</h3>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:var(--sp-6)">ใช้สูตรที่เราเพิ่งสำรวจ แล้วคำนวณพื้นที่</p>
+        <div class="inp-g" style="max-width:260px">
+          <label class="inp-l">คำตอบของคุณ</label>
+          <div style="display:flex;gap:var(--sp-2)">
+            <input class="inp" placeholder="พิมพ์ตัวเลข..." style="flex:1">
+            <button class="btn btn-md btn-pri">ตรวจ ✓</button>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-ghost" style="margin-top:auto;color:var(--hint)">💡 ขอคำใบ้</button>
+      </div>
+      <div class="lesson-right">
+        <div style="text-align:center">
+          <div style="width:140px;height:140px;border:3px solid var(--math-400);border-radius:50%;margin:0 auto var(--sp-4);display:flex;align-items:center;justify-content:center;background:rgba(77,138,255,0.05)">
+            <span style="font-family:var(--font-mono);color:var(--math-600);font-size:14px;font-weight:600">r = 7</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:18px;color:var(--math-700);font-weight:600">A = π × 7² = ?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAILWIND CONFIG -->
+<section class="sec" id="tailwind">
+  <div class="sec-t">Tailwind config export</div>
+  <p class="sec-d">Drop this into your tailwind.config.ts to use all design tokens.</p>
+  <div class="code">
+<span class="c">// tailwind.config.ts — kidpen.space v2.0 "Spark of Joy"</span>
+<span class="k">theme</span>: {
+  <span class="k">colors</span>: {
+    <span class="k">brand</span>: { light:<span class="v">'#FFF0D4'</span>, DEFAULT:<span class="v">'#F5A623'</span>, dark:<span class="v">'#C47A06'</span> },
+    <span class="k">math</span>: { 50:<span class="v">'#EEF4FF'</span>, 200:<span class="v">'#A8C8FF'</span>, 400:<span class="v">'#4D8AFF'</span>, 600:<span class="v">'#1D4ED8'</span>, 800:<span class="v">'#1E3A8A'</span> },
+    <span class="k">science</span>: { 50:<span class="v">'#ECFDF5'</span>, 200:<span class="v">'#A7F3D0'</span>, 400:<span class="v">'#34D399'</span>, 600:<span class="v">'#059669'</span>, 800:<span class="v">'#065F46'</span> },
+    <span class="k">coding</span>: { 50:<span class="v">'#F5F3FF'</span>, 200:<span class="v">'#DDD6FE'</span>, 400:<span class="v">'#A78BFA'</span>, 600:<span class="v">'#7C3AED'</span>, 800:<span class="v">'#5B21B6'</span> },
+    <span class="k">physics</span>: { 50:<span class="v">'#FFF7ED'</span>, 200:<span class="v">'#FED7AA'</span>, 400:<span class="v">'#FB923C'</span>, 600:<span class="v">'#EA580C'</span>, 800:<span class="v">'#9A3412'</span> },
+    <span class="k">bg</span>: { primary:<span class="v">'#FFFCF7'</span>, secondary:<span class="v">'#FFF8EF'</span>, tertiary:<span class="v">'#F5F0E8'</span> },
+  },
+  <span class="k">fontFamily</span>: {
+    <span class="k">display</span>: [<span class="v">'Outfit'</span>, <span class="v">'Nunito'</span>, <span class="v">'sans-serif'</span>],
+    <span class="k">body</span>: [<span class="v">'IBM Plex Sans Thai'</span>, <span class="v">'Outfit'</span>, <span class="v">'sans-serif'</span>],
+    <span class="k">mono</span>: [<span class="v">'JetBrains Mono'</span>, <span class="v">'monospace'</span>],
+  },
+  <span class="k">borderRadius</span>: {
+    sm:<span class="v">'8px'</span>, md:<span class="v">'12px'</span>, lg:<span class="v">'16px'</span>, xl:<span class="v">'20px'</span>,
+    <span class="v">'2xl'</span>:<span class="v">'24px'</span>, <span class="v">'3xl'</span>:<span class="v">'32px'</span>, pill:<span class="v">'999px'</span>,
+  },
+  <span class="k">boxShadow</span>: {
+    xs:<span class="v">'0 1px 2px rgba(0,0,0,0.04)'</span>,
+    sm:<span class="v">'0 2px 8px rgba(0,0,0,0.06)'</span>,
+    md:<span class="v">'0 4px 16px rgba(0,0,0,0.08)'</span>,
+    btn:<span class="v">'0 4px 0 rgba(0,0,0,0.1)'</span>,
+  }
+}
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+// Sidebar active link tracking
+const secs = document.querySelectorAll('.sec');
+const links = document.querySelectorAll('.nav-a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('on'));
+      const id = e.target.id;
+      const l = document.querySelector(`.nav-a[href="#${id}"]`);
+      if (l) l.classList.add('on');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+secs.forEach(s => obs.observe(s));
+links.forEach(l => l.addEventListener('click', e => {
+  e.preventDefault();
+  document.querySelector(l.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "@kidpen/db",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Database migrations, seeds, and RLS tests (Supabase/Postgres)",
+  "scripts": {
+    "db:migrate": "npx supabase db reset --no-seed --workdir ./supabase",
+    "db:seed": "npx supabase db reset --workdir ./supabase",
+    "db:reset": "npx supabase db reset --workdir ./supabase",
+    "db:test:rls": "npx supabase db reset --no-seed --workdir ./supabase && pg_prove --ext .sql --recurse ./tests"
+  },
+  "devDependencies": {
+    "supabase": "^2.98.2"
+  }
+}

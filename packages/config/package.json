@@ -1,0 +1,25 @@
+{
+  "name": "@kidpen/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared lint, format, and type config presets",
+  "files": [
+    "eslint.config.js",
+    "biome.json",
+    "prettier.config.js",
+    "stylelint.config.js",
+    "tsconfig.base.json",
+    "ruff.toml",
+    "mypy.ini"
+  ],
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "15.1.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "prettier": "^3.4.2",
+    "stylelint": "^16.12.0",
+    "stylelint-config-standard": "^36.0.1",
+    "typescript": "^5.7.2"
+  }
+}

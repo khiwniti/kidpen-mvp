@@ -1,0 +1,75 @@
+{
+  "_namespace": "admin",
+  "_description": "Admin panel strings",
+  "dashboard": {
+    "title": "Admin Dashboard",
+    "welcome": "Welcome {name}",
+    "overview": "System Overview",
+    "quick_actions": "Quick Actions",
+    "system_status": "System Status"
+  },
+  "users": {
+    "title": "Users",
+    "total_users": "Total Users",
+    "students": "Students",
+    "teachers": "Teachers",
+    "parents": "Parents",
+    "search": "Search users",
+    "user_details": "User Details",
+    "status": {
+      "active": "Active",
+      "suspended": "Suspended",
+      "pending": "Pending review"
+    },
+    "actions": {
+      "suspend": "Suspend",
+      "activate": "Activate",
+      "delete": "Delete",
+      "view_details": "View Details"
+    }
+  },
+  "content": {
+    "title": "Content Management",
+    "moderation": "Content Moderation",
+    "flagged_content": "Flagged Content",
+    "approve": "Approve",
+    "reject": "Reject",
+    "flag_reason": "Flag reason"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "user_growth": "User Growth",
+    "engagement": "Engagement",
+    "revenue": "Revenue",
+    "system_health": "System Health",
+    "export": "Export Data"
+  },
+  "settings": {
+    "title": "System Settings",
+    "general": "General",
+    "security": "Security",
+    "billing": "Billing",
+    "feature_flags": "Feature Flags",
+    "maintenance": "Maintenance Mode"
+  },
+  "logs": {
+    "title": "System Logs",
+    "activity_logs": "Activity Logs",
+    "error_logs": "Error Logs",
+    "audit_logs": "Audit Logs",
+    "filter": "Filter",
+    "date_range": "Date Range"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "system_alerts": "System Alerts",
+    "user_reports": "User Reports",
+    "escalations": "Escalations"
+  },
+  "errors": {
+    "action_failed": "Action failed. Please try again.",
+    "permission_denied": "You do not have permission to perform this action.",
+    "user_not_found": "User not found",
+    "invalid_action": "Invalid action"
+  }
+}

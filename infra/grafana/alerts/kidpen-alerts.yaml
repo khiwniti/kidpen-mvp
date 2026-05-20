@@ -1,0 +1,261 @@
+# Grafana Alerting Rules for kidpen.space
+# T114 - Grafana Alerting Rules
+
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: kidpen_slo_alerts
+    folder: Kidpen Alerts
+    interval: 1m
+    rules:
+      # T114: SLO breach alert - first-token p95 > 1.5s for 5m
+      - uid: slo-first-token-breach
+        title: SLO Breach - First Token Latency
+        condition: A
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: histogram_quantile(0.95, sum(rate(chat_first_token_duration_seconds_bucket[5m])) by (le)) > 1.5
+              instant: true
+              refId: A
+        noDataState: OK
+        execErrState: Error
+        for: 5m
+        annotations:
+          summary: "SLO Breach: First-token p95 เกิน 1.5 วินาที | First-token p95 exceeds 1.5s"
+          description: |
+            Latency SLO is being breached.
+            Current p95: {{ $values.A.Value }}s
+            Threshold: 1.5s
+            Duration: 5 minutes
+          runbook_url: "/infra/runbooks/slo-breach.md"
+        labels:
+          severity: critical
+          team: on-call
+          service: chat-api
+          SLO: first-token-latency
+
+      - uid: slo-error-budget-exhausted
+        title: SLO Error Budget Exhausted
+        condition: A
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 86400
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: (1 - (sum(chaton_first_token_duration_seconds_bucket{le="1.5"}) / sum(chaton_first_token_duration_seconds_count))) * 100 > 5
+              instant: true
+              refId: A
+        noDataState: OK
+        execErrState: Error
+        for: 0
+        annotations:
+          summary: "งบผิดพลาด SLO ใกล้หมด | SLO error budget nearly exhausted"
+          description: "Error budget consumed > 95% in 24h window"
+        labels:
+          severity: warning
+          team: on-call
+
+  - orgId: 1
+    name: kidpen_cost_alerts
+    folder: Kidpen Alerts
+    interval: 1m
+    rules:
+      # T114: Org-wide cost >= 80%
+      - uid: cost-80-percent
+        title: Org Budget at 80%
+        condition: A
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 3600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: sum(cost_usage_total_24h) / sum(org_monthly_budget_limit) * 100 >= 80
+              instant: true
+              refId: A
+        noDataState: OK
+        execErrState: Error
+        for: 5m
+        annotations:
+          summary: "งบประมาณองค์กรถึง 80% | Org budget at 80%"
+          description: |
+            Organization cost usage has reached {{ $values.A.Value }}% of monthly budget.
+            Current 24h cost: {{ $values.B.Value }} THB
+        labels:
+          severity: warning
+          team: on-call
+          channel: slack
+          service: billing
+
+      - uid: cost-100-percent
+        title: Org Budget Exhausted - Requests Blocked
+        condition: A
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 3600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: sum(cost_usage_total_24h) / sum(org_monthly_budget_limit) * 100 >= 100
+              instant: true
+              refId: A
+        noDataState: OK
+        execErrState: Error
+        for: 0
+        annotations:
+          summary: "งบประมาณหมดแล้ว บล็อกคำขอใหม่ | Budget exhausted - blocking new requests"
+          description: |
+            Organization has exceeded monthly budget.
+            New requests are being rejected with 429.
+        labels:
+          severity: critical
+          team: on-call
+          channel: pagerduty
+          service: billing
+
+      - uid: cost-spike
+        title: Cost Spike Detected
+        condition: A
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 3600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: sum(rate(cost_usage_total[1h])) > 1.5 * avg_over_time(sum(rate(cost_usage_total[1h]))[7d:1h])
+              instant: true
+              refId: A
+        noDataState: OK
+        execErrState: Error
+        for: 10m
+        annotations:
+          summary: "ค่าใช้จ่ายพุ่งสูง | Cost spike detected"
+          description: "Current cost rate is 1.5x higher than 7-day average"
+          runbook_url: "/infra/runbooks/cost-spike.md"
+        labels:
+          severity: warning
+          team: on-call
+
+  - orgId: 1
+    name: kidpen_service_health_alerts
+    folder: Kidpen Alerts
+    interval: 30s
+    rules:
+      # T114: Sentry release-health degradation
+      - uid: sentry-release-degraded
+        title: Sentry Release Health Degraded
+        condition: A
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 1800
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: sum(sentry_release_health_score) < 0.8
+              instant: true
+              refId: A
+        noDataState: OK
+        execErrState: Error
+        for: 5m
+        annotations:
+          summary: "Sentry ตรวจพบปัญหาสุขภาพ release | Sentry detected release health issues"
+          description: "Release health score below 0.8"
+        labels:
+          severity: warning
+          team: engineering
+
+      - uid: mcp-service-down
+        title: MCP Service Unreachable
+        condition: A
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: sum(mcp_service_up == 0) by (service) > 0
+              instant: true
+              refId: A
+        noDataState: OK
+        execErrState: Error
+        for: 2m
+        annotations:
+          summary: "บริการ MCP ที่ไม่สามารถเข้าถึงได้ | MCP service unreachable"
+          description: "Service {{ $labels.service }} is down"
+        labels:
+          severity: critical
+          team: on-call
+          channel: pagerduty
+
+      - uid: rls-denial-wave
+        title: RLS Denial Wave
+        condition: A
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: sum(rate(supabase_rls_denial_total[5m])) / sum(rate(supabase_rls_check_total[5m])) * 100 > 1
+              instant: true
+              refId: A
+        noDataState: OK
+        execErrState: Error
+        for: 5m
+        annotations:
+          summary: "คลื่นการปฏิเสธ RLS | RLS denial wave detected"
+          description: "RLS denial rate > 1%"
+          runbook_url: "/infra/runbooks/rls-denial-wave.md"
+        labels:
+          severity: warning
+          team: on-call
+
+# Contact points configuration
+contactPoints:
+  - orgId: 1
+    name: on-call
+    receivers:
+      - uid: slack_on_call
+        type: slack
+        settings:
+          url: "${SLACK_WEBHOOK_URL}"
+          recipient: "#on-call"
+          title: "{{ .CommonLabels.alertname }}"
+          text: "{{ .Annotations.summary }}"
+        disableResolveMessage: false
+      - uid: pagerduty_on_call
+        type: pagerduty
+        settings:
+          integrationKey: "${PAGERDUTY_INTEGRATION_KEY}"
+          severity: "{{ .Labels.severity }}"
+        disableResolveMessage: false
+
+# Notification policies
+policies:
+  - orgId: 1
+    receiver: on-call
+    group_by:
+      - alertname
+      - service
+    group_wait: 30s
+    group_interval: 5m
+    repeat_interval: 4h
+    routes:
+      - receiver: on-call
+        matchers:
+          - team = on-call
+        continue: false

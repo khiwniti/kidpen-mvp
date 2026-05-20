@@ -1,0 +1,85 @@
+{
+  "_namespace": "safety",
+  "_description": "Safety messages, PII warnings, and content warnings",
+  "general": {
+    "title": "Safety",
+    "warning": "Warning",
+    "info": "Important Information"
+  },
+  "pii_warning": {
+    "title": "Protect Your Personal Information",
+    "message": "Do not share personal information in conversations with AI",
+    "examples": {
+      "title": "Examples of information you should not share:",
+      "full_name": "Your real full name",
+      "address": "Home address",
+      "phone": "Phone number",
+      "school": "School name (in some cases)",
+      "password": "Passwords",
+      "id_card": "National ID card"
+    },
+    "why": "Why be careful?",
+    "why_explanation": "AI may not always be able to distinguish harmful information from harmless usage"
+  },
+  "content_warning": {
+    "title": "Inappropriate Content",
+    "inappropriate_detected": "Potentially inappropriate content detected",
+    "blocked": "This content is blocked as it's not suitable for teens",
+    "request_alternative": "Try asking from a different angle, or move to another topic first"
+  },
+  "conversation_safety": {
+    "title": "Safe Conversations",
+    "tip1": {
+      "title": "Use fake names",
+      "description": "If you need to mention someone, use a nickname like \"my friend A asked...\""
+    },
+    "tip2": {
+      "title": "Focus on learning",
+      "description": "KidPen is designed to help with schoolwork only"
+    },
+    "tip3": {
+      "title": "Tell an adult if uncomfortable",
+      "description": "If AI asks something that makes you uncomfortable, stop and tell a trusted adult"
+    }
+  },
+  "ai_boundaries": {
+    "title": "AI Limitations",
+    "not_for": {
+      "title": "AI cannot:",
+      "medical": "Provide medical advice",
+      "legal": "Provide legal advice",
+      "crisis": "Replace crisis support"
+    },
+    "what_can": {
+      "title": "AI can:",
+      "homework": "Help answer homework questions",
+      "explain": "Explain difficult concepts",
+      "practice": "Help practice problems"
+    }
+  },
+  "emergency": {
+    "title": "Need Help?",
+    "message": "If you or someone you know needs help, please contact:",
+    "hotline": "Mental Health Hotline 1323",
+    "police": "Emergency 191",
+    "report_url": "https://www.cybercheck.in.th"
+  },
+  "parental_alerts": {
+    "title": "Parent Alerts",
+    "flagged_conversation": "Conversation flagged for review",
+    "review_request": "Parent has been notified to review",
+    "contact_support": "Contact support with any questions"
+  },
+  "data_retention": {
+    "title": "Data Retention",
+    "message": "Conversations may be stored to improve service and ensure safety",
+    "privacy_link": "Read our Privacy Policy"
+  },
+  "report": {
+    "title": "Report an Issue",
+    "how": "How to report:",
+    "step1": "Click the \"Report\" button at the corner of the conversation",
+    "step2": "Describe what happened",
+    "step3": "Submit the report"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kidpen.space/contracts/ui-widgets.schema.json",
+  "title": "kidpen Generative-UI Widget Resource (v1)",
+  "description": "Schema for widget payloads emitted as MCP ui:// resources with mimeType application/json;profile=kidpen-widget+v1.",
+  "type": "object",
+  "required": ["uri", "type", "schema_version", "data"],
+  "properties": {
+    "uri":            { "type": "string", "pattern": "^ui://kidpen/[A-Za-z]+/[A-Za-z0-9_-]+$" },
+    "type":           { "type": "string", "enum": [
+        "SetBuilder",
+        "VennDiagram",
+        "DragDropProblem",
+        "SliderExplorer",
+        "GraphingWidget",
+        "GeometryCanvas",
+        "StepByStepReveal",
+        "MultipleChoiceVisual",
+        "FillInReasoning",
+        "BalanceScale",
+        "NumberLine",
+        "AnimatedExplanation"
+    ]},
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "kc_id":          { "type": "string", "format": "uuid" },
+    "data":           { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if":   { "properties": { "type": { "const": "SetBuilder" } }, "required": ["type"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/SetBuilderData" } } }
+    },
+    {
+      "if":   { "properties": { "type": { "const": "VennDiagram" } }, "required": ["type"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/VennDiagramData" } } }
+    },
+    {
+      "if":   { "properties": { "type": { "const": "MultipleChoiceVisual" } }, "required": ["type"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/MultipleChoiceVisualData" } } }
+    },
+    {
+      "if":   { "properties": { "type": { "const": "NumberLine" } }, "required": ["type"] },
+      "then": { "properties": { "data": { "$ref": "#/$defs/NumberLineData" } } }
+    }
+  ],
+  "$defs": {
+    "SetBuilderData": {
+      "type": "object",
+      "required": ["options", "prompt_th"],
+      "properties": {
+        "options":         { "type": "array", "items": { "type": ["number", "string"] }, "minItems": 1 },
+        "target_set_size": { "type": "integer", "minimum": 0 },
+        "prompt_th":       { "type": "string" },
+        "submit_label_th": { "type": "string", "default": "ส่งคำตอบ" }
+      }
+    },
+    "VennDiagramData": {
+      "type": "object",
+      "required": ["sets", "elements"],
+      "properties": {
+        "sets":     { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 3 },
+        "elements": { "type": "array", "items": { "type": ["number","string"] } },
+        "prompt_th":{ "type": "string" }
+      }
+    },
+    "MultipleChoiceVisualData": {
+      "type": "object",
+      "required": ["choices", "prompt_th"],
+      "properties": {
+        "prompt_th": { "type": "string" },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["id", "label_th"],
+            "properties": {
+              "id":       { "type": "string" },
+              "label_th": { "type": "string" },
+              "image":    { "type": "string", "format": "uri" }
+            }
+          }
+        }
+      }
+    },
+    "NumberLineData": {
+      "type": "object",
+      "required": ["min", "max"],
+      "properties": {
+        "min":       { "type": "number" },
+        "max":       { "type": "number" },
+        "step":      { "type": "number", "default": 1 },
+        "markers":   { "type": "array", "items": { "type": "number" } },
+        "prompt_th": { "type": "string" }
+      }
+    }
+  }
+}

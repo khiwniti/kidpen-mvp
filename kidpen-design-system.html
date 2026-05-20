@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kidpen.org — Design System v1.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   KIDPEN.ORG DESIGN SYSTEM v1.0
+   A complete design token & component reference
+   ================================================================ */
+
+/* ── ROOT TOKENS ── */
+:root {
+  /* ▸ BRAND COLORS */
+  --kp-gold-50: #FFF8E7;
+  --kp-gold-100: #FFECB8;
+  --kp-gold-200: #FFD980;
+  --kp-gold-300: #FFC94D;
+  --kp-gold-400: #F5A623;
+  --kp-gold-500: #E09000;
+  --kp-gold-600: #B87400;
+  --kp-gold-700: #8A5700;
+
+  /* ▸ NAVY (Primary Background) */
+  --kp-navy-950: #060E1A;
+  --kp-navy-900: #0A1628;
+  --kp-navy-800: #0F1F38;
+  --kp-navy-700: #132240;
+  --kp-navy-600: #1B3058;
+  --kp-navy-500: #264070;
+  --kp-navy-400: #3A5A8F;
+  --kp-navy-300: #5478AD;
+  --kp-navy-200: #7A9CC8;
+  --kp-navy-100: #B0C8E8;
+
+  /* ▸ TEAL (Interactive / Success) */
+  --kp-teal-50: #E6FFF8;
+  --kp-teal-100: #B3FFE9;
+  --kp-teal-200: #66FFD6;
+  --kp-teal-300: #00F0B5;
+  --kp-teal-400: #00D4AA;
+  --kp-teal-500: #00B894;
+  --kp-teal-600: #009977;
+  --kp-teal-700: #007A5E;
+
+  /* ▸ CORAL (Error / Urgency) */
+  --kp-coral-50: #FFF0F0;
+  --kp-coral-100: #FFD4D4;
+  --kp-coral-200: #FFB0B0;
+  --kp-coral-300: #FF8A8A;
+  --kp-coral-400: #FF6B6B;
+  --kp-coral-500: #E84545;
+  --kp-coral-600: #C43030;
+  --kp-coral-700: #992222;
+
+  /* ▸ VIOLET (Premium / AI) */
+  --kp-violet-50: #F3F0FF;
+  --kp-violet-100: #DDD4FF;
+  --kp-violet-200: #C1B0FF;
+  --kp-violet-300: #A48AFF;
+  --kp-violet-400: #7C5CFC;
+  --kp-violet-500: #6344E0;
+  --kp-violet-600: #4D30B8;
+  --kp-violet-700: #3A2090;
+
+  /* ▸ LIME (Correct / Growth) */
+  --kp-lime-50: #F0FFF0;
+  --kp-lime-100: #CCFFCC;
+  --kp-lime-200: #99FF99;
+  --kp-lime-300: #66E066;
+  --kp-lime-400: #44CC44;
+  --kp-lime-500: #2EAD2E;
+  --kp-lime-600: #228B22;
+
+  /* ▸ SEMANTIC COLORS */
+  --color-bg-primary: var(--kp-navy-900);
+  --color-bg-secondary: var(--kp-navy-800);
+  --color-bg-elevated: var(--kp-navy-700);
+  --color-bg-overlay: rgba(10, 22, 40, 0.85);
+  --color-surface: #0F1D33;
+  --color-surface-hover: #162544;
+  --color-surface-active: #1B2E52;
+
+  --color-text-primary: #E8ECF4;
+  --color-text-secondary: #8A9AB5;
+  --color-text-tertiary: #5A6A82;
+  --color-text-disabled: #3D4E66;
+  --color-text-inverse: #0A1628;
+
+  --color-border-default: rgba(255,255,255,0.06);
+  --color-border-hover: rgba(255,255,255,0.12);
+  --color-border-focus: var(--kp-gold-400);
+  --color-border-error: var(--kp-coral-400);
+
+  --color-accent: var(--kp-gold-400);
+  --color-interactive: var(--kp-teal-400);
+  --color-success: var(--kp-lime-400);
+  --color-warning: var(--kp-gold-400);
+  --color-error: var(--kp-coral-400);
+  --color-info: var(--kp-violet-400);
+
+  /* ▸ TYPOGRAPHY */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-heading: 'Outfit', 'IBM Plex Sans Thai', sans-serif;
+  --font-body: 'IBM Plex Sans Thai', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ▸ TYPE SCALE (1.250 Major Third) */
+  --text-xs: 0.694rem;    /* 11px */
+  --text-sm: 0.833rem;    /* 13px */
+  --text-base: 1rem;      /* 16px */
+  --text-md: 1.125rem;    /* 18px */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: 1.563rem;    /* 25px */
+  --text-2xl: 1.953rem;   /* 31px */
+  --text-3xl: 2.441rem;   /* 39px */
+  --text-4xl: 3.052rem;   /* 49px */
+  --text-5xl: 3.815rem;   /* 61px */
+  --text-6xl: 4.768rem;   /* 76px */
+
+  /* ▸ LINE HEIGHTS */
+  --leading-none: 1;
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+  --leading-loose: 2;
+
+  /* ▸ SPACING (4px base) */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ▸ RADII */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 9999px;
+
+  /* ▸ SHADOWS */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.25);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.35);
+  --shadow-xl: 0 16px 48px rgba(0,0,0,0.4);
+  --shadow-glow-gold: 0 0 20px rgba(245,166,35,0.25);
+  --shadow-glow-teal: 0 0 20px rgba(0,212,170,0.2);
+  --shadow-glow-violet: 0 0 20px rgba(124,92,252,0.2);
+
+  /* ▸ TRANSITIONS */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+
+  /* ▸ Z-INDEX SCALE */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* ▸ LAYOUT */
+  --max-width: 1200px;
+  --max-width-narrow: 720px;
+  --sidebar-width: 260px;
+  --header-height: 64px;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: 16px;
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── DS LAYOUT ── */
+.ds-layout {
+  display: flex;
+  min-height: 100vh;
+}
+.ds-sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--kp-navy-950);
+  border-right: 1px solid var(--color-border-default);
+  padding: var(--space-6);
+  overflow-y: auto;
+  z-index: var(--z-sticky);
+}
+.ds-main {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── SIDEBAR ── */
+.ds-logo {
+  display: flex; align-items: center; gap: var(--space-3);
+  margin-bottom: var(--space-8);
+  text-decoration: none;
+}
+.ds-logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--kp-gold-400), var(--kp-gold-500));
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  color: var(--kp-navy-900);
+  font-weight: 800;
+  font-family: var(--font-heading);
+}
+.ds-logo-label {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-text-primary);
+}
+.ds-logo-label span { color: var(--kp-gold-400); }
+.ds-version {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  background: var(--color-surface);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  margin-left: auto;
+}
+.ds-nav-group {
+  margin-bottom: var(--space-6);
+}
+.ds-nav-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--space-2);
+  padding-left: var(--space-3);
+}
+.ds-nav-item {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+.ds-nav-item:hover {
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+}
+.ds-nav-item.active {
+  color: var(--kp-gold-400);
+  background: rgba(245,166,35,0.08);
+}
+
+/* ── SECTIONS ── */
+.ds-section {
+  padding: var(--space-16) var(--space-12);
+  border-bottom: 1px solid var(--color-border-default);
+  max-width: 960px;
+}
+.ds-section:last-child { border-bottom: none; }
+.ds-section-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--kp-gold-400);
+  margin-bottom: var(--space-3);
+}
+.ds-section h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.5px;
+  margin-bottom: var(--space-4);
+}
+.ds-section-desc {
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+  max-width: 620px;
+  margin-bottom: var(--space-10);
+}
+
+/* ── GRID HELPERS ── */
+.ds-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+.ds-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+.ds-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
+.ds-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-4); }
+.ds-grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-3); }
+
+/* ── COLOR SWATCHES ── */
+.swatch-group { margin-bottom: var(--space-8); }
+.swatch-group-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.swatch {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border-default);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+.swatch:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.swatch-color {
+  height: 72px;
+  position: relative;
+}
+.swatch-info {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+}
+.swatch-name {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.swatch-hex {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+}
+.swatch-copied {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.swatch-copied.show { opacity: 1; }
+
+/* ── SEMANTIC COLORS ── */
+.semantic-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+.semantic-row:last-child { border-bottom: none; }
+.semantic-dot {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+.semantic-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  min-width: 200px;
+}
+.semantic-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-tertiary);
+}
+
+/* ── TYPOGRAPHY SHOWCASE ── */
+.type-specimen {
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--color-border-default);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-6);
+}
+.type-specimen:last-child { border-bottom: none; }
+.type-meta {
+  flex-shrink: 0;
+  width: 120px;
+  text-align: right;
+}
+.type-meta-size {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--kp-gold-400);
+  font-weight: 600;
+}
+.type-meta-name {
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+.type-sample {
+  flex: 1;
+  min-width: 0;
+}
+.type-sample-en {
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+.type-sample-th {
+  color: var(--color-text-secondary);
+}
+
+/* ── SPACING SCALE ── */
+.space-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+}
+.space-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  width: 80px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.space-bar {
+  height: 24px;
+  background: linear-gradient(90deg, var(--kp-gold-400), var(--kp-gold-200));
+  border-radius: var(--radius-xs);
+  transition: all var(--duration-normal) var(--ease-out);
+  position: relative;
+}
+.space-bar:hover { filter: brightness(1.2); }
+.space-px {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  margin-left: var(--space-3);
+  flex-shrink: 0;
+}
+
+/* ── RADIUS SHOWCASE ── */
+.radius-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+.radius-box {
+  width: 80px; height: 80px;
+  background: var(--color-surface);
+  border: 2px solid var(--kp-teal-400);
+}
+.radius-name {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+}
+.radius-val {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+/* ── SHADOW SHOWCASE ── */
+.shadow-item {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  transition: all var(--duration-normal);
+}
+.shadow-name {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-3);
+}
+
+/* ════════════════════════════════
+   COMPONENT LIBRARY
+   ════════════════════════════════ */
+
+/* ── BUTTONS ── */
+.component-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-6);
+}
+.component-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  width: 100%;
+  margin-bottom: var(--space-1);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-out);
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+.btn:active::after { opacity: 0.1; }
+
+/* Sizes */
+.btn-xs { padding: 6px 12px; font-size: var(--text-xs); border-radius: var(--radius-sm); }
+.btn-sm { padding: 8px 18px; font-size: var(--text-sm); border-radius: var(--radius-md); }
+.btn-md { padding: 12px 24px; font-size: var(--text-base); border-radius: var(--radius-md); }
+.btn-lg { padding: 16px 32px; font-size: var(--text-md); border-radius: var(--radius-lg); }
+.btn-xl { padding: 20px 40px; font-size: var(--text-lg); border-radius: var(--radius-xl); }
+
+/* Variants */
+.btn-gold {
+  background: var(--kp-gold-400);
+  color: var(--kp-navy-900);
+}
+.btn-gold:hover {
+  background: var(--kp-gold-300);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow-gold);
+}
+
+.btn-teal {
+  background: var(--kp-teal-400);
+  color: var(--kp-navy-900);
+}
+.btn-teal:hover {
+  background: var(--kp-teal-300);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow-teal);
+}
+
+.btn-violet {
+  background: var(--kp-violet-400);
+  color: white;
+}
+.btn-violet:hover {
+  background: var(--kp-violet-300);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow-violet);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default);
+}
+.btn-ghost:hover {
+  background: var(--color-surface);
+  border-color: var(--color-border-hover);
+}
+
+.btn-outline-gold {
+  background: transparent;
+  color: var(--kp-gold-400);
+  border: 1.5px solid var(--kp-gold-400);
+}
+.btn-outline-gold:hover {
+  background: rgba(245,166,35,0.08);
+}
+
+.btn-coral {
+  background: var(--kp-coral-400);
+  color: white;
+}
+.btn-coral:hover {
+  background: var(--kp-coral-300);
+  transform: translateY(-1px);
+}
+
+.btn-pill { border-radius: var(--radius-full); }
+.btn:disabled, .btn-disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+.card:hover {
+  border-color: var(--color-border-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+.card-media {
+  height: 160px;
+  background: linear-gradient(135deg, var(--kp-navy-600), var(--kp-navy-800));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  position: relative;
+  overflow: hidden;
+}
+.card-media::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40px;
+  background: linear-gradient(transparent, var(--color-surface));
+}
+.card-body { padding: var(--space-5); }
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--kp-teal-400);
+  margin-bottom: var(--space-2);
+}
+.card-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+  margin-bottom: var(--space-2);
+}
+.card-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-normal);
+  margin-bottom: var(--space-4);
+}
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* ── PROGRESS BAR ── */
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--kp-navy-700);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s var(--ease-out);
+}
+.progress-gold { background: linear-gradient(90deg, var(--kp-gold-500), var(--kp-gold-300)); }
+.progress-teal { background: linear-gradient(90deg, var(--kp-teal-500), var(--kp-teal-300)); }
+.progress-violet { background: linear-gradient(90deg, var(--kp-violet-500), var(--kp-violet-300)); }
+
+/* ── BADGES ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.badge-gold {
+  background: rgba(245,166,35,0.12);
+  color: var(--kp-gold-400);
+  border: 1px solid rgba(245,166,35,0.2);
+}
+.badge-teal {
+  background: rgba(0,212,170,0.1);
+  color: var(--kp-teal-400);
+  border: 1px solid rgba(0,212,170,0.2);
+}
+.badge-coral {
+  background: rgba(255,107,107,0.1);
+  color: var(--kp-coral-400);
+  border: 1px solid rgba(255,107,107,0.2);
+}
+.badge-violet {
+  background: rgba(124,92,252,0.1);
+  color: var(--kp-violet-400);
+  border: 1px solid rgba(124,92,252,0.2);
+}
+.badge-lime {
+  background: rgba(68,204,68,0.1);
+  color: var(--kp-lime-400);
+  border: 1px solid rgba(68,204,68,0.2);
+}
+
+/* ── INPUT FIELDS ── */
+.input-group {
+  margin-bottom: var(--space-5);
+}
+.input-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+}
+.input-field {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  transition: all var(--duration-normal) var(--ease-out);
+  outline: none;
+}
+.input-field::placeholder {
+  color: var(--color-text-disabled);
+}
+.input-field:hover {
+  border-color: var(--color-border-hover);
+}
+.input-field:focus {
+  border-color: var(--kp-gold-400);
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.15);
+}
+.input-field.input-error {
+  border-color: var(--kp-coral-400);
+  box-shadow: 0 0 0 3px rgba(255,107,107,0.1);
+}
+.input-hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-1);
+}
+.input-error-msg {
+  font-size: var(--text-xs);
+  color: var(--kp-coral-400);
+  margin-top: var(--space-1);
+}
+
+/* ── STREAK / XP WIDGET ── */
+.streak-widget {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.streak-flame {
+  width: 52px; height: 52px;
+  background: linear-gradient(135deg, var(--kp-coral-400), var(--kp-gold-400));
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.streak-info { flex: 1; }
+.streak-count {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+.streak-count span { color: var(--kp-gold-400); }
+.streak-sub {
+  font-size: var(--text-sm);
+  color: var(--color-text-tertiary);
+}
+.streak-days {
+  display: flex;
+  gap: 6px;
+}
+.streak-day {
+  width: 28px; height: 28px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  background: var(--kp-navy-700);
+}
+.streak-day.done {
+  background: var(--kp-gold-400);
+  color: var(--kp-navy-900);
+}
+.streak-day.today {
+  border: 2px solid var(--kp-gold-400);
+  color: var(--kp-gold-400);
+  background: rgba(245,166,35,0.1);
+}
+
+/* ── LESSON STEP INDICATOR ── */
+.steps-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+}
+.step-node {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  flex-shrink: 0;
+  position: relative;
+  transition: all var(--duration-normal);
+}
+.step-node.completed {
+  background: var(--kp-teal-400);
+  color: var(--kp-navy-900);
+}
+.step-node.active {
+  background: var(--kp-gold-400);
+  color: var(--kp-navy-900);
+  box-shadow: 0 0 0 4px rgba(245,166,35,0.2);
+}
+.step-node.upcoming {
+  background: var(--kp-navy-600);
+  color: var(--color-text-tertiary);
+}
+.step-line {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+}
+.step-line.done { background: var(--kp-teal-400); }
+.step-line.pending { background: var(--kp-navy-600); }
+
+/* ── ANSWER OPTION ── */
+.answer-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-out);
+  user-select: none;
+}
+.answer-option:hover {
+  border-color: var(--kp-gold-400);
+  background: rgba(245,166,35,0.03);
+}
+.answer-option.selected {
+  border-color: var(--kp-gold-400);
+  background: rgba(245,166,35,0.06);
+}
+.answer-option.correct {
+  border-color: var(--kp-teal-400);
+  background: rgba(0,212,170,0.06);
+}
+.answer-option.incorrect {
+  border-color: var(--kp-coral-400);
+  background: rgba(255,107,107,0.06);
+}
+.answer-key {
+  width: 28px; height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background: var(--kp-navy-600);
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+}
+.answer-option.selected .answer-key {
+  background: var(--kp-gold-400);
+  color: var(--kp-navy-900);
+}
+.answer-option.correct .answer-key {
+  background: var(--kp-teal-400);
+  color: var(--kp-navy-900);
+}
+.answer-option.incorrect .answer-key {
+  background: var(--kp-coral-400);
+  color: white;
+}
+.answer-text {
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+/* ── TOAST / ALERT ── */
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.toast-success {
+  background: rgba(0,212,170,0.1);
+  border: 1px solid rgba(0,212,170,0.2);
+  color: var(--kp-teal-300);
+}
+.toast-error {
+  background: rgba(255,107,107,0.1);
+  border: 1px solid rgba(255,107,107,0.2);
+  color: var(--kp-coral-300);
+}
+.toast-info {
+  background: rgba(124,92,252,0.1);
+  border: 1px solid rgba(124,92,252,0.2);
+  color: var(--kp-violet-300);
+}
+.toast-warning {
+  background: rgba(245,166,35,0.1);
+  border: 1px solid rgba(245,166,35,0.2);
+  color: var(--kp-gold-300);
+}
+
+/* ── AVATAR / XP ── */
+.avatar {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-full);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  flex-shrink: 0;
+}
+.avatar-gold { background: linear-gradient(135deg, var(--kp-gold-400), var(--kp-gold-600)); color: white; }
+.avatar-teal { background: linear-gradient(135deg, var(--kp-teal-400), var(--kp-teal-600)); color: white; }
+.avatar-violet { background: linear-gradient(135deg, var(--kp-violet-400), var(--kp-violet-600)); color: white; }
+
+.xp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, var(--kp-gold-400), var(--kp-gold-500));
+  color: var(--kp-navy-900);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  font-family: var(--font-heading);
+}
+
+/* ── CODE TOKEN BOX ── */
+.token-box {
+  background: var(--kp-navy-950);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  overflow-x: auto;
+  margin-bottom: var(--space-4);
+  line-height: var(--leading-relaxed);
+}
+.token-key { color: var(--kp-teal-300); }
+.token-val { color: var(--kp-gold-300); }
+.token-comment { color: var(--color-text-disabled); }
+
+/* ── SUBSECTION ── */
+.subsection {
+  margin-bottom: var(--space-12);
+}
+.subsection-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.subsection-title::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  background: var(--kp-gold-400);
+  border-radius: 2px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .ds-sidebar { display: none; }
+  .ds-main { margin-left: 0; }
+  .ds-section { padding: var(--space-10) var(--space-5); }
+  .ds-grid-3, .ds-grid-4, .ds-grid-5 { grid-template-columns: repeat(2, 1fr); }
+  .ds-grid-7 { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 640px) {
+  .ds-grid-2, .ds-grid-3, .ds-grid-4 { grid-template-columns: 1fr; }
+  .ds-grid-7 { grid-template-columns: repeat(3, 1fr); }
+  .demo-body-ds { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div class="ds-layout">
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="ds-sidebar">
+  <a class="ds-logo" href="#">
+    <div class="ds-logo-icon">K</div>
+    <div class="ds-logo-label">kid<span>pen</span></div>
+    <span class="ds-version">v1.0</span>
+  </a>
+
+  <div class="ds-nav-group">
+    <div class="ds-nav-label">Foundation</div>
+    <a class="ds-nav-item active" href="#brand">Brand Overview</a>
+    <a class="ds-nav-item" href="#colors">Colors</a>
+    <a class="ds-nav-item" href="#typography">Typography</a>
+    <a class="ds-nav-item" href="#spacing">Spacing & Grid</a>
+    <a class="ds-nav-item" href="#radii">Radii & Shadows</a>
+  </div>
+
+  <div class="ds-nav-group">
+    <div class="ds-nav-label">Components</div>
+    <a class="ds-nav-item" href="#buttons">Buttons</a>
+    <a class="ds-nav-item" href="#cards">Course Cards</a>
+    <a class="ds-nav-item" href="#inputs">Inputs & Forms</a>
+    <a class="ds-nav-item" href="#badges">Badges & Pills</a>
+    <a class="ds-nav-item" href="#feedback">Toasts & Feedback</a>
+  </div>
+
+  <div class="ds-nav-group">
+    <div class="ds-nav-label">Patterns</div>
+    <a class="ds-nav-item" href="#lesson">Lesson UI</a>
+    <a class="ds-nav-item" href="#gamification">Gamification</a>
+    <a class="ds-nav-item" href="#motion">Motion</a>
+    <a class="ds-nav-item" href="#tokens">Design Tokens</a>
+  </div>
+</aside>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="ds-main">
+
+<!-- ── 1. BRAND OVERVIEW ── -->
+<section class="ds-section" id="brand">
+  <div class="ds-section-label">Foundation</div>
+  <h2>Brand Overview</h2>
+  <p class="ds-section-desc">
+    kidpen.org (คิดเป็น — "able to think") is Thailand's free interactive STEM learning platform.
+    The design system bridges <strong>premium tech aesthetics</strong> with <strong>Thai warmth and accessibility</strong> — signaling world-class quality while remaining approachable for students from ม.1 upward.
+  </p>
+
+  <div class="subsection">
+    <div class="subsection-title">Design Principles</div>
+    <div class="ds-grid-3">
+      <div class="card" style="cursor:default; transform:none;">
+        <div class="card-body">
+          <div style="font-size:28px; margin-bottom:12px;">🎯</div>
+          <div class="card-title">Clarity First</div>
+          <div class="card-desc">Every pixel serves learning. No decorative noise. Information hierarchy guides the eye naturally from question to understanding.</div>
+        </div>
+      </div>
+      <div class="card" style="cursor:default; transform:none;">
+        <div class="card-body">
+          <div style="font-size:28px; margin-bottom:12px;">✨</div>
+          <div class="card-title">Spark & Reward</div>
+          <div class="card-desc">Gold sparks celebrate progress. Teal confirms correctness. Micro-animations make every interaction feel alive — learning should feel good.</div>
+        </div>
+      </div>
+      <div class="card" style="cursor:default; transform:none;">
+        <div class="card-body">
+          <div style="font-size:28px; margin-bottom:12px;">📱</div>
+          <div class="card-title">Mobile-Native</div>
+          <div class="card-desc">86% of Thai students access via smartphone. Every component is designed touch-first with 44px minimum targets and one-thumb operability.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Logo</div>
+    <div style="display:flex; gap:var(--space-8); align-items:center; flex-wrap:wrap;">
+      <!-- Logo on dark -->
+      <div style="background:var(--kp-navy-950); border-radius:var(--radius-xl); padding:var(--space-8) var(--space-10); display:flex; align-items:center; gap:var(--space-4);">
+        <div class="ds-logo-icon" style="width:48px;height:48px;font-size:24px;">K</div>
+        <div style="font-family:var(--font-display); font-size:var(--text-2xl); color:var(--color-text-primary);">kid<span style="color:var(--kp-gold-400)">pen</span></div>
+      </div>
+      <!-- Logo on gold -->
+      <div style="background:var(--kp-gold-400); border-radius:var(--radius-xl); padding:var(--space-8) var(--space-10); display:flex; align-items:center; gap:var(--space-4);">
+        <div style="width:48px;height:48px;background:var(--kp-navy-900);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--kp-gold-400);font-weight:800;font-family:var(--font-heading);">K</div>
+        <div style="font-family:var(--font-display); font-size:var(--text-2xl); color:var(--kp-navy-900);">kid<span style="font-weight:bold">pen</span></div>
+      </div>
+    </div>
+    <p style="font-size:var(--text-sm); color:var(--color-text-tertiary); margin-top:var(--space-4); max-width:500px;">
+      Logo uses <strong>Instrument Serif</strong> at display weight. "pen" is always highlighted in brand gold. 
+      Minimum clear space = 1× logo mark width on all sides. Minimum size = 24px mark height.
+    </p>
+  </div>
+</section>
+
+<!-- ── 2. COLORS ── -->
+<section class="ds-section" id="colors">
+  <div class="ds-section-label">Foundation</div>
+  <h2>Color System</h2>
+  <p class="ds-section-desc">
+    A deep navy base with warm gold as the primary accent — symbolizing sparks of insight.
+    Each color has a full 7-step scale for flexibility. Click any swatch to copy its hex value.
+  </p>
+
+  <!-- Gold -->
+  <div class="swatch-group">
+    <div class="swatch-group-title">Gold — Primary Accent (CTA, Highlights, Brand)</div>
+    <div class="ds-grid-7">
+      <div class="swatch" onclick="copySwatch(this,'#FFF8E7')"><div class="swatch-color" style="background:#FFF8E7"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">50</div><div class="swatch-hex">#FFF8E7</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#FFECB8')"><div class="swatch-color" style="background:#FFECB8"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">100</div><div class="swatch-hex">#FFECB8</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#FFD980')"><div class="swatch-color" style="background:#FFD980"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">200</div><div class="swatch-hex">#FFD980</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#FFC94D')"><div class="swatch-color" style="background:#FFC94D"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">300</div><div class="swatch-hex">#FFC94D</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#F5A623')"><div class="swatch-color" style="background:#F5A623"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">400 ★</div><div class="swatch-hex">#F5A623</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#E09000')"><div class="swatch-color" style="background:#E09000"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">500</div><div class="swatch-hex">#E09000</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#B87400')"><div class="swatch-color" style="background:#B87400"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">600</div><div class="swatch-hex">#B87400</div></div></div>
+    </div>
+  </div>
+
+  <!-- Navy -->
+  <div class="swatch-group">
+    <div class="swatch-group-title">Navy — Background & Surfaces</div>
+    <div class="ds-grid-7">
+      <div class="swatch" onclick="copySwatch(this,'#060E1A')"><div class="swatch-color" style="background:#060E1A"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">950</div><div class="swatch-hex">#060E1A</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#0A1628')"><div class="swatch-color" style="background:#0A1628"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">900 ★</div><div class="swatch-hex">#0A1628</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#0F1F38')"><div class="swatch-color" style="background:#0F1F38"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">800</div><div class="swatch-hex">#0F1F38</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#132240')"><div class="swatch-color" style="background:#132240"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">700</div><div class="swatch-hex">#132240</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#1B3058')"><div class="swatch-color" style="background:#1B3058"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">600</div><div class="swatch-hex">#1B3058</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#264070')"><div class="swatch-color" style="background:#264070"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">500</div><div class="swatch-hex">#264070</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#3A5A8F')"><div class="swatch-color" style="background:#3A5A8F"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">400</div><div class="swatch-hex">#3A5A8F</div></div></div>
+    </div>
+  </div>
+
+  <!-- Teal -->
+  <div class="swatch-group">
+    <div class="swatch-group-title">Teal — Interactive / Correct / Success</div>
+    <div class="ds-grid-7">
+      <div class="swatch" onclick="copySwatch(this,'#E6FFF8')"><div class="swatch-color" style="background:#E6FFF8"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">50</div><div class="swatch-hex">#E6FFF8</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#B3FFE9')"><div class="swatch-color" style="background:#B3FFE9"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">100</div><div class="swatch-hex">#B3FFE9</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#66FFD6')"><div class="swatch-color" style="background:#66FFD6"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">200</div><div class="swatch-hex">#66FFD6</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#00F0B5')"><div class="swatch-color" style="background:#00F0B5"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">300</div><div class="swatch-hex">#00F0B5</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#00D4AA')"><div class="swatch-color" style="background:#00D4AA"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">400 ★</div><div class="swatch-hex">#00D4AA</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#00B894')"><div class="swatch-color" style="background:#00B894"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">500</div><div class="swatch-hex">#00B894</div></div></div>
+      <div class="swatch" onclick="copySwatch(this,'#009977')"><div class="swatch-color" style="background:#009977"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">600</div><div class="swatch-hex">#009977</div></div></div>
+    </div>
+  </div>
+
+  <!-- Coral + Violet side by side -->
+  <div class="ds-grid-2">
+    <div class="swatch-group">
+      <div class="swatch-group-title">Coral — Error / Urgency</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-3)">
+        <div class="swatch" onclick="copySwatch(this,'#FFD4D4')"><div class="swatch-color" style="background:#FFD4D4;height:48px"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">100</div><div class="swatch-hex">#FFD4D4</div></div></div>
+        <div class="swatch" onclick="copySwatch(this,'#FF8A8A')"><div class="swatch-color" style="background:#FF8A8A;height:48px"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">300</div><div class="swatch-hex">#FF8A8A</div></div></div>
+        <div class="swatch" onclick="copySwatch(this,'#FF6B6B')"><div class="swatch-color" style="background:#FF6B6B;height:48px"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">400★</div><div class="swatch-hex">#FF6B6B</div></div></div>
+        <div class="swatch" onclick="copySwatch(this,'#C43030')"><div class="swatch-color" style="background:#C43030;height:48px"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">600</div><div class="swatch-hex">#C43030</div></div></div>
+      </div>
+    </div>
+    <div class="swatch-group">
+      <div class="swatch-group-title">Violet — AI / Premium</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-3)">
+        <div class="swatch" onclick="copySwatch(this,'#DDD4FF')"><div class="swatch-color" style="background:#DDD4FF;height:48px"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">100</div><div class="swatch-hex">#DDD4FF</div></div></div>
+        <div class="swatch" onclick="copySwatch(this,'#A48AFF')"><div class="swatch-color" style="background:#A48AFF;height:48px"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">300</div><div class="swatch-hex">#A48AFF</div></div></div>
+        <div class="swatch" onclick="copySwatch(this,'#7C5CFC')"><div class="swatch-color" style="background:#7C5CFC;height:48px"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">400★</div><div class="swatch-hex">#7C5CFC</div></div></div>
+        <div class="swatch" onclick="copySwatch(this,'#4D30B8')"><div class="swatch-color" style="background:#4D30B8;height:48px"><div class="swatch-copied">Copied!</div></div><div class="swatch-info"><div class="swatch-name">600</div><div class="swatch-hex">#4D30B8</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Semantic -->
+  <div class="subsection" style="margin-top:var(--space-10)">
+    <div class="subsection-title">Semantic Mapping</div>
+    <div class="semantic-row"><div class="semantic-dot" style="background:var(--color-accent)"></div><div class="semantic-label">--color-accent</div><div class="semantic-desc">Primary CTA, brand highlights, active navigation</div></div>
+    <div class="semantic-row"><div class="semantic-dot" style="background:var(--color-interactive)"></div><div class="semantic-label">--color-interactive</div><div class="semantic-desc">Clickable elements, links, interactive widgets</div></div>
+    <div class="semantic-row"><div class="semantic-dot" style="background:var(--color-success)"></div><div class="semantic-label">--color-success</div><div class="semantic-desc">Correct answer, completed state, achievement</div></div>
+    <div class="semantic-row"><div class="semantic-dot" style="background:var(--color-error)"></div><div class="semantic-label">--color-error</div><div class="semantic-desc">Wrong answer, validation error, destructive action</div></div>
+    <div class="semantic-row"><div class="semantic-dot" style="background:var(--color-warning)"></div><div class="semantic-label">--color-warning</div><div class="semantic-desc">Caution, streak about to expire, partial answer</div></div>
+    <div class="semantic-row"><div class="semantic-dot" style="background:var(--color-info)"></div><div class="semantic-label">--color-info</div><div class="semantic-desc">AI tutor messages, hints, informational content</div></div>
+  </div>
+</section>
+
+<!-- ── 3. TYPOGRAPHY ── -->
+<section class="ds-section" id="typography">
+  <div class="ds-section-label">Foundation</div>
+  <h2>Typography</h2>
+  <p class="ds-section-desc">
+    Four font families serve distinct purposes: <strong>Instrument Serif</strong> for display/hero,
+    <strong>Outfit</strong> for UI headings, <strong>IBM Plex Sans Thai</strong> for body text with native Thai support,
+    and <strong>JetBrains Mono</strong> for code and math notation.
+  </p>
+
+  <div class="subsection">
+    <div class="subsection-title">Type Scale (1.25× Major Third)</div>
+    <div class="type-specimen">
+      <div class="type-meta"><div class="type-meta-size">76px</div><div class="type-meta-name">6XL · HERO</div></div>
+      <div class="type-sample"><div class="type-sample-en" style="font-family:var(--font-display);font-size:var(--text-6xl);line-height:var(--leading-none);letter-spacing:-2px;">Think Big</div><div class="type-sample-th" style="font-size:var(--text-xl)">สำหรับ Hero section เท่านั้น</div></div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><div class="type-meta-size">49px</div><div class="type-meta-name">4XL · H1</div></div>
+      <div class="type-sample"><div class="type-sample-en" style="font-family:var(--font-display);font-size:var(--text-4xl);line-height:var(--leading-tight);letter-spacing:-1px;">คิดเป็น เรียนรู้</div></div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><div class="type-meta-size">39px</div><div class="type-meta-name">3XL · H2</div></div>
+      <div class="type-sample"><div class="type-sample-en" style="font-family:var(--font-display);font-size:var(--text-3xl);line-height:var(--leading-tight)">Section Headings</div><div class="type-sample-th" style="font-size:var(--text-base)">หัวข้อหลักของแต่ละ section</div></div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><div class="type-meta-size">25px</div><div class="type-meta-name">XL · H3</div></div>
+      <div class="type-sample"><div class="type-sample-en" style="font-family:var(--font-heading);font-size:var(--text-xl);font-weight:700;line-height:var(--leading-snug)">พื้นที่วงกลม — Lesson Title</div></div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><div class="type-meta-size">18px</div><div class="type-meta-name">MD · H4</div></div>
+      <div class="type-sample"><div class="type-sample-en" style="font-family:var(--font-heading);font-size:var(--text-md);font-weight:600;line-height:var(--leading-snug)">Card Titles & Sub-headings</div></div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><div class="type-meta-size">16px</div><div class="type-meta-name">BASE · BODY</div></div>
+      <div class="type-sample"><div class="type-sample-en" style="font-size:var(--text-base);line-height:var(--leading-relaxed)">เมื่อรัศมีของวงกลมเพิ่มเป็น 2 เท่า พื้นที่จะเพิ่มเป็น 4 เท่า เพราะพื้นที่เป็นกำลังสองของรัศมี (A = πr²) ลองเลื่อนตัวเลื่อนเพื่อดูด้วยตัวเอง</div></div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><div class="type-meta-size">13px</div><div class="type-meta-name">SM · CAPTION</div></div>
+      <div class="type-sample"><div class="type-sample-en" style="font-size:var(--text-sm);color:var(--color-text-secondary)">ขั้นที่ 3 จาก 8 · เสร็จแล้ว 42% · เวลาเรียน 5 นาที</div></div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><div class="type-meta-size">16px</div><div class="type-meta-name">MONO · CODE</div></div>
+      <div class="type-sample"><div class="type-sample-en" style="font-family:var(--font-mono);font-size:var(--text-base);color:var(--kp-teal-300)">A = π × r² = 3.14159 × 5² = 78.54</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 4. SPACING ── -->
+<section class="ds-section" id="spacing">
+  <div class="ds-section-label">Foundation</div>
+  <h2>Spacing & Layout</h2>
+  <p class="ds-section-desc">4px base unit. All spacing is a multiple of 4. Use consistently to maintain visual rhythm across all components.</p>
+
+  <div class="subsection">
+    <div class="subsection-title">Spacing Scale</div>
+    <div class="space-row"><div class="space-label">--space-1</div><div class="space-bar" style="width:4px"></div><div class="space-px">4px</div></div>
+    <div class="space-row"><div class="space-label">--space-2</div><div class="space-bar" style="width:8px"></div><div class="space-px">8px</div></div>
+    <div class="space-row"><div class="space-label">--space-3</div><div class="space-bar" style="width:12px"></div><div class="space-px">12px</div></div>
+    <div class="space-row"><div class="space-label">--space-4</div><div class="space-bar" style="width:16px"></div><div class="space-px">16px</div></div>
+    <div class="space-row"><div class="space-label">--space-6</div><div class="space-bar" style="width:24px"></div><div class="space-px">24px</div></div>
+    <div class="space-row"><div class="space-label">--space-8</div><div class="space-bar" style="width:32px"></div><div class="space-px">32px</div></div>
+    <div class="space-row"><div class="space-label">--space-12</div><div class="space-bar" style="width:48px"></div><div class="space-px">48px</div></div>
+    <div class="space-row"><div class="space-label">--space-16</div><div class="space-bar" style="width:64px"></div><div class="space-px">64px</div></div>
+    <div class="space-row"><div class="space-label">--space-24</div><div class="space-bar" style="width:96px"></div><div class="space-px">96px</div></div>
+    <div class="space-row"><div class="space-label">--space-32</div><div class="space-bar" style="width:128px"></div><div class="space-px">128px</div></div>
+  </div>
+</section>
+
+<!-- ── 5. RADII & SHADOWS ── -->
+<section class="ds-section" id="radii">
+  <div class="ds-section-label">Foundation</div>
+  <h2>Radii & Shadows</h2>
+
+  <div class="subsection">
+    <div class="subsection-title">Border Radii</div>
+    <div style="display:flex; gap:var(--space-6); flex-wrap:wrap;">
+      <div class="radius-item"><div class="radius-box" style="border-radius:var(--radius-xs)"></div><div class="radius-name">XS</div><div class="radius-val">4px</div></div>
+      <div class="radius-item"><div class="radius-box" style="border-radius:var(--radius-sm)"></div><div class="radius-name">SM</div><div class="radius-val">6px</div></div>
+      <div class="radius-item"><div class="radius-box" style="border-radius:var(--radius-md)"></div><div class="radius-name">MD</div><div class="radius-val">10px</div></div>
+      <div class="radius-item"><div class="radius-box" style="border-radius:var(--radius-lg)"></div><div class="radius-name">LG</div><div class="radius-val">14px</div></div>
+      <div class="radius-item"><div class="radius-box" style="border-radius:var(--radius-xl)"></div><div class="radius-name">XL</div><div class="radius-val">20px</div></div>
+      <div class="radius-item"><div class="radius-box" style="border-radius:var(--radius-2xl)"></div><div class="radius-name">2XL</div><div class="radius-val">28px</div></div>
+      <div class="radius-item"><div class="radius-box" style="border-radius:var(--radius-full)"></div><div class="radius-name">FULL</div><div class="radius-val">9999px</div></div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Elevation Shadows</div>
+    <div class="ds-grid-3">
+      <div class="shadow-item" style="box-shadow:var(--shadow-sm)"><span style="font-size:24px">☁️</span><div class="shadow-name">shadow-sm</div></div>
+      <div class="shadow-item" style="box-shadow:var(--shadow-md)"><span style="font-size:24px">☁️</span><div class="shadow-name">shadow-md</div></div>
+      <div class="shadow-item" style="box-shadow:var(--shadow-lg)"><span style="font-size:24px">☁️</span><div class="shadow-name">shadow-lg</div></div>
+      <div class="shadow-item" style="box-shadow:var(--shadow-glow-gold)"><span style="font-size:24px">✨</span><div class="shadow-name">glow-gold</div></div>
+      <div class="shadow-item" style="box-shadow:var(--shadow-glow-teal)"><span style="font-size:24px">💚</span><div class="shadow-name">glow-teal</div></div>
+      <div class="shadow-item" style="box-shadow:var(--shadow-glow-violet)"><span style="font-size:24px">💜</span><div class="shadow-name">glow-violet</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 6. BUTTONS ── -->
+<section class="ds-section" id="buttons">
+  <div class="ds-section-label">Components</div>
+  <h2>Buttons</h2>
+  <p class="ds-section-desc">Six variants, five sizes, pill modifier. Gold is the primary CTA; Teal for interactive/proceed; Ghost for secondary actions.</p>
+
+  <div class="subsection">
+    <div class="subsection-title">Variants</div>
+    <div class="component-row">
+      <button class="btn btn-md btn-gold">Gold Primary</button>
+      <button class="btn btn-md btn-teal">Teal Interactive</button>
+      <button class="btn btn-md btn-violet">Violet AI</button>
+      <button class="btn btn-md btn-coral">Coral Danger</button>
+      <button class="btn btn-md btn-ghost">Ghost</button>
+      <button class="btn btn-md btn-outline-gold">Outline Gold</button>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Sizes</div>
+    <div class="component-row" style="align-items:flex-end;">
+      <button class="btn btn-xs btn-gold">XS 6/12</button>
+      <button class="btn btn-sm btn-gold">SM 8/18</button>
+      <button class="btn btn-md btn-gold">MD 12/24</button>
+      <button class="btn btn-lg btn-gold">LG 16/32</button>
+      <button class="btn btn-xl btn-gold">XL 20/40</button>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Pills & States</div>
+    <div class="component-row">
+      <button class="btn btn-md btn-gold btn-pill">Pill Shape →</button>
+      <button class="btn btn-md btn-teal btn-pill">✓ ถูกต้อง!</button>
+      <button class="btn btn-md btn-ghost btn-pill btn-disabled">Disabled</button>
+      <span class="xp-pill">⚡ +50 XP</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 7. CARDS ── -->
+<section class="ds-section" id="cards">
+  <div class="ds-section-label">Components</div>
+  <h2>Course Cards</h2>
+  <p class="ds-section-desc">The primary way students discover and track lessons. Cards support media, tags, progress, and metadata.</p>
+
+  <div class="ds-grid-3">
+    <div class="card">
+      <div class="card-media" style="background:linear-gradient(135deg,#1B3058,#264070)">📐</div>
+      <div class="card-body">
+        <div class="card-tag">📘 คณิตศาสตร์ ม.2</div>
+        <div class="card-title">เรขาคณิตวิเคราะห์เบื้องต้น</div>
+        <div class="card-desc">เรียนรู้ระบบพิกัด ระยะทาง จุดกึ่งกลาง และความชันของเส้นตรง</div>
+        <div style="margin-bottom:var(--space-3)"><div class="progress-track"><div class="progress-fill progress-gold" style="width:65%"></div></div></div>
+        <div class="card-footer">
+          <div class="card-meta">65% · 8/12 ขั้น</div>
+          <span class="badge badge-gold">⚡ 120 XP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-media" style="background:linear-gradient(135deg,#132240,#009977)">🧬</div>
+      <div class="card-body">
+        <div class="card-tag" style="color:var(--kp-teal-400)">🔬 วิทยาศาสตร์ ม.1</div>
+        <div class="card-title">เซลล์พื้นฐานของสิ่งมีชีวิต</div>
+        <div class="card-desc">สำรวจโครงสร้างเซลล์พืชและเซลล์สัตว์แบบ interactive 3D</div>
+        <div style="margin-bottom:var(--space-3)"><div class="progress-track"><div class="progress-fill progress-teal" style="width:30%"></div></div></div>
+        <div class="card-footer">
+          <div class="card-meta">30% · 3/10 ขั้น</div>
+          <span class="badge badge-teal">กำลังเรียน</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-media" style="background:linear-gradient(135deg,#3A2090,#7C5CFC)">💻</div>
+      <div class="card-body">
+        <div class="card-tag" style="color:var(--kp-violet-400)">🤖 วิทยาการคำนวณ ม.3</div>
+        <div class="card-title">อัลกอริทึมและการเขียนโปรแกรม</div>
+        <div class="card-desc">หัดคิดเชิงคำนวณและเขียนโปรแกรมเพื่อแก้ปัญหา</div>
+        <div style="margin-bottom:var(--space-3)"><div class="progress-track"><div class="progress-fill progress-violet" style="width:0%"></div></div></div>
+        <div class="card-footer">
+          <div class="card-meta">ยังไม่เริ่ม</div>
+          <span class="badge badge-violet">ใหม่</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 8. INPUTS ── -->
+<section class="ds-section" id="inputs">
+  <div class="ds-section-label">Components</div>
+  <h2>Inputs & Forms</h2>
+  <p class="ds-section-desc">Clean, accessible input components with gold focus ring and clear validation states.</p>
+
+  <div class="ds-grid-2">
+    <div class="input-group">
+      <label class="input-label">ชื่อผู้ใช้</label>
+      <input class="input-field" type="text" placeholder="กรอกชื่อผู้ใช้ของคุณ" value="ikkyu_student">
+      <div class="input-hint">ใช้ตัวอักษรภาษาอังกฤษ ตัวเลข หรือ _ เท่านั้น</div>
+    </div>
+    <div class="input-group">
+      <label class="input-label">คำตอบ</label>
+      <input class="input-field input-error" type="text" value="42">
+      <div class="input-error-msg">✕ ลองคิดอีกครั้ง — คำใบ้: ลองใช้สูตร πr²</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 9. BADGES ── -->
+<section class="ds-section" id="badges">
+  <div class="ds-section-label">Components</div>
+  <h2>Badges & Pills</h2>
+
+  <div class="component-row">
+    <span class="badge badge-gold">⚡ 250 XP</span>
+    <span class="badge badge-teal">✓ เสร็จสิ้น</span>
+    <span class="badge badge-coral">✕ ต้องทบทวน</span>
+    <span class="badge badge-violet">🤖 AI แนะนำ</span>
+    <span class="badge badge-lime">🔥 Streak 7 วัน</span>
+  </div>
+  <div class="component-row" style="margin-top:var(--space-2);">
+    <div class="avatar avatar-gold">ก</div>
+    <div class="avatar avatar-teal">ข</div>
+    <div class="avatar avatar-violet">ค</div>
+    <span class="xp-pill">⚡ +100 XP</span>
+    <span class="xp-pill" style="background:linear-gradient(135deg,var(--kp-teal-400),var(--kp-teal-500))">✓ Mastered</span>
+  </div>
+</section>
+
+<!-- ── 10. TOASTS ── -->
+<section class="ds-section" id="feedback">
+  <div class="ds-section-label">Components</div>
+  <h2>Toasts & Feedback</h2>
+
+  <div style="display:flex; flex-direction:column; gap:var(--space-3); max-width:500px;">
+    <div class="toast toast-success">✓ ยอดเยี่ยม! คำตอบถูกต้อง +25 XP</div>
+    <div class="toast toast-error">✕ ไม่ถูกต้อง ลองอีกครั้ง — เหลืออีก 2 ครั้ง</div>
+    <div class="toast toast-info">💡 คำใบ้: ลองนึกถึงความสัมพันธ์ระหว่างรัศมีกับเส้นรอบวง</div>
+    <div class="toast toast-warning">🔥 Streak จะหมดอายุใน 3 ชั่วโมง! เข้าเรียนเลย</div>
+  </div>
+</section>
+
+<!-- ── 11. LESSON UI PATTERNS ── -->
+<section class="ds-section" id="lesson">
+  <div class="ds-section-label">Patterns</div>
+  <h2>Lesson UI</h2>
+  <p class="ds-section-desc">Core patterns for the interactive learning experience — step indicators, answer options, and progress tracking.</p>
+
+  <div class="subsection">
+    <div class="subsection-title">Step Progress</div>
+    <div class="steps-track" style="max-width:500px;">
+      <div class="step-node completed">✓</div>
+      <div class="step-line done"></div>
+      <div class="step-node completed">✓</div>
+      <div class="step-line done"></div>
+      <div class="step-node active">3</div>
+      <div class="step-line pending"></div>
+      <div class="step-node upcoming">4</div>
+      <div class="step-line pending"></div>
+      <div class="step-node upcoming">5</div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Answer Options</div>
+    <div style="display:flex; flex-direction:column; gap:var(--space-3); max-width:500px;">
+      <div class="answer-option" onclick="this.classList.toggle('selected')">
+        <div class="answer-key">A</div>
+        <div class="answer-text">A = 2πr</div>
+      </div>
+      <div class="answer-option correct">
+        <div class="answer-key">B</div>
+        <div class="answer-text">A = πr² ✓</div>
+      </div>
+      <div class="answer-option incorrect">
+        <div class="answer-key">C</div>
+        <div class="answer-text">A = πd</div>
+      </div>
+      <div class="answer-option">
+        <div class="answer-key">D</div>
+        <div class="answer-text">A = 2πr²</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 12. GAMIFICATION ── -->
+<section class="ds-section" id="gamification">
+  <div class="ds-section-label">Patterns</div>
+  <h2>Gamification</h2>
+
+  <div class="subsection">
+    <div class="subsection-title">Streak Widget</div>
+    <div style="max-width:480px">
+      <div class="streak-widget">
+        <div class="streak-flame">🔥</div>
+        <div class="streak-info">
+          <div class="streak-count"><span>7</span> วันติดต่อกัน</div>
+          <div class="streak-sub">เรียนทุกวัน รักษา streak ไว้!</div>
+        </div>
+        <div class="streak-days">
+          <div class="streak-day done">จ</div>
+          <div class="streak-day done">อ</div>
+          <div class="streak-day done">พ</div>
+          <div class="streak-day done">พฤ</div>
+          <div class="streak-day done">ศ</div>
+          <div class="streak-day done">ส</div>
+          <div class="streak-day today">อา</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 13. MOTION ── -->
+<section class="ds-section" id="motion">
+  <div class="ds-section-label">Patterns</div>
+  <h2>Motion & Animation</h2>
+  <p class="ds-section-desc">Purposeful animation that celebrates progress without distracting from learning. Every animation must serve a function.</p>
+
+  <div class="token-box">
+    <span class="token-comment">/* Easing curves */</span><br>
+    <span class="token-key">--ease-out</span>: <span class="token-val">cubic-bezier(0.16, 1, 0.3, 1)</span>;    <span class="token-comment">/* Standard exit */</span><br>
+    <span class="token-key">--ease-in-out</span>: <span class="token-val">cubic-bezier(0.65, 0, 0.35, 1)</span>; <span class="token-comment">/* Content transitions */</span><br>
+    <span class="token-key">--ease-spring</span>: <span class="token-val">cubic-bezier(0.34, 1.56, 0.64, 1)</span>; <span class="token-comment">/* Celebrations! */</span><br><br>
+    <span class="token-comment">/* Durations */</span><br>
+    <span class="token-key">--duration-fast</span>: <span class="token-val">150ms</span>;   <span class="token-comment">/* Hover, focus states */</span><br>
+    <span class="token-key">--duration-normal</span>: <span class="token-val">250ms</span>; <span class="token-comment">/* Card transitions, buttons */</span><br>
+    <span class="token-key">--duration-slow</span>: <span class="token-val">400ms</span>;   <span class="token-comment">/* Page transitions, modals */</span>
+  </div>
+
+  <div style="display:flex; gap:var(--space-5); flex-wrap:wrap; margin-top:var(--space-6);">
+    <div style="text-align:center;">
+      <div style="width:64px;height:64px;background:var(--kp-gold-400);border-radius:var(--radius-md);margin:0 auto var(--space-2);transition:transform 0.25s cubic-bezier(0.16,1,0.3,1);cursor:pointer;" onmouseenter="this.style.transform='scale(1.15) translateY(-4px)'" onmouseleave="this.style.transform='scale(1)'"></div>
+      <div style="font-size:var(--text-xs);color:var(--color-text-tertiary);">ease-out<br>Hover me</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="width:64px;height:64px;background:var(--kp-teal-400);border-radius:var(--radius-md);margin:0 auto var(--space-2);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);cursor:pointer;" onmouseenter="this.style.transform='scale(1.2) rotate(8deg)'" onmouseleave="this.style.transform='scale(1)'"></div>
+      <div style="font-size:var(--text-xs);color:var(--color-text-tertiary);">spring<br>Celebration</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="width:64px;height:64px;background:var(--kp-coral-400);border-radius:var(--radius-md);margin:0 auto var(--space-2);animation:shake 0.5s ease-in-out infinite;cursor:pointer;"></div>
+      <div style="font-size:var(--text-xs);color:var(--color-text-tertiary);">shake<br>Error feedback</div>
+    </div>
+  </div>
+  <style>
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+  </style>
+</section>
+
+<!-- ── 14. DESIGN TOKENS (CODE) ── -->
+<section class="ds-section" id="tokens">
+  <div class="ds-section-label">Patterns</div>
+  <h2>Design Tokens (Tailwind Config)</h2>
+  <p class="ds-section-desc">Copy-paste ready token mapping for your Tailwind CSS configuration.</p>
+
+  <div class="token-box" style="max-height:500px;overflow-y:auto;">
+    <span class="token-comment">// tailwind.config.ts — kidpen.org design tokens</span><br><br>
+    <span class="token-key">colors</span>: {<br>
+    &nbsp;&nbsp;<span class="token-key">gold</span>: {<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="token-val">50: '#FFF8E7', 100: '#FFECB8', 200: '#FFD980',</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="token-val">300: '#FFC94D', 400: '#F5A623', 500: '#E09000',</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="token-val">600: '#B87400', 700: '#8A5700'</span><br>
+    &nbsp;&nbsp;},<br>
+    &nbsp;&nbsp;<span class="token-key">navy</span>: {<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="token-val">950: '#060E1A', 900: '#0A1628', 800: '#0F1F38',</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="token-val">700: '#132240', 600: '#1B3058', 500: '#264070',</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="token-val">400: '#3A5A8F', 300: '#5478AD'</span><br>
+    &nbsp;&nbsp;},<br>
+    &nbsp;&nbsp;<span class="token-key">teal</span>: {<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="token-val">50: '#E6FFF8', 100: '#B3FFE9', 200: '#66FFD6',</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="token-val">300: '#00F0B5', 400: '#00D4AA', 500: '#00B894',</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="token-val">600: '#009977', 700: '#007A5E'</span><br>
+    &nbsp;&nbsp;},<br>
+    &nbsp;&nbsp;<span class="token-key">coral</span>: { <span class="token-val">400: '#FF6B6B', 500: '#E84545'</span> },<br>
+    &nbsp;&nbsp;<span class="token-key">violet</span>: { <span class="token-val">400: '#7C5CFC', 500: '#6344E0'</span> },<br>
+    &nbsp;&nbsp;<span class="token-key">lime</span>: { <span class="token-val">400: '#44CC44', 500: '#2EAD2E'</span> }<br>
+    },<br><br>
+    <span class="token-key">fontFamily</span>: {<br>
+    &nbsp;&nbsp;<span class="token-val">display: ['Instrument Serif', 'Georgia', 'serif'],</span><br>
+    &nbsp;&nbsp;<span class="token-val">heading: ['Outfit', 'IBM Plex Sans Thai', 'sans-serif'],</span><br>
+    &nbsp;&nbsp;<span class="token-val">body: ['IBM Plex Sans Thai', 'sans-serif'],</span><br>
+    &nbsp;&nbsp;<span class="token-val">mono: ['JetBrains Mono', 'Fira Code', 'monospace']</span><br>
+    },<br><br>
+    <span class="token-key">borderRadius</span>: {<br>
+    &nbsp;&nbsp;<span class="token-val">xs: '4px', sm: '6px', md: '10px', lg: '14px',</span><br>
+    &nbsp;&nbsp;<span class="token-val">xl: '20px', '2xl': '28px'</span><br>
+    }
+  </div>
+</section>
+
+</main>
+</div>
+
+<!-- ── SCRIPTS ── -->
+<script>
+// Copy swatch hex to clipboard
+function copySwatch(el, hex) {
+  navigator.clipboard.writeText(hex).then(() => {
+    const badge = el.querySelector('.swatch-copied');
+    badge.classList.add('show');
+    setTimeout(() => badge.classList.remove('show'), 1200);
+  });
+}
+
+// Active nav tracking
+const sections = document.querySelectorAll('.ds-section');
+const navItems = document.querySelectorAll('.ds-nav-item');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navItems.forEach(item => item.classList.remove('active'));
+      const id = entry.target.id;
+      const activeNav = document.querySelector(`.ds-nav-item[href="#${id}"]`);
+      if (activeNav) activeNav.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(section => observer.observe(section));
+
+// Smooth nav scroll
+navItems.forEach(item => {
+  item.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(item.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Interactive answer options
+document.querySelectorAll('.answer-option:not(.correct):not(.incorrect)').forEach(opt => {
+  opt.addEventListener('click', () => {
+    document.querySelectorAll('.answer-option:not(.correct):not(.incorrect)').forEach(o => o.classList.remove('selected'));
+    opt.classList.add('selected');
+  });
+});
+</script>
+</body>
+</html>

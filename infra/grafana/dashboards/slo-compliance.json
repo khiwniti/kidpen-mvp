@@ -1,0 +1,219 @@
+{
+  "title": "SLO Compliance | การปฏิบัติตาม SLO",
+  "description": "SLO breach tracking and compliance metrics",
+  "tags": ["slo", "compliance", "breach"],
+  "timezone": "Asia/Bangkok",
+  "refresh": "1m",
+  "panels": [
+    {
+      "title": "First-Token SLO Target (< 1.5s) | เป้าหมาย",
+      "type": "gauge",
+      "gridPos": {"x": 0, "y": 0, "w": 6, "h": 8},
+      "targets": [
+        {
+          "expr": "sum(chaton_first_token_duration_seconds_bucket{le=\"1.5\"}) / sum(chaton_first_token_duration_seconds_count) * 100"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "red"},
+              {"value": 95, "color": "yellow"},
+              {"value": 99, "color": "green"}
+            ]
+          }
+        }
+      },
+      "options": {
+        "showThresholdLabels": true,
+        "min": 0,
+        "max": 100
+      }
+    },
+    {
+      "title": "Full-Response SLO Target (< 10s) | เป้าหมาย",
+      "type": "gauge",
+      "gridPos": {"x": 6, "y": 0, "w": 6, "h": 8},
+      "targets": [
+        {
+          "expr": "sum(chaton_full_response_duration_seconds_bucket{le=\"10\"}) / sum(chaton_full_response_duration_seconds_count) * 100"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "red"},
+              {"value": 95, "color": "yellow"},
+              {"value": 99, "color": "green"}
+            ]
+          }
+        }
+      },
+      "options": {
+        "showThresholdLabels": true,
+        "min": 0,
+        "max": 100
+      }
+    },
+    {
+      "title": "Error Budget Remaining (เปอร์เซ็นต์) | งบผิดพลาดคงเหลือ",
+      "type": "gauge",
+      "gridPos": {"x": 12, "y": 0, "w": 6, "h": 8},
+      "targets": [
+        {
+          "expr": "100 - (sum(chaton_first_token_duration_seconds_bucket{le=\"1.5\"}) / sum(chaton_first_token_duration_seconds_count) * 100)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "green"},
+              {"value": 20, "color": "yellow"},
+              {"value": 50, "color": "red"}
+            ]
+          }
+        }
+      },
+      "options": {
+        "showThresholdLabels": true,
+        "min": 0,
+        "max": 100
+      }
+    },
+    {
+      "title": "SLO Breach Events (30 วัน) | เหตุการณ์ละเมิด SLO",
+      "type": "table",
+      "gridPos": {"x": 18, "y": 0, "w": 6, "h": 8},
+      "targets": [
+        {
+          "expr": "slo_breach_total",
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      }
+    },
+    {
+      "title": "Latency History (7 วัน) | ประวัติความหน่วง",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 8, "w": 16, "h": 8},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum(rate(chaton_first_token_duration_seconds_bucket[1h])) by (le)) * 1000",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(chaton_first_token_duration_seconds_bucket[1h])) by (le)) * 1000",
+          "legendFormat": "p95"
+        },
+        {
+          "expr": "histogram_quantile(0.99, sum(rate(chaton_first_token_duration_seconds_bucket[1h])) by (le)) * 1000",
+          "legendFormat": "p99"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10
+          }
+        }
+      },
+      "options": {
+        "legend": {"displayMode": "table", "placement": "bottom"}
+      }
+    },
+    {
+      "title": "SLO Status (สถานะ SLO)",
+      "type": "stat",
+      "gridPos": {"x": 16, "y": 8, "w": 8, "h": 4},
+      "targets": [
+        {
+          "expr": "sum(slo_breach_current)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "mappings": [
+            {"type": "value", "options": {"0": {"text": "OK", "color": "green"}}},
+            {"type": "value", "options": {"1": {"text": "BREACH", "color": "red"}}}
+          ]
+        }
+      }
+    },
+    {
+      "title": "Weekly Error Budget Burn (เผาไหม้งบผิดพลาดรายสัปดาห์)",
+      "type": "timeseries",
+      "gridPos": {"x": 16, "y": 12, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "sum(increase(chaton_first_token_duration_seconds_bucket{le=\"1.5\"}[1w]))",
+          "legendFormat": "Good Requests"
+        },
+        {
+          "expr": "sum(increase(chaton_first_token_duration_seconds_count[1w])) - sum(increase(chaton_first_token_duration_seconds_bucket{le=\"1.5\"}[1w]))",
+          "legendFormat": "Bad Requests"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      },
+      "options": {
+        "legend": {"displayMode": "table", "placement": "bottom"}
+      }
+    },
+    {
+      "title": "SLO History (30 วัน) | ประวัติ SLO",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 16, "w": 24, "h": 8},
+      "targets": [
+        {
+          "expr": "sum(rate(chaton_first_token_duration_seconds_bucket{le=\"1.5\"}[1d])) / sum(rate(chaton_first_token_duration_seconds_count[1d])) * 100",
+          "legendFormat": "Daily SLO Compliance %"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"value": 0, "color": "red"},
+              {"value": 95, "color": "yellow"},
+              {"value": 99, "color": "green"}
+            ]
+          }
+        }
+      },
+      "options": {
+        "legend": {"displayMode": "list", "placement": "bottom"}
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "slo_window",
+        "type": "interval",
+        "query": "1h,6h,12h,24h,7d",
+        "multi": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "_namespace": "admin",
+  "_description": "Admin panel strings",
+  "dashboard": {
+    "title": "แดชบอร์ดผู้ดูแล",
+    "welcome": "ยินดีต้อนรับ {name}",
+    "overview": "ภาพรวมระบบ",
+    "quick_actions": "การดำเนินการด่วน",
+    "system_status": "สถานะระบบ"
+  },
+  "users": {
+    "title": "ผู้ใช้งาน",
+    "total_users": "ผู้ใช้ทั้งหมด",
+    "students": "นักเรียน",
+    "teachers": "ครู",
+    "parents": "ผู้ปกครอง",
+    "search": "ค้นหาผู้ใช้",
+    "user_details": "รายละเอียดผู้ใช้",
+    "status": {
+      "active": "ใช้งานอยู่",
+      "suspended": "ถูกระงับ",
+      "pending": "รอตรวจสอบ"
+    },
+    "actions": {
+      "suspend": "ระงับ",
+      "activate": "เปิดใช้งาน",
+      "delete": "ลบ",
+      "view_details": "ดูรายละเอียด"
+    }
+  },
+  "content": {
+    "title": "จัดการเนื้อหา",
+    "moderation": "การตรวจสอบเนื้อหา",
+    "flagged_content": "เนื้อหาที่ถูกแจ้ง",
+    "approve": "อนุมัติ",
+    "reject": "ปฏิเสธ",
+    "flag_reason": "เหตุผลที่แจ้ง"
+  },
+  "analytics": {
+    "title": "การวิเคราะห์",
+    "user_growth": "การเติบโตของผู้ใช้",
+    "engagement": "การมีส่วนร่วม",
+    "revenue": "รายได้",
+    "system_health": "สุขภาพระบบ",
+    "export": "ส่งออกข้อมูล"
+  },
+  "settings": {
+    "title": "ตั้งค่าระบบ",
+    "general": "ทั่วไป",
+    "security": "ความปลอดภัย",
+    "billing": "การเรียกเก็บเงิน",
+    "feature_flags": "เปิด/ปิดฟีเจอร์",
+    "maintenance": "โหมดบำรุงรักษา"
+  },
+  "logs": {
+    "title": "บันทึกระบบ",
+    "activity_logs": "บันทึกกิจกรรม",
+    "error_logs": "บันทึกข้อผิดพลาด",
+    "audit_logs": "บันทึกการตรวจสอบ",
+    "filter": "กรอง",
+    "date_range": "ช่วงวันที่"
+  },
+  "notifications": {
+    "title": "การแจ้งเตือน",
+    "system_alerts": "แจ้งเตือนระบบ",
+    "user_reports": "รายงานจากผู้ใช้",
+    "escalations": "เรื่องที่ต้องจัดการด่วน"
+  },
+  "errors": {
+    "action_failed": "ดำเนินการไม่สำเร็จ ลองใหม่อีกครั้ง",
+    "permission_denied": "คุณไม่มีสิทธิ์ดำเนินการนี้",
+    "user_not_found": "ไม่พบผู้ใช้",
+    "invalid_action": "การดำเนินการไม่ถูกต้อง"
+  }
+}

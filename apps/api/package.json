@@ -1,0 +1,20 @@
+{
+  "name": "@kidpen/api",
+  "version": "0.1.0-mvp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "uvicorn core.main:app --reload --host 0.0.0.0 --port 8000",
+    "build": "echo 'No build step for Python backend'",
+    "start": "uvicorn core.main:app --host 0.0.0.0 --port 8000",
+    "lint": "ruff check .",
+    "type-check": "mypy .",
+    "test": "pytest",
+    "test:unit": "pytest tests/unit",
+    "test:contract": "pytest tests/contract",
+    "clean": "rm -rf .pytest_cache __pycache__ .mypy_cache *.egg-info"
+  },
+  "devDependencies": {
+    "@kidpen/config": "workspace:*"
+  }
+}

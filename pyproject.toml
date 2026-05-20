@@ -1,0 +1,36 @@
+[project]
+name = "kidpen-mvp"
+version = "0.1.0"
+description = "kidpen.space (คิดเป็น) — Socratic AI Tutor for Thai Secondary Students"
+requires-python = ">=3.11"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+show_error_codes = true
+exclude = ["vendor/", "\\\\.venv", "venv"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM", "PERF"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pytest.ini_options]
+testpaths = ["apps/api/tests", "services/*/tests"]
+asyncio_mode = "auto"
+addopts = "--cov --cov-report=term-missing --cov-report=html"

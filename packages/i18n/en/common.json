@@ -1,0 +1,61 @@
+{
+  "_namespace": "common",
+  "_description": "Shared UI strings used across the application",
+  "app": {
+    "name": "KidPen",
+    "tagline": "Your smart homework companion"
+  },
+  "buttons": {
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "close": "Close",
+    "retry": "Try Again",
+    "continue": "Continue",
+    "sign_in": "Sign In",
+    "sign_up": "Sign Up",
+    "sign_out": "Sign Out"
+  },
+  "labels": {
+    "loading": "Loading...",
+    "search": "Search",
+    "settings": "Settings",
+    "profile": "Profile",
+    "home": "Home",
+    "help": "Help",
+    "language": "Language",
+    "notifications": "Notifications",
+    "version": "Version"
+  },
+  "status": {
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Info"
+  },
+  "time": {
+    "just_now": "Just now",
+    "minutes_ago": "{count} minutes ago",
+    "hours_ago": "{count} hours ago",
+    "days_ago": "{count} days ago"
+  },
+  "pagination": {
+    "page": "Page {current} of {total}",
+    "previous": "Previous page",
+    "next": "Next page"
+  },
+  "empty": {
+    "no_data": "No data yet",
+    "no_results": "No results found"
+  },
+  "toast": {
+    "saved": "Saved",
+    "deleted": "Deleted",
+    "copied": "Copied"
+  }
+}

@@ -1,0 +1,320 @@
+openapi: 3.1.0
+info:
+  title: kidpen.space API
+  version: 0.1.0-mvp
+  description: |
+    HTTP/SSE contract for the kidpen.space MVP. The chat endpoint streams via
+    Server-Sent Events; see `sse-events.md` for the event-frame schema.
+servers:
+  - url: https://api.staging.kidpen.space
+    description: Staging
+  - url: https://api.kidpen.space
+    description: Production
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Locale:
+      type: string
+      enum: [th, en]
+      default: th
+    Role:
+      type: string
+      enum: [student, teacher, admin, parent]
+    AccountStatus:
+      type: string
+      enum: [pending_parental_consent, active, suspended, deleted]
+    Scaffolding:
+      type: string
+      enum: [Atomic, Narrowing, Guided, Challenge]
+    Error:
+      type: object
+      required: [code, message_th]
+      properties:
+        code: { type: string, example: "rate_limited" }
+        message_th: { type: string }
+        message_en: { type: string }
+        retry_after_s: { type: integer, nullable: true }
+    UserProfile:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        role: { $ref: "#/components/schemas/Role" }
+        display_name: { type: string }
+        locale: { $ref: "#/components/schemas/Locale" }
+        grade_level: { type: integer, nullable: true }
+        account_status: { $ref: "#/components/schemas/AccountStatus" }
+    ConsentRequest:
+      type: object
+      required: [scope, signature]
+      properties:
+        scope:
+          type: object
+          additionalProperties: { type: boolean }
+        signature: { type: string }
+    Mastery:
+      type: object
+      properties:
+        kc_id: { type: string, format: uuid }
+        ipst_standard_code: { type: string }
+        p_mastery: { type: number, minimum: 0, maximum: 1 }
+        scaffolding_level: { $ref: "#/components/schemas/Scaffolding" }
+        attempts: { type: integer }
+    KC:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        ipst_standard_code: { type: string }
+        name_th: { type: string }
+        name_en: { type: string }
+        prerequisite_kc_ids:
+          type: array
+          items: { type: string, format: uuid }
+        is_unlocked: { type: boolean }
+    ChatInitRequest:
+      type: object
+      required: [kc_id]
+      properties:
+        kc_id: { type: string, format: uuid }
+    ChatTurnRequest:
+      type: object
+      required: [session_id, message]
+      properties:
+        session_id: { type: string, format: uuid }
+        message: { type: string, maxLength: 4000 }
+        idempotency_key: { type: string }
+    SafetyEvent:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        student_id: { type: string, format: uuid }
+        category: { type: string }
+        severity: { type: integer, minimum: 1, maximum: 5 }
+        redacted_preview: { type: string }
+        status: { type: string, enum: [open, reviewed, escalated] }
+        created_at: { type: string, format: date-time }
+    DSRRequest:
+      type: object
+      required: [kind]
+      properties:
+        kind: { type: string, enum: [export, delete, correct] }
+        notes: { type: string }
+paths:
+  /v1/health:
+    get:
+      summary: Liveness/readiness
+      security: []
+      responses:
+        "200": { description: OK }
+
+  /v1/auth/me:
+    get:
+      summary: Current user profile
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UserProfile" }
+
+  /v1/consent:
+    post:
+      summary: Record a consent action (student or parent)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ConsentRequest" }
+      responses:
+        "201":
+          description: Created (consent persisted; account may flip to active)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  consent_id: { type: string, format: uuid }
+                  account_status: { $ref: "#/components/schemas/AccountStatus" }
+        "403":
+          description: Not allowed (e.g., parent verification mismatched)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
+  /v1/parent/verify:
+    post:
+      summary: Parent clicks the verification link from email
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        "200": { description: Verified }
+
+  /v1/dsr:
+    post:
+      summary: Submit a Data Subject Request (export/delete/correct)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DSRRequest" }
+      responses:
+        "202":
+          description: Accepted; will fulfill within SLA
+
+  /v1/curriculum/courses:
+    get:
+      summary: List courses for the caller's grade
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/KC" }
+
+  /v1/curriculum/kcs/{kcId}:
+    get:
+      summary: Fetch a Knowledge Component (with prerequisite-unlock state)
+      parameters:
+        - in: path
+          name: kcId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/KC" }
+
+  /v1/student/mastery:
+    get:
+      summary: Caller's mastery across all KCs
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Mastery" }
+
+  /v1/chat/init:
+    post:
+      summary: Open or resume a chat session for a KC
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChatInitRequest" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  session_id: { type: string, format: uuid }
+                  history:
+                    type: array
+                    description: Most recent N turns
+                    items: { type: object }
+                  mastery: { $ref: "#/components/schemas/Mastery" }
+
+  /v1/chat/stream:
+    post:
+      summary: Send a learner turn; receive an SSE stream
+      description: |
+        Streams Server-Sent Events. See `sse-events.md` for frame schema.
+        Reconnect with `Last-Event-ID` to resume a dropped stream.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChatTurnRequest" }
+      responses:
+        "200":
+          description: SSE stream
+          content:
+            text/event-stream:
+              schema: { type: string }
+        "429":
+          description: Per-student daily cost cap exceeded (Thai message in body)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
+  /v1/teacher/classes:
+    get:
+      summary: Classes assigned to the calling teacher
+      responses:
+        "200":
+          description: OK
+
+  /v1/teacher/classes/{classId}/heatmap:
+    get:
+      summary: Mastery heatmap for a class
+      parameters:
+        - in: path
+          name: classId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: OK
+
+  /v1/teacher/safety:
+    get:
+      summary: Safety queue for the teacher's classes
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/SafetyEvent" }
+    patch:
+      summary: Mark a safety event reviewed/escalated
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [event_id, status]
+              properties:
+                event_id: { type: string, format: uuid }
+                status: { type: string, enum: [reviewed, escalated] }
+                notes: { type: string }
+      responses:
+        "200": { description: OK }
+
+  /v1/admin/users/{userId}:
+    get:
+      summary: Admin read of a user (audit-logged)
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: OK
+        "403":
+          description: Not authorized

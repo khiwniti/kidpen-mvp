@@ -1,0 +1,191 @@
+{
+  "_namespace": "parent",
+  "_description": "Parent portal and consent verification strings",
+  "common": {
+    "loading": "Loading...",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "back": "Back",
+    "sign_out": "Sign out",
+    "optional": "(optional)"
+  },
+  "dashboard": {
+    "title": "Parent Portal",
+    "welcome": "Hello {name}",
+    "children": "Your Children",
+    "add_child": "Add Child",
+    "view_reports": "View Reports",
+    "settings": "Parent Settings",
+    "notifications": "Notifications",
+    "no_children": "No linked children found"
+  },
+  "child": {
+    "title": "Child Information",
+    "name": "Name",
+    "name_placeholder": "Child's name",
+    "grade": "Grade Level",
+    "school": "School",
+    "school_placeholder": "School name",
+    "linked_accounts": "Linked Accounts",
+    "remove_child": "Remove"
+  },
+  "consent": {
+    "title": "Parental Consent",
+    "description": "Please verify your relationship and provide consent",
+    "verification_method": "Verification Method",
+    "methods": {
+      "email": "Verify via email",
+      "phone": "Verify via phone",
+      "document": "Upload document"
+    },
+    "form": {
+      "parent_name": "Parent Name",
+      "relationship": "Relationship to Child",
+      "relationships": {
+        "father": "Father",
+        "mother": "Mother",
+        "guardian": "Guardian",
+        "other": "Other"
+      },
+      "phone": "Phone Number",
+      "phone_placeholder": "08x-xxx-xxxx",
+      "submit": "Verify Parental Status"
+    },
+    "status": {
+      "pending": "Pending verification",
+      "verified": "Verified",
+      "expired": "Expired"
+    },
+    "reminder": "Verification expires in 30 days"
+  },
+  "monitoring": {
+    "title": "Monitoring",
+    "daily_limit": "Daily time limit",
+    "daily_limit_options": {
+      "unlimited": "Unlimited",
+      "30min": "30 minutes",
+      "1hour": "1 hour",
+      "2hours": "2 hours"
+    },
+    "allowed_hours": "Allowed usage hours",
+    "content_filter": "Content filtering",
+    "content_filter_levels": {
+      "strict": "Strict",
+      "moderate": "Moderate",
+      "minimal": "Minimal"
+    },
+    "view_chat_history": "View chat history",
+    "view_activity": "View activity"
+  },
+  "reports": {
+    "title": "Learning Reports",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "subjects": "Subjects",
+    "time_spent": "Time spent",
+    "topics_covered": "Topics covered",
+    "strengths": "Strengths",
+    "areas_for_improvement": "Areas for improvement",
+    "download_pdf": "Download PDF"
+  },
+  "settings": {
+    "title": "Parent Settings",
+    "notifications": "Notifications",
+    "notify_on": {
+      "daily_summary": "Daily summary",
+      "weekly_report": "Weekly report",
+      "child_struggles": "When child needs help",
+      "new_achievement": "When achieving milestones"
+    },
+    "cost_control": {
+      "title": "Cost Control",
+      "monthly_limit": "Monthly spending limit",
+      "set_limit": "Set limit",
+      "current_spend": "Current spending",
+      "alert_when": "Alert when exceeded"
+    }
+  },
+  "errors": {
+    "verification_failed": "Verification failed. Please try again.",
+    "invalid_document": "Invalid document",
+    "consent_required": "Please verify consent before proceeding",
+    "load_failed": "Failed to load data",
+    "dsr_submission_failed": "DSR submission failed",
+    "revocation_failed": "Consent revocation failed"
+  },
+  "dsr": {
+    "title": "Data Subject Request (DSR)",
+    "description": "Exercise your rights under PDPA",
+    "select_type": "Select request type",
+    "export": "Export Data",
+    "export_description": "Receive a copy of your child's data in readable format",
+    "delete": "Delete Data",
+    "delete_description": "Request deletion of your child's personal data",
+    "correct": "Correct Data",
+    "correct_description": "Request correction of inaccurate data",
+    "notes": "Notes",
+    "notes_placeholder": "Provide additional details (if any)",
+    "submit": "Submit Request",
+    "submitting": "Submitting...",
+    "submitted": "Request Submitted",
+    "submitted_description": "We have received your request and will process it within 30 days",
+    "request_id": "Request ID",
+    "submit_another": "Submit Another Request",
+    "pdpa_rights": "PDPA Rights",
+    "pdpa_notice": "Personal Data Protection",
+    "pdpa_description": "You have rights under the Personal Data Protection Act B.E. 2562 (PDPA) to request access, correction, or deletion of your child's data"
+  },
+  "revoke": {
+    "title": "Revoke Consent",
+    "description": "Revoking will suspend your child's account",
+    "button": "Revoke Consent",
+    "warning_message": "You are about to revoke consent for {childName}",
+    "consequences": "What will happen:",
+    "effect_1": "Your child's account will be suspended immediately",
+    "effect_2": "Data will be deleted after 5 minutes",
+    "effect_3": "Your child will not be able to access the platform",
+    "reason_label": "Reason for revocation",
+    "reason_placeholder": "Provide a reason (optional)",
+    "proceed": "Proceed",
+    "final_confirm_title": "Confirm Revocation",
+    "final_warning": "Confirm revocation for {childName}?",
+    "final_warning_description": "This action cannot be undone",
+    "grace_period": "Review Period",
+    "grace_period_description": "Data will be deleted after 5 minutes unless cancelled",
+    "confirm": "Confirm Revocation",
+    "revoking": "Revoking..."
+  },
+  "pdpa": {
+    "title": "Personal Data Protection",
+    "description": "We respect your and your child's rights under PDPA",
+    "learn_more": "Learn more",
+    "verification_notice": "This verification will enable your child to access the platform"
+  },
+  "verify": {
+    "verifying": "Verifying...",
+    "verifying_description": "Please wait while we verify",
+    "verified": "Verified",
+    "success": {
+      "title": "Verification Successful!",
+      "description": "Verification complete. Your child's account is now active."
+    },
+    "invalid": {
+      "title": "Invalid Link",
+      "description": "The verification link is invalid. Please contact support."
+    },
+    "expired": {
+      "title": "Link Expired",
+      "description": "The verification link has expired. Please request a new one."
+    },
+    "error_description": "An error occurred. Please try again.",
+    "no_token": "No verification link found",
+    "child_linked": "Linked Account",
+    "redirecting": "Redirecting in {seconds} seconds",
+    "go_to_portal": "Go to Parent Portal",
+    "back_to_home": "Back to Home",
+    "what_to_do": "What you can do",
+    "solution_1": "Contact support to request a new link",
+    "solution_2": "Try using another link from the email",
+    "footer": "© 2024 kidpen.space - All rights reserved"
+  }
+}

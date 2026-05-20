@@ -1,0 +1,68 @@
+{
+  "_namespace": "student",
+  "_description": "Student dashboard and learning session strings",
+  "dashboard": {
+    "welcome": "Hi {name}!",
+    "today_progress": "Today",
+    "questions_answered": "Questions answered",
+    "streak": "Day streak",
+    "streak_suffix": "days",
+    "continue_learning": "Continue Learning",
+    "recent_sessions": "Recent Sessions",
+    "no_sessions": "No sessions yet. Start learning now!"
+  },
+  "session": {
+    "title": "Learning Session",
+    "ask_question": "Ask a Question",
+    "type_placeholder": "Type your question here...",
+    "take_photo": "Take Photo",
+    "upload_image": "Upload Image",
+    "subject": "Subject",
+    "grade": "Grade",
+    "send": "Send",
+    "thinking": "Thinking...",
+    "ai_thinking": "AI is thinking of guiding questions for you..."
+  },
+  "subjects": {
+    "math": "Mathematics",
+    "science": "Science",
+    "thai": "Thai Language",
+    "english": "English",
+    "social": "Social Studies",
+    "other": "Other"
+  },
+  "chat": {
+    "title": "Chat",
+    "hint_title": "Tip",
+    "hint_message": "Ask interesting questions - the more specific, the better the answer",
+    "clear_chat": "Clear Chat",
+    "end_session": "End Session"
+  },
+  "feedback": {
+    "helpful": "Helpful",
+    "not_helpful": "Not helpful",
+    "too_hard": "Too hard",
+    "too_easy": "Too easy",
+    "ask_different": "Ask differently"
+  },
+  "progress": {
+    "title": "Progress",
+    "weekly": "This Week",
+    "monthly": "This Month",
+    "total_questions": "Total Questions",
+    "mastered_topics": "Mastered Topics"
+  },
+  "achievements": {
+    "title": "Achievements",
+    "first_question": "First Question",
+    "streak_3": "3 Day Streak",
+    "streak_7": "7 Day Streak",
+    "streak_30": "30 Day Streak",
+    "questions_100": "100 Questions"
+  },
+  "errors": {
+    "network_error": "Connection failed. Please try again.",
+    "photo_error": "Could not take photo. Try uploading instead.",
+    "rate_limit": "Too many requests. Wait a moment and try again."
+  }
+}

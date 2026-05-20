@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kidpen.space — Brand Identity & Concept Art</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#F5A623;--brand-light:#FFF0D4;--brand-dark:#C47A06;
+  --math:#4D8AFF;--math-light:#EEF4FF;--math-dark:#1D4ED8;
+  --science:#34D399;--science-light:#ECFDF5;--science-dark:#059669;
+  --coding:#A78BFA;--coding-light:#F5F3FF;--coding-dark:#7C3AED;
+  --physics:#FB923C;--physics-light:#FFF7ED;--physics-dark:#EA580C;
+  --data:#2DD4BF;--data-light:#F0FDFA;--data-dark:#0D9488;
+  --bg:#FFFCF7;--bg2:#FFF8EF;--bg3:#F5F0E8;--card:#FFFFFF;
+  --text:#1A1B2E;--text2:#5C5E7A;--text3:#9496AD;
+  --border:rgba(0,0,0,0.07);
+  --fd:'Outfit',sans-serif;--fb:'IBM Plex Sans Thai','Outfit',sans-serif;
+  --fs:'Instrument Serif',Georgia,serif;--fm:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+::selection{background:rgba(245,166,35,0.2)}
+
+/* ═══ EDITORIAL LAYOUT ═══ */
+.page{max-width:820px;margin:0 auto;padding:80px 32px 120px}
+
+/* Cover */
+.cover{text-align:center;padding:80px 0 100px;border-bottom:1px solid var(--border);margin-bottom:80px}
+.cover-overline{font-family:var(--fd);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--brand-dark);margin-bottom:24px}
+.cover-title{font-family:var(--fs);font-size:clamp(48px,8vw,80px);font-weight:400;font-style:italic;line-height:1.05;letter-spacing:-1px;margin-bottom:16px;color:var(--text)}
+.cover-sub{font-size:20px;color:var(--text2);max-width:480px;margin:0 auto 32px;line-height:1.6;font-weight:300}
+.cover-meta{font-size:12px;color:var(--text3);font-family:var(--fm)}
+
+/* Sections */
+.chapter{margin-bottom:96px}
+.ch-num{font-family:var(--fd);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-dark);margin-bottom:8px}
+.ch-title{font-family:var(--fs);font-size:clamp(28px,5vw,44px);font-weight:400;line-height:1.2;letter-spacing:-0.5px;margin-bottom:20px}
+.ch-lead{font-size:18px;color:var(--text2);line-height:1.75;margin-bottom:32px;max-width:640px;font-weight:300}
+.prose{font-size:16px;color:var(--text2);line-height:1.8;margin-bottom:24px;max-width:640px}
+.prose strong{color:var(--text);font-weight:600}
+
+/* Pull quote */
+.pull{font-family:var(--fs);font-size:28px;font-style:italic;line-height:1.5;color:var(--text);padding:32px 0;border-top:2px solid var(--brand);border-bottom:1px solid var(--border);margin:40px 0;max-width:640px}
+.pull-attr{font-family:var(--fd);font-size:13px;font-style:normal;color:var(--text3);margin-top:12px;font-weight:500}
+
+/* Visual panels */
+.panel{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:48px;margin:40px 0;box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+.panel-dark{background:var(--text);color:#F0F1F5;border:none}
+.panel-dark .panel-label{color:var(--brand)}
+.panel-label{font-family:var(--fd);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:20px}
+.panel-title{font-family:var(--fd);font-size:20px;font-weight:700;margin-bottom:12px}
+
+/* Logo anatomy */
+.logo-anatomy{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;padding:24px 0}
+.logo-large{position:relative}
+.logo-large svg{width:180px;height:180px}
+.logo-annotations{display:flex;flex-direction:column;gap:16px;max-width:300px}
+.annotation{display:flex;align-items:flex-start;gap:12px}
+.ann-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.ann-text{font-size:13px;color:var(--text2);line-height:1.5}
+.ann-text strong{color:var(--text);font-weight:600;display:block;margin-bottom:2px}
+
+/* Color meaning grid */
+.meaning-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0}
+.meaning-card{border-radius:20px;padding:24px;text-align:center;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.meaning-card:hover{transform:translateY(-4px) scale(1.02)}
+.meaning-emoji{font-size:32px;margin-bottom:10px;display:block}
+.meaning-name{font-family:var(--fd);font-size:16px;font-weight:700;margin-bottom:4px}
+.meaning-thai{font-family:var(--fb);font-size:14px;margin-bottom:8px}
+.meaning-desc{font-size:12px;line-height:1.5;opacity:.8}
+
+/* Typography specimen */
+.type-specimen{margin:32px 0}
+.type-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;margin-bottom:16px}
+.type-name{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);font-family:var(--fd);margin-bottom:12px}
+.type-sample{margin-bottom:8px}
+.type-why{font-size:13px;color:var(--text3);line-height:1.6;border-top:1px solid var(--border);padding-top:12px;margin-top:12px}
+
+/* Name origin */
+.name-breakdown{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center;margin:32px 0;text-align:center}
+.name-part{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px}
+.name-thai{font-family:var(--fd);font-size:36px;font-weight:900;margin-bottom:4px}
+.name-rom{font-family:var(--fm);font-size:14px;color:var(--text3);margin-bottom:8px}
+.name-mean{font-size:15px;color:var(--text2);line-height:1.5}
+.name-plus{font-family:var(--fd);font-size:32px;font-weight:300;color:var(--text3)}
+
+/* Mascot concept */
+.mascot-row{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;margin:32px 0}
+.mascot-vis{width:200px;height:200px;background:var(--brand-light);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 24px rgba(245,166,35,0.15)}
+.mascot-info{flex:1;min-width:280px}
+.mascot-info h4{font-family:var(--fd);font-size:20px;font-weight:700;margin-bottom:8px}
+.mascot-info p{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:12px}
+
+/* Button anatomy */
+.btn-anatomy{display:flex;flex-direction:column;align-items:center;gap:8px;margin:24px 0}
+.btn-demo{font-family:var(--fd);font-weight:700;font-size:18px;padding:18px 48px;background:var(--brand);color:#fff;border:none;border-radius:999px;box-shadow:0 5px 0 var(--brand-dark);cursor:pointer;transition:all .15s;position:relative}
+.btn-demo:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--brand-dark)}
+.btn-demo:active{transform:translateY(3px);box-shadow:0 2px 0 var(--brand-dark)}
+.btn-label{font-size:12px;color:var(--text3);font-family:var(--fm)}
+.btn-arrow{color:var(--text3);font-size:18px}
+
+/* Motion principles */
+.motion-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.motion-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px}
+.motion-card h4{font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:6px}
+.motion-card p{font-size:13px;color:var(--text2);line-height:1.55}
+.motion-card code{font-family:var(--fm);font-size:11px;background:var(--bg3);padding:2px 6px;border-radius:4px;color:var(--text2)}
+
+/* Divider */
+.divider{width:60px;height:3px;background:var(--brand);border-radius:2px;margin:48px 0}
+
+/* Responsive */
+@media(max-width:700px){
+  .page{padding:40px 20px 80px}
+  .logo-anatomy{flex-direction:column}
+  .name-breakdown{grid-template-columns:1fr;gap:12px}
+  .name-plus{display:none}
+  .mascot-row{flex-direction:column;align-items:center}
+  .motion-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<!-- ═══ COVER ═══ -->
+<div class="cover">
+  <div class="cover-overline">Brand Identity & Concept Art</div>
+  <h1 class="cover-title">kidpen.space</h1>
+  <p class="cover-sub">
+    พื้นที่ให้คุณคิดเป็น — ทุกตัวอักษร ทุกพิกเซล ทุกสี มีความหมาย
+    ที่จะทำให้เด็กไทยทุกคนรู้สึกว่า "ที่นี่ออกแบบมาเพื่อฉัน"
+  </p>
+  <div class="cover-meta">Design System v2.0 "Spark of Joy" · March 2026</div>
+</div>
+
+<!-- ═══ CHAPTER 1: THE NAME ═══ -->
+<div class="chapter">
+  <div class="ch-num">Chapter 01</div>
+  <h2 class="ch-title">ชื่อ: คิดเป็น</h2>
+  <p class="ch-lead">
+    ชื่อ "kidpen" มาจากคำไทยว่า <strong>"คิดเป็น"</strong> ซึ่งหมายถึง 
+    "มีความสามารถในการคิด" หรือ "สามารถคิดวิเคราะห์ได้" — ไม่ใช่แค่ท่องจำ 
+    แต่คือการเข้าใจจริงจนนำไปใช้ได้
+  </p>
+
+  <div class="name-breakdown">
+    <div class="name-part">
+      <div class="name-thai" style="color:var(--text)">คิด</div>
+      <div class="name-rom">kid</div>
+      <div class="name-mean">คิด — to think, to reason, to analyze. กิริยาแห่งการใช้สมองอย่างมีจุดหมาย</div>
+    </div>
+    <div class="name-plus">+</div>
+    <div class="name-part">
+      <div class="name-thai" style="color:var(--brand)">เป็น</div>
+      <div class="name-rom">pen</div>
+      <div class="name-mean">เป็น — to be able to, to know how. ความสามารถที่ฝึกฝนจนเป็นส่วนหนึ่งของตัวเอง</div>
+    </div>
+  </div>
+
+  <p class="prose">
+    "คิดเป็น" เป็นแนวคิดหลักในการศึกษาไทยที่ถูกพูดถึงมานาน แต่ยังไม่มีเครื่องมือที่ทำให้เกิดขึ้นจริง 
+    การศึกษาไทยสอนให้ <strong>"รู้"</strong> แต่ไม่สอนให้ <strong>"คิดเป็น"</strong> — 
+    นักเรียนท่องสูตร πr² ได้ แต่ไม่เข้าใจว่าทำไมมันถึงใช้ได้ 
+    แพลตฟอร์มนี้เกิดมาเพื่อเปลี่ยนสิ่งนั้น
+  </p>
+
+  <p class="prose">
+    โดเมน <strong>.space</strong> เพิ่มมิติอีกชั้นให้ชื่อ — <strong>"kidpen.space"</strong> 
+    อ่านได้ว่า <strong>"พื้นที่ของการคิดเป็น"</strong> หรือ <strong>"Your space to think"</strong> 
+    ทุกคนมีสิทธิ์มีพื้นที่ที่ปลอดภัยในการคิดผิด ลองใหม่ และเติบโต
+  </p>
+
+  <div class="pull">
+    คิดเป็น ไม่ใช่แค่ชื่อ — มันคือสิ่งที่เราอยากให้เด็กไทยทุกคนมี: ความสามารถในการคิดด้วยตัวเอง
+    <div class="pull-attr">— ปรัชญาหลักของ kidpen.space</div>
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 2: THE LOGO ═══ -->
+<div class="chapter">
+  <div class="ch-num">Chapter 02</div>
+  <h2 class="ch-title">โลโก้: Spark of Thought</h2>
+  <p class="ch-lead">
+    โลโก้ kidpen รวมสามแนวคิดไว้ในรูปทรงเดียว: <strong>วงแหวนความรู้</strong> ที่แผ่ขยายออก, 
+    <strong>ประกายความคิด</strong> ที่ส่องสว่างจากด้านบน, และ <strong>ท่าทางการเรียนรู้</strong> 
+    ที่แทนด้วยเส้นโค้งรับรอง
+  </p>
+
+  <div class="panel">
+    <div class="panel-label">Logo Anatomy</div>
+    <div class="logo-anatomy">
+      <div class="logo-large">
+        <svg viewBox="0 0 200 200" fill="none">
+          <!-- Outer ring -->
+          <circle cx="100" cy="100" r="90" fill="#FFF0D4" stroke="#F5A623" stroke-width="3"/>
+          <!-- Inner ring -->
+          <circle cx="100" cy="100" r="58" fill="#FFE4A8" stroke="#F5A623" stroke-width="2.5"/>
+          <!-- Support curve -->
+          <path d="M68 128C68 128 74 98 100 82C126 98 132 128 132 128" stroke="#C47A06" stroke-width="4" stroke-linecap="round"/>
+          <!-- Spark core -->
+          <circle cx="100" cy="62" r="10" fill="#F5A623"/>
+          <!-- Spark rays -->
+          <line x1="100" y1="38" x2="100" y2="48" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>
+          <line x1="116" y1="44" x2="110" y2="52" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="84" y1="44" x2="90" y2="52" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Annotation dots -->
+          <circle cx="100" cy="10" r="4" fill="none" stroke="#F5A623" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#C47A06" stroke-width="0.5" stroke-dasharray="3 3" opacity=".3"/>
+        </svg>
+      </div>
+      <div class="logo-annotations">
+        <div class="annotation">
+          <div class="ann-dot" style="background:var(--brand)"></div>
+          <div class="ann-text"><strong>Spark (ประกาย)</strong>วงกลมทอง + รัศมี 3 เส้น = ช่วงเวลาที่นักเรียน "เข้าใจแล้ว!" — ประกายแห่งความเข้าใจที่ส่องสว่างจากภายใน</div>
+        </div>
+        <div class="annotation">
+          <div class="ann-dot" style="background:#FFE4A8"></div>
+          <div class="ann-text"><strong>Knowledge Rings (วงแหวนความรู้)</strong>วงกลมซ้อนสองชั้น = ความรู้ที่แผ่ขยายออกจากจุดศูนย์กลาง เหมือนคลื่นน้ำกระจายจากจุดที่หยดลง</div>
+        </div>
+        <div class="annotation">
+          <div class="ann-dot" style="background:var(--brand-dark)"></div>
+          <div class="ann-text"><strong>Support Curve (โค้งรับรอง)</strong>เส้นโค้งด้านล่าง = ฐานรากแห่งการเรียนรู้ที่รองรับประกายความคิด — แพลตฟอร์มที่คอยช่วยเหลือเมื่อนักเรียนต้องการ</div>
+        </div>
+        <div class="annotation">
+          <div class="ann-dot" style="background:var(--bg3);border:1.5px solid var(--text3)"></div>
+          <div class="ann-text"><strong>Warm Fill (พื้นอุ่น)</strong>พื้นสีครีมทอง ≠ พื้นขาวเย็น = ความอบอุ่นและการต้อนรับ แพลตฟอร์มที่ไม่ได้รู้สึกเหมือนห้องสอบ แต่รู้สึกเหมือนบ้าน</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logo on dark -->
+  <div class="panel panel-dark">
+    <div class="panel-label">Wordmark</div>
+    <div style="text-align:center;padding:24px 0">
+      <div style="display:inline-flex;align-items:center;gap:16px;margin-bottom:20px">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#FFF0D4" stroke="#F5A623" stroke-width="2"/><circle cx="24" cy="24" r="14" fill="#FFE4A8" stroke="#F5A623" stroke-width="1.5"/><path d="M18 28C18 28 19 22 24 19C29 22 30 28 30 28" stroke="#C47A06" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="15" r="3" fill="#F5A623"/><line x1="24" y1="8" x2="24" y2="11" stroke="#F5A623" stroke-width="2" stroke-linecap="round"/></svg>
+        <span style="font-family:var(--fd);font-size:36px;font-weight:800;color:#F0F1F5;letter-spacing:-0.5px">kid<span style="color:var(--brand)">pen</span></span>
+      </div>
+      <p style="font-size:13px;color:#9496AD;max-width:400px;margin:0 auto;line-height:1.6">
+        ชื่อ "kid" ใช้ตัวเล็กทั้งหมดเพื่อความเป็นกันเอง ส่วน "<span style="color:var(--brand)">pen</span>" 
+        เน้นสีทองเพื่อสื่อถึง "ความสามารถ" — ส่วนที่สำคัญที่สุดของชื่อ
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 3: COLOR PHILOSOPHY ═══ -->
+<div class="chapter">
+  <div class="ch-num">Chapter 03</div>
+  <h2 class="ch-title">สี: Subject Worlds</h2>
+  <p class="ch-lead">
+    ทุกวิชามี "โลก" สีของตัวเอง — เมื่อนักเรียนเห็นสีน้ำเงินก็รู้ว่ากำลังเรียนคณิตศาสตร์ 
+    เห็นสีเขียวก็รู้ว่าเป็นวิทยาศาสตร์ สีไม่ใช่แค่สวย แต่เป็น <strong>ระบบนำทาง</strong>
+  </p>
+
+  <div class="meaning-grid">
+    <div class="meaning-card" style="background:var(--math-light);color:var(--math-dark)">
+      <span class="meaning-emoji">📐</span>
+      <div class="meaning-name">Math Blue</div>
+      <div class="meaning-thai">คณิตศาสตร์ — ความมั่นใจ</div>
+      <div class="meaning-desc">สีน้ำเงินสื่อถึง logic, trust, structure — พื้นฐานของคณิตศาสตร์คือความมั่นใจในการให้เหตุผล</div>
+    </div>
+    <div class="meaning-card" style="background:var(--science-light);color:var(--science-dark)">
+      <span class="meaning-emoji">🔬</span>
+      <div class="meaning-name">Science Green</div>
+      <div class="meaning-thai">วิทยาศาสตร์ — ชีวิต</div>
+      <div class="meaning-desc">สีเขียวสื่อถึง nature, growth, life — วิทยาศาสตร์คือการเข้าใจโลกที่มีชีวิต</div>
+    </div>
+    <div class="meaning-card" style="background:var(--coding-light);color:var(--coding-dark)">
+      <span class="meaning-emoji">💻</span>
+      <div class="meaning-name">Code Purple</div>
+      <div class="meaning-thai">เขียนโค้ด — ความสร้างสรรค์</div>
+      <div class="meaning-desc">สีม่วงสื่อถึง creativity, imagination, magic — การเขียนโค้ดคือการสร้างสิ่งที่ไม่เคยมีมาก่อน</div>
+    </div>
+    <div class="meaning-card" style="background:var(--physics-light);color:var(--physics-dark)">
+      <span class="meaning-emoji">⚡</span>
+      <div class="meaning-name">Physics Orange</div>
+      <div class="meaning-thai">ฟิสิกส์ — พลังงาน</div>
+      <div class="meaning-desc">สีส้มสื่อถึง energy, motion, warmth — ฟิสิกส์คือการเข้าใจแรงและพลังงานที่ขับเคลื่อนจักรวาล</div>
+    </div>
+    <div class="meaning-card" style="background:var(--data-light);color:var(--data-dark)">
+      <span class="meaning-emoji">📊</span>
+      <div class="meaning-name">Data Teal</div>
+      <div class="meaning-thai">ข้อมูล — ความชัดเจน</div>
+      <div class="meaning-desc">สีเขียวอมฟ้าสื่อถึง clarity, insight, precision — ข้อมูลช่วยให้เห็นสิ่งที่ซ่อนอยู่</div>
+    </div>
+    <div class="meaning-card" style="background:var(--brand-light);color:var(--brand-dark)">
+      <span class="meaning-emoji">🌟</span>
+      <div class="meaning-name">Brand Gold</div>
+      <div class="meaning-thai">kidpen — ประกายความคิด</div>
+      <div class="meaning-desc">สีทองสื่อถึง warmth, spark, value — ช่วงเวลาที่ประกายความเข้าใจเกิดขึ้น มันมีค่าดั่งทองคำ</div>
+    </div>
+  </div>
+
+  <div class="pull">
+    สีไม่ใช่แค่ตกแต่ง — มันคือระบบนำทางที่ทำให้นักเรียนรู้ว่าตัวเองอยู่ตรงไหนโดยไม่ต้องอ่านป้าย
+    <div class="pull-attr">— Subject World System</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-label">Background Philosophy</div>
+    <div class="panel-title">Warm, never cold</div>
+    <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:20px">
+      พื้นหลังหลักคือสีครีมอุ่น <code style="font-family:var(--fm);font-size:12px;background:var(--bg3);padding:2px 8px;border-radius:4px">#FFFCF7</code> ไม่ใช่ขาวเย็น <code style="font-family:var(--fm);font-size:12px;background:var(--bg3);padding:2px 8px;border-radius:4px">#FFFFFF</code> — 
+      เพราะแพลตฟอร์มการเรียนรู้ไม่ควรให้ความรู้สึกเหมือนห้องสอบ มันควรรู้สึกเหมือน <strong>บ้าน</strong>
+    </p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:48px;height:48px;border-radius:12px;background:#FFFCF7;border:1px solid rgba(0,0,0,0.08)"></div>
+        <div><div style="font-size:13px;font-weight:600">อุ่น (ใช้จริง)</div><div style="font-size:11px;color:var(--text3);font-family:var(--fm)">#FFFCF7</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;opacity:.5">
+        <div style="width:48px;height:48px;border-radius:12px;background:#FFFFFF;border:1px solid rgba(0,0,0,0.08)"></div>
+        <div><div style="font-size:13px;font-weight:600;text-decoration:line-through">เย็น (ไม่ใช้)</div><div style="font-size:11px;color:var(--text3);font-family:var(--fm)">#FFFFFF</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;opacity:.5">
+        <div style="width:48px;height:48px;border-radius:12px;background:#E5E5E5;border:1px solid rgba(0,0,0,0.08)"></div>
+        <div><div style="font-size:13px;font-weight:600;text-decoration:line-through">เทา (ห้ามใช้)</div><div style="font-size:11px;color:var(--text3);font-family:var(--fm)">#E5E5E5</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 4: TYPOGRAPHY ═══ -->
+<div class="chapter">
+  <div class="ch-num">Chapter 04</div>
+  <h2 class="ch-title">ตัวอักษร: สามเสียงของ kidpen</h2>
+  <p class="ch-lead">
+    ฟอนต์แต่ละตัวมีบทบาทเฉพาะ เหมือนนักแสดงในละคร — ตัวหนึ่งตะโกนเพื่อดึงดูด 
+    ตัวหนึ่งเล่าเรื่องอย่างชัดเจน และตัวหนึ่งพูดภาษาคณิตศาสตร์
+  </p>
+
+  <div class="type-specimen">
+    <div class="type-card">
+      <div class="type-name">Voice 1: The Cheerleader — Outfit</div>
+      <div class="type-sample" style="font-family:var(--fd);font-size:40px;font-weight:900;letter-spacing:-0.5px;line-height:1.1">
+        เริ่มเรียนเลย!<br><span style="font-weight:300;font-size:32px;color:var(--text2)">Your space to think</span>
+      </div>
+      <div class="type-why">
+        <strong>ทำไมถึงเลือก:</strong> Outfit มีตัวอักษรกลมมน (geometric rounded) ที่ให้ความรู้สึกเป็นกันเองและมั่นใจ — 
+        เหมือน DIN Rounded ของ Duolingo แต่เป็น open source (OFL license). 
+        ใช้สำหรับ headlines, ปุ่ม, badges, ตัวเลข — ทุกอย่างที่ต้อง "ตะโกน" อย่างเป็นมิตร
+      </div>
+    </div>
+
+    <div class="type-card">
+      <div class="type-name">Voice 2: The Storyteller — IBM Plex Sans Thai</div>
+      <div class="type-sample" style="font-family:var(--fb);font-size:18px;color:var(--text2);line-height:1.8">
+        ลองนึกว่าถ้าเรามีวงกลมหนึ่งวง และรู้แค่ว่ารัศมียาว 7 เซนติเมตร 
+        เราจะหาพื้นที่ได้อย่างไร? ลองเลื่อนตัวเลื่อนเพื่อสำรวจความสัมพันธ์ระหว่างรัศมีกับพื้นที่
+      </div>
+      <div class="type-why">
+        <strong>ทำไมถึงเลือก:</strong> IBM Plex Sans Thai ออกแบบมาเฉพาะสำหรับภาษาไทย โดย IBM — 
+        อ่านง่ายในทุกขนาด, มี weight ครบ (300-700), และมีบุคลิกเป็นมืออาชีพแต่ไม่แข็งกระด้าง 
+        ใช้สำหรับเนื้อหาบทเรียน, คำอธิบาย, UI labels ทั้งหมด
+      </div>
+    </div>
+
+    <div class="type-card">
+      <div class="type-name">Voice 3: The Mathematician — JetBrains Mono</div>
+      <div class="type-sample" style="font-family:var(--fm);font-size:20px;color:var(--math-dark);line-height:1.6">
+        A = π × r² = 3.14159 × 7² = 153.94 cm²<br>
+        <span style="color:var(--coding-dark)">for i in range(10): print(f"x = {i}")</span>
+      </div>
+      <div class="type-why">
+        <strong>ทำไมถึงเลือก:</strong> JetBrains Mono มี ligatures ที่ทำให้ operators อ่านง่าย 
+        (≥, ≠, →, ≈) และ monospace ช่วยให้ตัวเลขจัดเรียงได้สวยงาม 
+        ใช้สำหรับสูตรคณิตศาสตร์, code blocks, data values — ทุกอย่างที่ต้องการความแม่นยำ
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 5: SHAPE & FEEL ═══ -->
+<div class="chapter">
+  <div class="ch-num">Chapter 05</div>
+  <h2 class="ch-title">รูปทรง: Rounded Everything</h2>
+  <p class="ch-lead">
+    ไม่มีมุมแหลมใน kidpen.space — ทุกอย่างกลมมน เพราะมุมแหลมสื่อถึงอันตราย 
+    แต่มุมกลมสื่อถึงความปลอดภัย ความเป็นมิตร และการต้อนรับ
+  </p>
+
+  <p class="prose">
+    กฎนี้ได้แรงบันดาลใจจาก Duolingo ที่ระบุไว้ชัดเจนในแนวทางการออกแบบว่า 
+    <strong>"Pointy shapes are off-brand"</strong> (รูปทรงแหลมคมไม่ใช่แบรนด์ของเรา) 
+    สำหรับแพลตฟอร์มการเรียนรู้ มุมกลมสร้างความรู้สึกปลอดภัยทางจิตวิทยา — 
+    นักเรียนกล้าที่จะตอบผิดเพราะสภาพแวดล้อมไม่ได้ "คุกคาม"
+  </p>
+
+  <div class="panel">
+    <div class="panel-label">The Pill Button — หัวใจของ UI</div>
+    <div class="panel-title">Duolingo-style raised buttons</div>
+    <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:24px">
+      ปุ่มมี <strong>เงาด้านล่าง</strong> (bottom shadow) ที่ทำให้ดูยกสูงขึ้นเล็กน้อย 
+      เหมือนปุ่มจริงที่กดลงไปได้ เมื่อคลิก ปุ่มจะ "จมลง" 2 พิกเซล พร้อมสปริงดีดกลับ 
+      ความรู้สึก "กดได้" นี้คือสิ่งที่ทำให้ Duolingo ติดใจ — และเราเอามาใช้
+    </p>
+    <div class="btn-anatomy">
+      <div class="btn-label">↑ ยกขึ้น 1px เมื่อ hover</div>
+      <button class="btn-demo" onclick="this.style.transform='translateY(3px)';this.style.boxShadow='0 2px 0 #C47A06';setTimeout(()=>{this.style.transform='';this.style.boxShadow=''},200)">ลองกดเลย →</button>
+      <div class="btn-label">↓ เงา 5px = ความลึก ("gummy feel")</div>
+      <div class="btn-label" style="margin-top:8px">:active → translateY(3px) + shadow 2px = "กดลง"</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 6: MOTION ═══ -->
+<div class="chapter">
+  <div class="ch-num">Chapter 06</div>
+  <h2 class="ch-title">การเคลื่อนไหว: Alive, Not Robotic</h2>
+  <p class="ch-lead">
+    ทุกการเคลื่อนไหวต้องรู้สึก <strong>"มีชีวิต"</strong> ไม่ใช่ <strong>"เครื่องจักร"</strong> — 
+    ใช้ spring easing สำหรับความสนุก, smooth easing สำหรับ transition, 
+    และไม่มี linear easing เลย (linear = รู้สึกเหมือนหุ่นยนต์)
+  </p>
+
+  <div class="motion-grid">
+    <div class="motion-card">
+      <h4>🎉 Celebration</h4>
+      <p>ตอบถูก = confetti burst + XP pop ด้วย spring easing ที่ overshoots เล็กน้อย — ความรู้สึก "ยินดี" ที่มากเกินนิด</p>
+      <p style="margin-top:8px"><code>ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1)</code></p>
+    </div>
+    <div class="motion-card">
+      <h4>🤔 Encouragement</h4>
+      <p>ตอบผิด = gentle shake + ข้อความให้กำลังใจ ไม่มี "X" สีแดงขนาดใหญ่ ไม่มีเสียงผิด เพราะ "ผิด" คือส่วนหนึ่งของการเรียนรู้</p>
+      <p style="margin-top:8px"><code>ease-smooth: cubic-bezier(0.16, 1, 0.3, 1)</code></p>
+    </div>
+    <div class="motion-card">
+      <h4>🔥 Streak</h4>
+      <p>Streak counter ใช้ Rive animation — เปลวไฟที่ "หายใจ" อยู่ตลอด ไม่หยุดนิ่ง เมื่อ streak เพิ่มตัวเลขจะ scale up ด้วย spring</p>
+      <p style="margin-top:8px"><code>Rive State Machine</code></p>
+    </div>
+    <div class="motion-card">
+      <h4>📐 Interactive Widget</h4>
+      <p>Slider, drag-drop, graph interaction ตอบสนองทันที (< 16ms) ไม่มี delay ไม่มี loading spinner — ความรู้สึก "ต่อเนื่อง" คือกุญแจ</p>
+      <p style="margin-top:8px"><code>requestAnimationFrame + 60fps</code></p>
+    </div>
+  </div>
+
+  <div class="pull">
+    "Every 30ms we shave off loading times makes a difference in how much people learn" — ทุก 30 มิลลิวินาทีที่ลดได้ ส่งผลต่อการเรียนรู้
+    <div class="pull-attr">— Brilliant.org engineering philosophy</div>
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 7: MASCOT CONCEPT ═══ -->
+<div class="chapter">
+  <div class="ch-num">Chapter 07</div>
+  <h2 class="ch-title">มาสคอต: แนวคิดเบื้องต้น</h2>
+  <p class="ch-lead">
+    ทั้ง Brilliant (Koji) และ Duolingo (Duo) พิสูจน์แล้วว่ามาสคอตช่วยสร้าง emotional connection 
+    ที่ทำให้ผู้ใช้กลับมาทุกวัน kidpen.space กำลังพัฒนามาสคอตที่เป็นตัวแทนของ "ประกายความคิด"
+  </p>
+
+  <div class="mascot-row">
+    <div class="mascot-vis">
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <!-- Simple geometric spark character -->
+        <circle cx="60" cy="55" r="35" fill="#FFE4A8" stroke="#F5A623" stroke-width="2.5"/>
+        <!-- Eyes -->
+        <circle cx="48" cy="50" r="5" fill="#1A1B2E"/>
+        <circle cx="72" cy="50" r="5" fill="#1A1B2E"/>
+        <circle cx="50" cy="48" r="2" fill="#fff"/>
+        <circle cx="74" cy="48" r="2" fill="#fff"/>
+        <!-- Smile -->
+        <path d="M48 62C48 62 54 70 60 70C66 70 72 62 72 62" stroke="#C47A06" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Spark crown -->
+        <path d="M60 15L64 25L60 22L56 25Z" fill="#F5A623"/>
+        <path d="M42 22L48 30L44 28L40 32Z" fill="#F5A623" opacity=".7"/>
+        <path d="M78 22L72 30L76 28L80 32Z" fill="#F5A623" opacity=".7"/>
+        <!-- Floating feet (Duolingo-inspired) -->
+        <ellipse cx="48" cy="95" rx="12" ry="8" fill="#FFD166" opacity=".8"/>
+        <ellipse cx="72" cy="95" rx="12" ry="8" fill="#FFD166" opacity=".8"/>
+      </svg>
+    </div>
+    <div class="mascot-info">
+      <h4>ปิ๊ง (Ping) — ประกายแห่งการ "เข้าใจแล้ว!"</h4>
+      <p>
+        ชื่อ "ปิ๊ง" มาจากคำไทย "ปิ๊งไอเดีย" ซึ่งหมายถึงช่วงเวลาที่ความคิดดีๆ แวบเข้ามาอย่างกะทันหัน — 
+        ตรงกับ "aha moment" ในภาษาอังกฤษ ปิ๊งเป็นตัวแทนของประกายความเข้าใจที่ทุกคนมีอยู่ข้างใน
+      </p>
+      <p><strong>Design rules:</strong></p>
+      <p>
+        สร้างจาก <strong>3 รูปทรงพื้นฐาน</strong> เท่านั้น (วงกลม, สี่เหลี่ยมมุมมน, สามเหลี่ยมมุมมน) ตามแนวทาง Duolingo 
+        มี <strong>มงกุฎประกาย</strong> ที่เปลี่ยนสีตาม subject world (ฟ้าเมื่อเรียนคณิตฯ, เขียวเมื่อเรียนวิทยาศาสตร์) 
+        เท้า "ลอย" แยกจากตัวเพื่อความ playful (Duolingo's floating feet technique)
+      </p>
+      <p><strong>Personality:</strong> ร่าเริง, อยากรู้อยากเห็น, ไม่เคยตำหนิเมื่อตอบผิด, ชอบถามกลับ (Socratic method)</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 8: DESIGN PHILOSOPHY ═══ -->
+<div class="chapter">
+  <div class="ch-num">Chapter 08</div>
+  <h2 class="ch-title">ปรัชญาการออกแบบ</h2>
+  <p class="ch-lead">
+    ทุกการตัดสินใจด้านการออกแบบของ kidpen.space ตอบคำถามเดียวกันเสมอ: 
+    <strong>"สิ่งนี้จะทำให้เด็ก ม.1 ในจังหวัดที่ห่างไกลที่สุดของไทย รู้สึกว่าแพลตฟอร์มนี้ออกแบบมาเพื่อเขาหรือไม่?"</strong>
+  </p>
+
+  <div class="panel">
+    <div class="panel-label">Design Manifesto</div>
+    <div style="font-family:var(--fs);font-size:22px;line-height:1.7;color:var(--text)">
+      <p style="margin-bottom:16px">เราเชื่อว่า <strong>การเรียนรู้ที่ดีที่สุดคือการเล่นที่มีจุดหมาย</strong></p>
+      <p style="margin-bottom:16px">เราเชื่อว่า <strong>ผิดไม่ใช่ล้มเหลว แต่คือข้อมูล</strong> ที่บอกว่าต้องไปทางไหนต่อ</p>
+      <p style="margin-bottom:16px">เราเชื่อว่า <strong>ทุกเด็กมีประกายอยู่ข้างใน</strong> — หน้าที่ของเราคือจุดไฟ ไม่ใช่เป่าลม</p>
+      <p style="margin-bottom:16px">เราเชื่อว่า <strong>เทคโนโลยีที่ดีที่สุดคือเทคโนโลยีที่มองไม่เห็น</strong> — นักเรียนไม่ต้องรู้ว่า AI อยู่เบื้องหลัง พวกเขาแค่รู้สึกว่า "ที่นี่เข้าใจฉัน"</p>
+      <p>เราเชื่อว่า <strong>"ฟรี" ไม่ได้หมายถึง "ด้อยคุณภาพ"</strong> — kidpen.space ต้องสวยงามและใช้งานดีพอที่คนจะเลือกใช้ แม้มีตัวเลือกที่ต้องจ่ายเงิน</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="prose" style="text-align:center;max-width:500px;margin:0 auto;font-size:15px;color:var(--text3)">
+    Document version 2.0 · "Spark of Joy" · March 2026<br>
+    kidpen.space — พื้นที่ให้คุณคิดเป็น<br>
+    CC BY-SA 4.0 · Open Source · Made with ❤️ for Thailand
+  </p>
+</div>
+
+</div>
+</body>
+</html>

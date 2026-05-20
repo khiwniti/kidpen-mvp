@@ -1,0 +1,68 @@
+{
+  "_namespace": "student",
+  "_description": "Student dashboard and learning session strings",
+  "dashboard": {
+    "welcome": "สวัสดี {name}!",
+    "today_progress": "วันนี้",
+    "questions_answered": "คำถามที่ทำแล้ว",
+    "streak": "วันติดต่อ",
+    "streak_suffix": "วัน",
+    "continue_learning": "เรียนต่อ",
+    "recent_sessions": "ครั้งล่าสุด",
+    "no_sessions": "ยังไม่มีครั้งที่ผ่านมา เริ่มเรียนเลย!"
+  },
+  "session": {
+    "title": "การเรียนรู้",
+    "ask_question": "ถามคำถาม",
+    "type_placeholder": "พิมพ์คำถามของคุณที่นี่...",
+    "take_photo": "ถ่ายรูปโจทย์",
+    "upload_image": "อัปโหลดรูป",
+    "subject": "วิชา",
+    "grade": "ระดับชั้น",
+    "send": "ส่ง",
+    "thinking": "กำลังคิด...",
+    "ai_thinking": "AI กำลังคิดคำถามช่วยคุณ..."
+  },
+  "subjects": {
+    "math": "คณิตศาสตร์",
+    "science": "วิทยาศาสตร์",
+    "thai": "ภาษาไทย",
+    "english": "ภาษาอังกฤษ",
+    "social": "สังคมศึกษา",
+    "other": "อื่นๆ"
+  },
+  "chat": {
+    "title": "การสนทนา",
+    "hint_title": "เคล็ดลับ",
+    "hint_message": "ลองถามคำถามที่น่าสนใจ - ยิ่งเฉพาะเจาะจงยิ่งได้คำตอบที่ดีกว่า",
+    "clear_chat": "ล้างการสนทนา",
+    "end_session": "จบการเรียน"
+  },
+  "feedback": {
+    "helpful": "เป็นประโยชน์",
+    "not_helpful": "ไม่ค่อยเป็นประโยชน์",
+    "too_hard": "ยากเกินไป",
+    "too_easy": "ง่ายเกินไป",
+    "ask_different": "ถามใหม่อีกแบบ"
+  },
+  "progress": {
+    "title": "ความก้าวหน้า",
+    "weekly": "สัปดาห์นี้",
+    "monthly": "เดือนนี้",
+    "total_questions": "คำถามทั้งหมด",
+    "mastered_topics": "หัวข้อที่เชี่ยวชาญ"
+  },
+  "achievements": {
+    "title": "ความสำเร็จ",
+    "first_question": "คำถามแรก",
+    "streak_3": "3 วันติด",
+    "streak_7": "7 วันติด",
+    "streak_30": "30 วันติด",
+    "questions_100": "100 คำถาม"
+  },
+  "errors": {
+    "network_error": "เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง",
+    "photo_error": "ถ่ายรูปไม่ได้ ลองอัปโหลดแทน",
+    "rate_limit": "ใช้งานเยอะเกิน รอสักครู่แล้วลองใหม่"
+  }
+}
