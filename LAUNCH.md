@@ -157,9 +157,15 @@ export API_URL="https://api.kidpen.space"  # or http://localhost:8000
 - [ ] Teacher dashboard shows heatmap
 - [ ] Safety queue displays events
 
-### 6. Tag Release
+### 6. Tag Release ✅
+
+**COMPLETED**: Release tagged on 2026-05-20
+
 ```bash
-git tag v0.1.0-mvp
+# Tag already created:
+# git tag -a v0.1.0-mvp -m "kidpen.space MVP v0.1.0 - Beta Launch Ready"
+
+# To push to remote (when ready):
 git push origin v0.1.0-mvp
 ```
 
